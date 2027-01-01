@@ -3,32 +3,17 @@
  * Tela inicial — capa do zine.
  */
 
-import { el, pick, fetchJson } from '../utils.js';
+import { el, pick, fetchJson, prefersReducedMotion } from '../utils.js';
 import { navigate } from '../navigation.js';
 import { getFavorites, get, STORAGE_KEYS } from '../storage.js';
 import * as daily from '../daily-suggestion.js';
-
-const QUOTES = [
-    { text: 'Tudo que vale a pena, dói um pouco pra aprender.', author: 'Luan Oliveira' },
-    { text: 'Skate não é o que você faz. É como você pensa enquanto faz.', author: 'Rodney Mullen' },
-    { text: 'O segredo não é a manobra. É a fração de segundo antes dela.', author: '瞬' },
-    { text: 'Cai. Levanta. Tenta de novo. Essa é a única técnica que importa.', author: 'Bob Burnquist' },
-    { text: 'Estilo é biomecânica assimilada até virar instinto.', author: 'Mike Mo' }
-];
+import { countStarted } from '../stats.js';
+import { loadCola, allPhrases } from '../cola.js';
 
 function getStats() {
-    const progress = get(STORAGE_KEYS.progress, {});
-    const favorites = getFavorites();
-
-    let tricksStarted = 0;
-    for (const t of Object.values(progress)) {
-        const any = ['regular', 'switch', 'fakie', 'nollie'].some((s) => (t[s] || 0) > 0);
-        if (any) tricksStarted++;
-    }
-
     return {
-        tricks:    tricksStarted,
-        favorites: favorites.length
+        tricks:    countStarted(get(STORAGE_KEYS.progress, {})),
+        favorites: getFavorites().length
     };
 }
 
@@ -45,7 +30,6 @@ function formatEdition() {
 
 function render(container) {
     const stats = getStats();
-    const quote = pick(QUOTES);
     const { edition, date } = formatEdition();
 
     const screen = el('div', { className: 'screen-home paper-crumpled' });
@@ -70,10 +54,24 @@ function render(container) {
                 }
             }
         });
-        // carrega sticker se existir no disco
-        tryLoadSticker(slot, `assets/stickers/home-${i + 1}`);
+        // carrega o adesivo, se existir
+        loadSticker(slot, `assets/stickers/home-${i + 1}`);
         screen.appendChild(slot);
     });
+
+    /* --- AJUSTES --- */
+    const gear = el('button', {
+        className: 'home-settings-btn',
+        type: 'button',
+        'aria-label': 'Ajustes',
+        onClick: () => navigate('ajustes')
+    });
+    gear.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+        </svg>`;
+    screen.appendChild(gear);
 
     /* --- MASTHEAD --- */
     const masthead = el('header', { className: 'masthead' },
@@ -118,9 +116,14 @@ function render(container) {
             action:  () => navigate('dicas')
         },
         {
-            title:   'Som',
+            title:   'Música',
             stat:    'SUA TRILHA',
             action:  () => navigate('music')
+        },
+        {
+            title:   'Skatistas',
+            stat:    'CARIMBOS · CREWS',
+            action:  () => navigate('skatistas')
         }
     ];
 
@@ -145,14 +148,13 @@ function render(container) {
     /* --- MANDA HOJE — sugestão diária --- */
     const dailyBox = el('div', { className: 'home-daily', id: 'home-daily' });
     screen.appendChild(dailyBox);
-    renderDailySuggestion(dailyBox);
+    const tricksPromise = fetchJson('data/tricks.json');
+    renderDailySuggestion(dailyBox, tricksPromise);
 
-    /* --- CITAÇÃO --- */
-    const quoteBox = el('div', { className: 'home-quote' },
-        document.createTextNode(quote.text),
-        el('span', { className: 'home-quote-author' }, `— ${quote.author}`)
-    );
+    /* --- UMA FRASE DA COLA, SORTEADA --- */
+    const quoteBox = el('div', { className: 'home-quote' });
     screen.appendChild(quoteBox);
+    renderColaPhrase(quoteBox, tricksPromise);
 
     container.appendChild(screen);
 }
@@ -194,21 +196,6 @@ function showUnlockToast(line1, line2) {
     setTimeout(() => t.remove(), 3500);
 }
 
-function showToast(text) {
-    const t = el('div', { className: 'toast' }, text);
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 2200);
-}
-
-function showComingSoon(section) {
-    const labels = {
-        game:  'GAME OF S.K.A.T.E.',
-        metas: 'SISTEMA DE METAS',
-        dicas: 'TELA DE DICAS'
-    };
-    showToast(`${labels[section] || section} · EM BREVE`);
-}
-
 /* Animação "amassar" ao clicar num card da home.
  * 1. Adiciona classe is-crushing (CSS faz o card "amassar" — escala,
  *    rotacionar, distorcer, e ir murchando).
@@ -220,7 +207,7 @@ function crushAndExecute(cardEl, action) {
     isCrushing = true;
 
     // respeita reduced-motion: executa imediato sem animação
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     if (reduced) {
         action();
         isCrushing = false;
@@ -235,31 +222,13 @@ function crushAndExecute(cardEl, action) {
     }, 500);
 }
 
-/* Tenta carregar um adesivo estaticamente a partir de assets/stickers/.
- * Testa várias extensões (png, jpg, webp) e usa a primeira que existir.
- * Se nenhuma existir, o slot fica com o placeholder 瞬 (via CSS :empty).
- */
-function tryLoadSticker(slotEl, basePath) {
-    const extensions = ['png', 'webp', 'jpg', 'jpeg'];
-    let idx = 0;
-
-    function tryNext() {
-        if (idx >= extensions.length) return; // nenhuma extensão deu certo
-        const url = `${basePath}.${extensions[idx]}`;
-        const img = new Image();
-        img.onload = () => {
-            const imgEl = document.createElement('img');
-            imgEl.src = url;
-            imgEl.alt = '';
-            slotEl.appendChild(imgEl);
-        };
-        img.onerror = () => {
-            idx++;
-            tryNext();
-        };
-        img.src = url;
-    }
-    tryNext();
+/* Carrega o adesivo de assets/stickers/. Sem arquivo, fica o placeholder 瞬
+ * (via CSS :empty). */
+function loadSticker(slotEl, basePath) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.onload = () => slotEl.appendChild(img);
+    img.src = `${basePath}.webp`;
 }
 
 /* Ao clicar no adesivo, ele "cai":
@@ -287,14 +256,26 @@ function toggleStickerFall(slotEl, pos) {
     }
 }
 
+/* catálogo buscado uma vez só por abertura da capa */
+async function renderColaPhrase(box, tricksPromise) {
+    const [cola, tricksData] = await Promise.all([
+        loadCola(),
+        tricksPromise.catch(() => ({ tricks: [] }))
+    ]);
+    const phrases = allPhrases(cola, tricksData.tricks);
+    if (!phrases.length) { box.remove(); return; }
+    const phrase = pick(phrases);
+    box.append(phrase.text, el('span', { className: 'home-quote-author' }, `Cola · ${phrase.from}`));
+}
+
 /* =========================================================
    MANDA HOJE — sugestão diária na home
    ========================================================= */
 
-async function renderDailySuggestion(container) {
+async function renderDailySuggestion(container, tricksPromise) {
     let tricksData;
     try {
-        tricksData = await fetchJson('data/tricks.json');
+        tricksData = await tricksPromise;
     } catch (e) {
         return;
     }
@@ -331,7 +312,7 @@ async function renderDailySuggestion(container) {
                 className: 'home-daily-btn home-daily-tried-btn', type: 'button',
                 onClick: () => {
                     daily.markAttempt(t.id);
-                    renderDailySuggestion(container);
+                    renderDailySuggestion(container, tricksPromise);
                 }
             }, 'TENTEI HOJE'));
         }

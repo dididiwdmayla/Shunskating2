@@ -210,3 +210,47 @@ a:hover, a:focus-visible {
     transform: rotate(-2deg);
     /* fica no topo da página, scrola com ela — não sobrepõe conteúdo */
 }
+
+/* ---- MOVIMENTO REDUZIDO (chave em Ajustes) ---- */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* ---- AVISO DE VERSÃO NOVA ---- */
+.update-banner {
+    position: fixed;
+    left: var(--sp-4);
+    right: var(--sp-4);
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--sp-3));
+    min-height: 48px;
+    padding: var(--sp-3);
+    background: var(--zine-red);
+    color: var(--zine-paper);
+    border: var(--border-black);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-typewrite);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    z-index: var(--z-toast);
+}
+
+/* ---- BOTÃO "LER TUDO" ---- */
+.read-all-btn {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--sp-4);
+    font-family: var(--font-display);
+    letter-spacing: 0.12em;
+    background: var(--zine-black);
+    color: var(--zine-paper);
+    border: var(--border-black);
+    cursor: pointer;
+}

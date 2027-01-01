@@ -97,6 +97,9 @@
 .home-card:nth-child(3) { transform: rotate(-1deg); background-color: var(--zine-paper-3); }
 .home-card:nth-child(4) { transform: rotate(2.5deg); background-color: var(--zine-red); color: var(--zine-paper); border-color: var(--zine-red-deep); }
 
+.home-card:nth-child(5) { transform: rotate(-1.5deg); }
+.home-card:nth-child(6) { transform: rotate(1deg); background-color: var(--zine-paper-3); }
+
 .home-card:hover {
     transform: rotate(0deg) translateY(-4px);
     box-shadow: 8px 8px 0 var(--zine-black);
@@ -186,6 +189,7 @@
 .home-card:nth-child(2).is-crushing { animation-name: card-fall-2; }
 .home-card:nth-child(3).is-crushing { animation-name: card-fall-3; }
 .home-card:nth-child(4).is-crushing { animation-name: card-fall-4; }
+.home-card:nth-child(n+5).is-crushing { animation-name: card-fall-1; }
 
 @keyframes card-fall-1 {
     0%   { transform: rotate(-2deg); }
@@ -310,3 +314,18 @@
     color: var(--zine-red, #c8201f);
     font-style: italic;
 }
+
+/* ---- botão de ajustes ---- */
+.home-settings-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 var(--sp-1) auto;
+    background: var(--zine-paper-2);
+    border: var(--border-black-thin);
+    color: var(--zine-black);
+    cursor: pointer;
+}
+.home-settings-btn svg { width: 24px; height: 24px; }

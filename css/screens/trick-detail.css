@@ -564,3 +564,88 @@
     margin: var(--sp-2, 8px) 0 0;
     font-style: italic;
 }
+
+/* =========================================================
+   COLA — cabe inteira em 390×844 sem rolar
+   ========================================================= */
+.cola-card {
+    background: var(--zine-paper-2);
+    border: var(--border-black);
+    box-shadow: 5px 5px 0 var(--zine-red);
+    padding: var(--sp-3) var(--sp-4) var(--sp-4);
+    margin: var(--sp-3) 0 var(--sp-2);
+}
+.cola-tag {
+    display: inline-block;
+    padding: 1px var(--sp-2);
+    font-family: var(--font-typewrite);
+    font-size: var(--fs-tiny);
+    letter-spacing: 0.18em;
+    background: var(--zine-black);
+    color: var(--zine-paper);
+}
+.cola-card .cola-stance-note {
+    margin-top: var(--sp-2);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--zine-red-deep);
+    border-left: 3px solid var(--zine-red);
+    padding-left: var(--sp-2);
+}
+.cola-card .cola-phrase {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    margin: var(--sp-2) 0;
+    text-transform: uppercase;
+    color: var(--zine-black);
+}
+.cola-item {
+    border-top: 2px dashed var(--zine-black);
+    padding-top: var(--sp-2);
+    margin-top: var(--sp-2);
+}
+.cola-card .cola-label {
+    font-family: var(--font-typewrite);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--zine-red-deep);
+}
+.cola-card .cola-item p { font-size: 0.9rem; line-height: 1.45; }
+
+.cola-symptom {
+    background: var(--zine-paper-2);
+    border-left: 4px solid var(--zine-black);
+    padding: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-2);
+}
+.cola-symptom dt { font-weight: 700; font-size: 0.95rem; }
+.cola-symptom dd { font-size: 0.9rem; line-height: 1.5; }
+
+.cola-steps ol { list-style: none; counter-reset: passo; }
+.cola-steps li {
+    counter-increment: passo;
+    position: relative;
+    padding: var(--sp-1) 0 var(--sp-1) var(--sp-6);
+    line-height: 1.45;
+}
+.cola-steps li::before {
+    content: counter(passo) '.';
+    position: absolute;
+    left: 0;
+    font-family: var(--font-display);
+    color: var(--zine-red);
+}
+
+.marked-passages ul { list-style: none; }
+.marked-passages li { margin-bottom: var(--sp-3); line-height: 1.6; }
+.marked-passages .marked-text { color: var(--zine-black); padding: 0 3px; }
+.marked-passages small { display: block; text-transform: uppercase; }
+
+.screen-trick-detail .detail-subtitle { margin-bottom: var(--sp-2); }
+.screen-trick-detail .side-toggle { margin: var(--sp-2) 0 0; }
+
+/* alvo de toque dos botões de tutorial */
+.tutorial-btn { width: auto; min-width: 44px; height: 44px; }
+/* o marcador de página não fica em cima dos botões do topo */
+.screen-trick-detail { padding-top: var(--sp-6); }

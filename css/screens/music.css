@@ -7,7 +7,7 @@
     min-height: 100vh;
     padding-bottom: calc(var(--bottom-nav-h, 64px) + 80px);
     /* Imagem de fundo aplicada direto aqui */
-    background-image: url('../../assets/textures/music-bg.jpg');
+    background-image: url('../../assets/textures/music-bg.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -558,21 +558,6 @@ body.has-mini-player {
 @keyframes mini-pulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.1); }
-}
-
-/* flash de feedback do swipe — versão pra esquerda também */
-.swipe-flash-left {
-    background: linear-gradient(to right, rgba(200, 32, 31, 0.3), transparent);
-    left: 0;
-    right: auto;
-    width: 100px;
-}
-
-.swipe-flash-right {
-    background: linear-gradient(to left, rgba(200, 32, 31, 0.3), transparent);
-    right: 0;
-    left: auto;
-    width: 100px;
 }
 
 /* =========================================================

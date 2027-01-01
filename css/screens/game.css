@@ -367,7 +367,7 @@
     100% { transform: scale(1) rotate(var(--rot, 0deg)); opacity: 1; }
 }
 
-.reduced-motion .game-letter.is-got,
+.reduced-motion .game-letter.is-got { animation: none; transform: none; }
 @media (prefers-reduced-motion: reduce) {
     .game-letter.is-got { animation: none; transform: none; }
 }

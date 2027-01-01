@@ -10,10 +10,12 @@
  * pra leitura rápida; os blobs em si ficam no IDB acessados por id.
  */
 
+import { get, set, VIDEOS_META_KEY } from './storage.js';
+
 const DB_NAME  = 'shunskating_v2_media';
 const DB_VERSION = 1;
 const STORE    = 'videos';
-const META_KEY = 'shun_v2.videosMeta';
+const META_KEY = VIDEOS_META_KEY;
 
 /* ---------- conexão com IDB ---------- */
 
@@ -38,24 +40,11 @@ function openDb() {
 /* ---------- metadata (localStorage) ---------- */
 
 function readMeta() {
-    try {
-        const raw = localStorage.getItem(META_KEY);
-        if (!raw) return {};
-        return JSON.parse(raw);
-    } catch (err) {
-        console.warn('[video-db] meta read falhou:', err);
-        return {};
-    }
+    return get(META_KEY, {});
 }
 
 function writeMeta(meta) {
-    try {
-        localStorage.setItem(META_KEY, JSON.stringify(meta));
-        return true;
-    } catch (err) {
-        console.warn('[video-db] meta write falhou:', err);
-        return false;
-    }
+    return set(META_KEY, meta);
 }
 
 /* ---------- API pública ---------- */

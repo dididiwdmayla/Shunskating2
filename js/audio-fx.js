@@ -4,10 +4,10 @@
  * Conecta-se ao elemento <audio> do player via createMediaElementSource.
  * Os 7 filtros BiquadFilter formam uma cadeia: source -> EQ1 -> EQ2 -> ... -> destination.
  *
- * Persistência via localStorage (key: shun_v2.eq).
+ * Persistência por storage.js (key: shun_v2.eq).
  */
 
-const STORAGE_KEY = 'shun_v2.eq';
+import { get, set, STORAGE_KEYS } from './storage.js';
 
 export const EQ_BANDS = [
     { freq: 60,    label: '60'   },  // sub-bass
@@ -171,19 +171,13 @@ export function getPresets() {
 }
 
 function saveToStorage() {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            gains: state.gains,
-            enabled: state.enabled
-        }));
-    } catch (e) { /* ignora */ }
+    set(STORAGE_KEYS.eq, { gains: state.gains, enabled: state.enabled });
 }
 
 function loadFromStorage() {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
+        const data = get(STORAGE_KEYS.eq);
+        if (!data) return;
         if (Array.isArray(data.gains) && data.gains.length === EQ_BANDS.length) {
             state.gains = data.gains.slice();
         }

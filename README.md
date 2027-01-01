@@ -1,123 +1,56 @@
-# SHUNSKATING v2
+# SHUNSKATING
 
-> 瞬 · Diário pessoal de manobras · Zine de skate digital
+> 瞬 · Diário de manobras em formato de zine. PWA em https://shunskatingoff.vercel.app
 
----
+## Rodar
 
-## Como rodar localmente
+HTML, CSS e módulos ES, sem build e sem dependências. Sirva a pasta por HTTP (`file://` não funciona):
 
-O app é um PWA estático — nenhuma build, nenhuma dependência. Precisa apenas servir os arquivos via HTTP (não abrir direto com `file://`, porque os módulos ES e o `fetch` do JSON não funcionam assim).
-
-### Opção 1 · Python (mais fácil)
 ```bash
-cd shunskating
 python3 -m http.server 8080
 ```
-Abre no navegador: `http://localhost:8080`
 
-### Opção 2 · Node
-```bash
-npx serve .
-```
+Testes (Node 22): `node --test`
 
-### Opção 3 · No celular
-- Hospede no GitHub Pages, Vercel ou Netlify (deploy estático, sem build).
-- Acesse pelo navegador do celular.
-- Use "Adicionar à tela inicial" para instalar como PWA.
+## O que tem
 
----
+- Catálogo com busca, filtros, favoritas e a frase da Cola em cada cartão.
+- Tela da manobra: Cola primeiro (frase, erro, conserto, treino), lados FS/BS, stances Regular, Switch, Fakie e Nollie, progresso, anotações, marca-texto, links e vídeos próprios.
+- Bomba de ideias, manobras históricas, Dicas.
+- Game of S.K.A.T.E. contra bots.
+- Metas diária, semanal e mensal, e sugestão do dia.
+- Música com arquivos do aparelho.
+- Skatistas: carimbo, QR e crews.
+- Ajustes: backup, reduzir movimento e som.
+- Funciona sem rede depois da primeira visita.
+
+Próximos passos em `docs/ROADMAP.md`.
 
 ## Estrutura
 
 ```
-shunskating/
-├── index.html              # shell principal
-├── manifest.json           # PWA manifest
-├── css/
-│   ├── tokens.css          # variáveis de design (paleta, tipografia, spacing)
-│   ├── reset.css           # reset mínimo
-│   ├── base.css            # tipografia e body
-│   ├── zine-effects.css    # utilities estéticas (xerox, cut-paste, marcador...)
-│   ├── components.css      # botões, inputs, chips, bottom nav, tabs, progresso
-│   └── screens/
-│       ├── home.css
-│       ├── tricks.css
-│       └── trick-detail.css
-├── js/
-│   ├── app.js              # bootstrap
-│   ├── storage.js          # wrapper de localStorage
-│   ├── navigation.js       # roteador
-│   ├── utils.js            # helpers DOM
-│   └── screens/
-│       ├── home.js
-│       ├── tricks.js
-│       └── trick-detail.js
-├── data/
-│   └── tricks.json         # banco de manobras (seed com 10 manobras)
-└── assets/
-    ├── fonts/              # vazio (Google Fonts via @import por enquanto)
-    ├── textures/           # vazio (grão gerado via SVG inline em CSS)
-    ├── icons/              # favicon + icons PWA
-    └── tricks/             # vazio (imagens de manobras virão depois)
+index.html      casca
+manifest.json   PWA
+sw.js           offline (suba VERSION ao mudar o app)
+css/            tokens, componentes e uma folha por tela
+js/             app, roteador, storage, módulos
+js/screens/     uma tela por arquivo
+data/           manobras, Cola, dicas, bots (arquivo/ guarda textos antigos)
+assets/         ícones, adesivos e texturas
+tests/          node --test
 ```
 
----
+## Dados
 
-## O que está implementado
+Tudo fica no aparelho: `localStorage` (só por `js/storage.js`) e IndexedDB para vídeos e músicas. O backup em Ajustes não leva vídeos nem músicas.
 
-- ✅ Estética zine 90s (xerox trêmulo, cut-paste, marcador, rotações quebradas, grão de filme global animado)
-- ✅ Paleta rígida (papel off-white, tinta preta, vermelho Thrasher, amarelo marca-texto)
-- ✅ Navegação entre telas com animação de cut-paste
-- ✅ Tela Home (capa do zine com masthead, grid de seções, citação aleatória)
-- ✅ Catálogo de manobras com busca, filtros por categoria, favoritos primeiro
-- ✅ Tela de detalhe com 4 stances (Regular, Switch, Fakie, Nollie) e tabs estilo post-it
-- ✅ Dicas renderizadas com tipografia zine (tabelas de diagnóstico, blockquotes, listas estilizadas)
-- ✅ Sistema de progresso (5 níveis por stance) com persistência
-- ✅ Anotações pessoais com auto-save
-- ✅ Favoritos com estrela dourada
-- ✅ Sistema de highlights (seleção de texto + 3 cores) com persistência e remoção
-- ✅ 10 manobras seed com conteúdo analítico completo
-- ✅ Easter egg: 5 toques no logo ativa "modo edição especial" (invertido)
-- ✅ Responsive mobile-first
-- ✅ Reduced motion respeitado
+## Manobra nova
 
-## O que fica pra próxima conversa
+1. `data/tricks.json`: `id` (não muda depois de publicado), `name`, `category` (`flatground`, `slides`, `grinds`, `manuals`, `connected`), `difficulty` (1 a 5), `prerequisites`, `tags`.
+2. `data/cola.json`: `"id"`, ou `"id|fs"` e `"id|bs"`, com `frase` (até 60 caracteres), `erro`, `conserto`, `treino`.
+3. Rode `node --test` e suba `VERSION` em `sw.js`.
 
-- Game of S.K.A.T.E. com bots
-- Sistema de Metas (diária, semanal, mensal)
-- Tela de Dicas (seções colapsáveis de teoria)
-- Sistema de áudio com lazy loading
-- Service worker / PWA offline completo
-- Settings + export/import de dados
-- Polimento final (microinterações, easter eggs extras)
-
----
-
-## Adicionando mais manobras
-
-Edite `data/tricks.json`. Cada manobra segue o schema:
-
-```json
-{
-    "id": "slug-sem-espaço",
-    "name": "Nome da Manobra",
-    "category": "flatground | slides | grinds | manuals | connected",
-    "difficulty": 1-5,
-    "prerequisites": ["id-de-outra-manobra"],
-    "tags": ["tag1", "tag2"],
-    "tips": "<HTML com biomecânica, viradas de chave, tabela de diagnóstico, progressão>",
-    "tipsFakie": "<HTML equivalente para versões Fakie/Nollie>"
-}
-```
-
-O HTML em `tips` e `tipsFakie` aceita: `h2`, `h3`, `h4`, `p`, `strong`, `em`, `mark`, `ul`/`ol`/`li`, `table`, `blockquote`, `code`. A estética é aplicada automaticamente via CSS.
-
----
-
-## Atalhos e easter eggs
-
-- **5 toques no logo** da Home → ativa modo edição especial (paleta invertida).
-- **Toque em um highlight** já aplicado → confirma se quer remover.
+Direções (FS/BS, fakie, nollie): `docs/GLOSSARIO.md`.
 
 ---
 

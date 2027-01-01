@@ -9,9 +9,9 @@
  */
 
 import { el, fetchJson } from '../utils.js';
-import { get, set } from '../storage.js';
+import { get, set, STORAGE_KEYS } from '../storage.js';
 
-const EXPANDED_KEY = 'shun_v2.dicasExpanded'; // { [sectionId]: true }
+const EXPANDED_KEY = STORAGE_KEYS.dicasExpanded; // { [sectionId]: true }
 let dicasData = null;
 
 async function loadDicas() {
@@ -127,6 +127,24 @@ function renderContentInto(contentWrapper, section) {
     wrapTablesForScroll(article);
 
     contentWrapper.innerHTML = '';
+    if (section.resumo) {
+        article.hidden = true;
+        const btn = el('button', {
+            className: 'read-all-btn',
+            type: 'button',
+            'aria-expanded': 'false',
+            onClick: () => {
+                article.hidden = !article.hidden;
+                btn.setAttribute('aria-expanded', String(!article.hidden));
+                btn.textContent = article.hidden ? 'LER TUDO' : 'RECOLHER';
+            }
+        }, 'LER TUDO');
+        contentWrapper.appendChild(el('div', { className: 'dicas-resumo' },
+            el('h3', {}, 'Em 3 linhas'),
+            el('ul', {}, section.resumo.map((line) => el('li', {}, line)))
+        ));
+        contentWrapper.appendChild(btn);
+    }
     contentWrapper.appendChild(article);
     contentWrapper.dataset.loaded = '1';
 }
