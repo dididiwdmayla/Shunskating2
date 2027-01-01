@@ -477,3 +477,11 @@
     color: #d4a017;
     font-family: var(--font-display, sans-serif);
 }
+
+/* ---- ALVOS DE TOQUE ---- */
+.btn-back,
+.chip,
+.stance-tab,
+.side-toggle-btn,
+.home-daily-btn { min-height: 44px; }
+.progress-seg { height: 44px; }

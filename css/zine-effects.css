@@ -5,7 +5,7 @@
 
 /* ---- GRÃO DE FILME GLOBAL ----
    Overlay fixo da textura de fundo. Usa imagem de papel Thrasher velho
-   (assets/textures/paper-bg.jpg) com fallback pra cor sólida do papel.
+   (assets/textures/paper-bg.webp) com fallback pra cor sólida do papel.
    Muito mais leve que o SVG animado anterior.
 */
 .grain-overlay {
@@ -17,7 +17,7 @@
     pointer-events: none;
     z-index: -1;
     opacity: 1;
-    background-image: url("../assets/textures/paper-bg.jpg");
+    background-image: url("../assets/textures/paper-bg.webp");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -392,7 +392,7 @@
    PAPEL AMASSADO
    Antigamente essas classes aplicavam SVG inline + múltiplos
    gradientes radiais. Pesavam muito em mobile. A textura agora
-   vem da imagem global em .grain-overlay (assets/textures/paper-bg.jpg).
+   vem da imagem global em .grain-overlay (assets/textures/paper-bg.webp).
    Aqui só mantemos a cor de fundo pra fallback se imagem não carregar
    e pra layouts que esperam a classe existir.
    ========================================================= */

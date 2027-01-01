@@ -1,6 +1,6 @@
 # Textures
 
-## paper-bg.jpg (ou .webp)
+## paper-bg.webp
 
 Imagem de fundo principal do app. Formato **portrait 9:16** (idealmente 1080×1920). Alvo de peso: **<200KB**.
 

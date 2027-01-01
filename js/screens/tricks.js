@@ -6,8 +6,10 @@
 import { el, norm, debounce, fetchJson } from '../utils.js';
 import { navigate } from '../navigation.js';
 import { getFavorites, getProgressAverage } from '../storage.js';
+import { loadCola, colaFor } from '../cola.js';
 
 let tricksData = null;
+let colaData = null;
 let currentFilter = 'all';
 let currentSearch = '';
 
@@ -30,6 +32,7 @@ async function render(container) {
     ));
 
     const data = await loadTricks();
+    colaData = await loadCola();
     container.innerHTML = '';
 
     const screen = el('div', { className: 'screen-tricks paper-crumpled-soft' });
@@ -137,6 +140,9 @@ function renderGrid(screen, data) {
         const avg = getProgressAverage(t.id);
         const catName = getCategoryName(data, t.category);
 
+        // manobra com lados mostra a do FS, que é o lado que a tela abre
+        const cola = colaFor(colaData, t.id, t.hasSides ? 'fs' : null);
+
         const card = el('button', {
             className: `trick-card${isFav ? ' is-favorite' : ''}`,
             style: { '--i': Math.min(i, 15) },
@@ -146,6 +152,7 @@ function renderGrid(screen, data) {
         },
             el('span', { className: 'trick-category-tag' }, catName),
             el('div', { className: 'trick-name' }, t.name),
+            cola && el('div', { className: 'trick-cola' }, t.hasSides ? `FS: ${cola.frase}` : cola.frase),
             renderDifficulty(t.difficulty || 1),
             renderMiniProgress(avg)
         );

@@ -373,3 +373,12 @@
     font-style: italic;
     color: var(--zine-red);
 }
+
+.dicas-resumo {
+    border: var(--border-black);
+    background: var(--zine-paper-2);
+    padding: var(--sp-3) var(--sp-4);
+}
+.dicas-resumo h3 { color: var(--zine-red-deep); font-size: 0.95rem; }
+.dicas-resumo ul { list-style: none; margin-top: var(--sp-2); }
+.dicas-resumo li { padding: var(--sp-1) 0; line-height: 1.5; }

@@ -7,7 +7,7 @@
  *  - Botões: mostrar meu QR, escanear QR, gerenciar crews
  *  - Lista de crews
  *
- * Integra: storage, stamp-gen, qr-gen, camera scan via jsQR (CDN).
+ * Integra: storage, stamp-gen, qr-gen, camera scan via jsQR (cópia local).
  */
 
 import { el, escapeHtml } from '../utils.js';
@@ -433,9 +433,7 @@ function openCodeEntry(container) {
                 /* sucesso — fecha overlay com efeito de carimbo (igual scanner) */
                 close();
                 showCarimbouAnimation(skatista, () => {
-                    /* re-render principal igual ao scanner faz */
-                    const appRoot = document.getElementById('screen-container');
-                    if (appRoot) renderMain(appRoot);
+                    renderMain(container);
                 });
             }
         }, 'CARIMBAR');
@@ -455,7 +453,8 @@ function openCodeEntry(container) {
 }
 
 function openScanner(container) {
-    const { close } = openOverlay(null, (card, closeFn) => {
+    let stopCamera = () => {};
+    openOverlay(null, (card, closeFn) => {
         card.classList.add('skat-scanner-card');
         card.appendChild(el('h2', { className: 'skat-overlay-title' }, 'ESCANEAR'));
         card.appendChild(el('p', { className: 'skat-overlay-desc' },
@@ -465,7 +464,7 @@ function openScanner(container) {
         // checa se jsQR tá disponível
         if (typeof window.jsQR !== 'function') {
             card.appendChild(el('p', { className: 'skat-scan-error' },
-                'o leitor de QR precisa de internet na primeira vez pra carregar. conecta e volta pra cá.'
+                'o leitor de QR não carregou. feche e abra o app de novo.'
             ));
             card.appendChild(el('button', {
                 className: 'skat-overlay-close',
@@ -507,12 +506,14 @@ function openScanner(container) {
             if (rafId) cancelAnimationFrame(rafId);
             if (stream) stream.getTracks().forEach(t => t.stop());
         };
+        stopCamera = stop;  // tocar fora do cartão também desliga a câmera
 
         async function start() {
             try {
                 stream = await navigator.mediaDevices.getUserMedia({
                     video: { facingMode: 'environment' }
                 });
+                if (stopped) { stop(); return; }  // fechou antes da câmera abrir
                 video.srcObject = stream;
                 await video.play();
                 scan();
@@ -559,9 +560,7 @@ function openScanner(container) {
             if (added) {
                 showCarimbouAnimation(parsed, () => {
                     closeFn();
-                    // re-render main
-                    const appRoot = document.getElementById('screen-container');
-                    if (appRoot) renderMain(appRoot);
+                    renderMain(container);
                 });
             } else {
                 status.textContent = `${parsed.nick} já foi carimbado antes`;
@@ -571,7 +570,7 @@ function openScanner(container) {
         }
 
         start();
-    });
+    }, { onClose: () => stopCamera() });
 }
 
 function showCarimbouAnimation(skatista, onDone) {
