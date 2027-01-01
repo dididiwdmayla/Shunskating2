@@ -1,0 +1,34 @@
+{
+ "quadro": [
+  240,
+  930
+ ],
+ "madeira": "#DFB98A",
+ "shapes": {
+  "ollie": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F8F5F"
+  },
+  "bs-180": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "noseslide": {
+   "familia": "azul",
+   "cor": "#1F5FD1",
+   "fundo": "#F7C600"
+  },
+  "50-50": {
+   "familia": "verde",
+   "cor": "#1F8F5F",
+   "fundo": "#F7C600"
+  },
+  "manual": {
+   "familia": "rosa",
+   "cor": "#F06AA0",
+   "fundo": "#1F5FD1"
+  }
+ }
+}
