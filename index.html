@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a0a">
     <meta name="description" content="SHUNSKATING — Diário de manobras. Zine de skate pessoal.">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,11 +13,12 @@
 
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
     <!-- fontes do google (serão hospedadas localmente na Fase 10) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet" crossorigin>
 
     <!-- css em ordem de dependência -->
     <link rel="stylesheet" href="css/tokens.css">
@@ -36,6 +37,7 @@
     <link rel="stylesheet" href="css/screens/skatistas.css">
     <link rel="stylesheet" href="css/screens/music.css">
     <link rel="stylesheet" href="css/screens/historic-tricks.css">
+    <link rel="stylesheet" href="css/screens/ajustes.css">
 </head>
 <body>
     <!-- overlay de grão de filme global -->
@@ -57,7 +59,7 @@
     <!-- QR code generator (kazuhikoarase, MIT). Local, offline. -->
     <script src="js/vendor/qrcode-generator.js"></script>
     <script type="module" src="js/app.js"></script>
-    <!-- jsQR: lib pra ler QR code via câmera. CDN permite cache offline depois do primeiro load. -->
-    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
+    <!-- jsQR 1.4.0 (Apache-2.0, js/vendor/jsqr.LICENSE): lê QR pela câmera. Local, offline. -->
+    <script src="js/vendor/jsqr.js" defer></script>
 </body>
 </html>

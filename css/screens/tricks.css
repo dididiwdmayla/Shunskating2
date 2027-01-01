@@ -195,3 +195,10 @@
     display: inline-block;
     margin-bottom: var(--sp-3);
 }
+
+.trick-cola {
+    font-family: var(--font-typewrite);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--zine-ink-soft);
+}

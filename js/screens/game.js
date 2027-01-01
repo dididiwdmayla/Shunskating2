@@ -16,7 +16,7 @@
  *   - Primeiro a completar SKATE perde.
  */
 
-import { el, fetchJson, escapeHtml, stanceLabel } from '../utils.js';
+import { el, fetchJson, escapeHtml, stanceLabel, prefersReducedMotion } from '../utils.js';
 import * as sfx from '../sfx.js';
 import {
     getBases, toggleBase, isBase,
@@ -625,7 +625,7 @@ function playRps(state, central, playerChoice, choiceRow) {
     resultBox.innerHTML = '';
 
     // anima "contagem" com hand oscilando
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     playerHand.classList.add('is-shaking');
     botHand.classList.add('is-shaking');
     const shakeFrames = ['✊', '✋', '✌️'];
@@ -1511,7 +1511,7 @@ function formatTrickLabel({ trick, stance, side, modifiers }) {
 }
 
 function animateAttempt(stampEl, onDone) {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     if (reduced) { setTimeout(onDone, 300); return; }
     stampEl.classList.add('is-shaking');
     setTimeout(() => {

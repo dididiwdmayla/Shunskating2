@@ -9,12 +9,16 @@ import {
     getProgress, setProgress,
     getNote, setNote,
     getFavorites, toggleFavorite,
-    getHighlights, setHighlights
+    getHighlights, setHighlights, getAllHighlights
 } from '../storage.js';
+import { loadCola, colaFor, STANCE_NOTES } from '../cola.js';
+import { locate } from '../highlights.js';
 import { renderBombButton } from './bomb-ideas.js';
 import { renderLinksSection, renderVideosSection } from './media-refs.js';
 
 let tricksData = null;
+let colaData = null;
+let selectionListener = null;
 const STANCES = ['regular', 'switch', 'fakie', 'nollie'];
 const HIGHLIGHT_COLORS = [
     { id: 'yellow', css: '#f4e542' },
@@ -30,6 +34,7 @@ async function loadTricks() {
 
 async function render(container, params) {
     const data = await loadTricks();
+    colaData = await loadCola();
     const trick = data.tricks.find((t) => t.id === params.id);
 
     if (!trick) {
@@ -69,6 +74,25 @@ async function render(container, params) {
         renderDifficulty(trick.difficulty || 1)
     ));
 
+    /* --- TOGGLE FS/BS (apenas quando hasSides) --- */
+    if (trick.hasSides) {
+        const sideToggle = el('div', { className: 'side-toggle', role: 'radiogroup', 'aria-label': 'Lado da manobra' });
+        ['fs', 'bs'].forEach((s) => {
+            const label = s === 'fs' ? 'FRONTSIDE' : 'BACKSIDE';
+            sideToggle.appendChild(el('button', {
+                className: `side-toggle-btn side-toggle-${s}${s === state.side ? ' is-active' : ''}`,
+                role: 'radio',
+                'aria-checked': s === state.side ? 'true' : 'false',
+                dataset: { side: s },
+                onClick: () => switchSide(screen, state, s)
+            }, label));
+        });
+        screen.appendChild(sideToggle);
+    }
+
+    /* --- COLA (primeira coisa da tela) --- */
+    screen.appendChild(el('div', { id: 'detail-cola-host' }));
+
     /* --- AÇÕES DA MANOBRA (tabs de stance + botão-bomba) --- */
     const actionsRow = el('div', { className: 'detail-actions-row' });
 
@@ -92,22 +116,6 @@ async function render(container, params) {
 
     screen.appendChild(actionsRow);
 
-    /* --- TOGGLE FS/BS (apenas quando hasSides) --- */
-    if (trick.hasSides) {
-        const sideToggle = el('div', { className: 'side-toggle', role: 'radiogroup', 'aria-label': 'Lado da manobra' });
-        ['fs', 'bs'].forEach((s) => {
-            const label = s === 'fs' ? 'FRONTSIDE' : 'BACKSIDE';
-            sideToggle.appendChild(el('button', {
-                className: `side-toggle-btn side-toggle-${s}${s === state.side ? ' is-active' : ''}`,
-                role: 'radio',
-                'aria-checked': s === state.side ? 'true' : 'false',
-                dataset: { side: s },
-                onClick: () => switchSide(screen, state, s)
-            }, label));
-        });
-        screen.appendChild(sideToggle);
-    }
-
     /* --- CONTEÚDO DE DICAS --- */
     const contentHost = el('div', { id: 'detail-content-host' });
     screen.appendChild(contentHost);
@@ -130,30 +138,43 @@ function renderStanceContent(screen, state) {
     // - manobras com hasSides: tipsFS/tipsBS (regular/switch) ou tipsFakie (fakie/nollie)
     // - manobras sem sides: tips (regular/switch) ou tipsFakie (fakie/nollie)
     const useFakie = stance === 'fakie' || stance === 'nollie';
-    let tipsHtml;
-    if (useFakie) {
-        tipsHtml = trick.tipsFakie || (trick.hasSides ? (side === 'bs' ? trick.tipsBS : trick.tipsFS) : trick.tips) || '';
-    } else if (trick.hasSides) {
-        tipsHtml = (side === 'bs' ? trick.tipsBS : trick.tipsFS) || '';
-    } else {
-        tipsHtml = trick.tips || '';
+    let tipsHtml = trick.hasSides ? (side === 'bs' ? trick.tipsBS : trick.tipsFS) : trick.tips;
+    if (useFakie && trick.tipsFakie) tipsHtml = trick.tipsFakie;
+
+    const cola = colaFor(colaData, trick.id, side);
+    const colaHost = screen.querySelector('#detail-cola-host');
+    colaHost.innerHTML = '';
+    if (cola) {
+        colaHost.appendChild(renderCola(cola, stance, side));
     }
 
-    // conteúdo das dicas
-    const content = el('article', {
-        className: 'detail-content',
-        html: tipsHtml
-    });
-    host.appendChild(content);
+    // sintomas e passo a passo da Cola (depois do card)
+    if (cola && cola.sintomas) host.appendChild(renderSymptoms(cola.sintomas));
+    if (cola && cola.passos) host.appendChild(renderSteps(cola.passos));
 
-    // envolve cada tabela num wrapper scrollável horizontal
-    wrapTablesForScroll(content);
+    // texto longo: recolhido quando há Cola; sem Cola, abre como antes
+    let content = null;
+    if (tipsHtml) {
+        content = el('article', { className: 'detail-content', html: tipsHtml });
+        // envolve cada tabela num wrapper scrollável horizontal
+        wrapTablesForScroll(content);
+        // capturar seleção de texto pra toolbar de highlight
+        enableHighlightSelection(content, state);
+    }
 
-    // reaplicar highlights salvos
-    applyHighlights(content, state);
+    // reaplicar highlights salvos; o que não couber no texto fica listado
+    const missing = content ? applyHighlights(content, state) : [];
 
-    // capturar seleção de texto pra toolbar de highlight
-    enableHighlightSelection(content, state);
+    if (content) {
+        if (cola) {
+            host.appendChild(renderReadAll(content));
+        } else {
+            host.appendChild(content);
+        }
+    }
+
+    const lost = content ? missing.map((hl) => ({ hl, stance, side })) : allMarks(trick.id);
+    if (lost.length) host.appendChild(renderMarkedPassages(lost));
 
     // progresso
     host.appendChild(renderProgressSection(state));
@@ -171,6 +192,84 @@ function renderStanceContent(screen, state) {
 
     // vídeos (gravações próprias via câmera)
     host.appendChild(renderVideosSection(state));
+}
+
+/* ---------------- COLA ---------------- */
+
+function renderCola(cola, stance, side) {
+    const card = el('section', { className: 'cola-card', 'aria-label': 'Cola' });
+    card.appendChild(el('div', { className: 'cola-tag' }, side ? `COLA · ${side.toUpperCase()}` : 'COLA'));
+    if (STANCE_NOTES[stance]) {
+        card.appendChild(el('p', { className: 'cola-stance-note' }, STANCE_NOTES[stance]));
+    }
+    card.appendChild(el('p', { className: 'cola-phrase' }, cola.frase));
+    [['Erro', cola.erro], ['Conserto', cola.conserto], ['Treino', cola.treino]].forEach(([label, text]) => {
+        card.appendChild(el('div', { className: 'cola-item' },
+            el('h2', { className: 'cola-label' }, label),
+            el('p', {}, text)
+        ));
+    });
+    return card;
+}
+
+function renderSymptoms(sintomas) {
+    const section = el('section', { className: 'detail-section cola-symptoms' });
+    section.appendChild(el('h2', { className: 'detail-section-title' }, 'SE ACONTECER ISTO'));
+    const list = el('dl', {});
+    sintomas.forEach(([sintoma, saida]) => {
+        list.appendChild(el('div', { className: 'cola-symptom' },
+            el('dt', {}, sintoma),
+            el('dd', {}, saida)
+        ));
+    });
+    section.appendChild(list);
+    return section;
+}
+
+function renderSteps(passos) {
+    const section = el('section', { className: 'detail-section cola-steps' });
+    section.appendChild(el('h2', { className: 'detail-section-title' }, 'PASSO A PASSO'));
+    section.appendChild(el('ol', {}, passos.map((p) => el('li', {}, p))));
+    return section;
+}
+
+function renderReadAll(content) {
+    content.hidden = true;
+    const btn = el('button', {
+        className: 'read-all-btn',
+        type: 'button',
+        'aria-expanded': 'false',
+        onClick: () => {
+            content.hidden = !content.hidden;
+            btn.setAttribute('aria-expanded', String(!content.hidden));
+            btn.textContent = content.hidden ? 'LER TUDO' : 'RECOLHER';
+        }
+    }, 'LER TUDO');
+    return el('div', { className: 'read-all' }, btn, content);
+}
+
+/** Todos os trechos marcados de uma manobra, em qualquer stance/lado. */
+function allMarks(trickId) {
+    const out = [];
+    for (const [key, list] of Object.entries(getAllHighlights())) {
+        const [id, stance, side] = key.split('|');
+        if (id !== trickId) continue;
+        list.forEach((hl) => { if (hl.text) out.push({ hl, stance, side }); });
+    }
+    return out;
+}
+
+function renderMarkedPassages(items) {
+    const section = el('section', { className: 'detail-section marked-passages' });
+    section.appendChild(el('h2', { className: 'detail-section-title' }, 'TRECHOS QUE VOCÊ MARCOU'));
+    section.appendChild(el('ul', {}, items.map(({ hl, stance, side }) => {
+        const color = HIGHLIGHT_COLORS.find((c) => c.id === hl.color) || HIGHLIGHT_COLORS[0];
+        return el('li', {},
+            el('span', { className: 'marked-text', style: { backgroundColor: color.css } }, hl.text),
+            el('small', {}, side ? `${stance} · ${side}` : stance)
+        );
+    })));
+    return section;
 }
 
 /** Player de vídeo de referência (manobra real). Tap pra tocar, sem áudio. */
@@ -493,7 +592,7 @@ function enableHighlightSelection(contentEl, state) {
     });
 
     function showToolbarAt(rect) {
-        toolbar.style.top = `${window.scrollY + rect.top}px`;
+        toolbar.style.top = `${rect.top}px`;
         toolbar.style.left = `${rect.left + rect.width / 2}px`;
         toolbar.hidden = false;
     }
@@ -512,9 +611,9 @@ function enableHighlightSelection(contentEl, state) {
         showToolbarAt(rect);
     };
 
+    if (selectionListener) document.removeEventListener('selectionchange', selectionListener);
+    selectionListener = onSelChange;
     document.addEventListener('selectionchange', onSelChange);
-
-    // clean-up: quando navega pra outra tela, body perde listener no próximo render
 }
 
 function applySelectionHighlight(contentEl, state, color) {
@@ -542,20 +641,12 @@ function applySelectionHighlight(contentEl, state, color) {
         range.insertNode(span);
     }
 
-    // listener de remoção
-    span.addEventListener('click', (e) => {
-        if (confirm('Remover este destaque?')) {
-            const parent = span.parentNode;
-            while (span.firstChild) parent.insertBefore(span.firstChild, span);
-            parent.removeChild(span);
-            parent.normalize();
-            saveHighlightsFromDom(contentEl, state);
-        }
-    });
+    const entry = { start, end, color: color.id, text };
+    enableRemoval(contentEl, span, state, entry);
 
     // salva
     const all = getHighlights(state.trick.id, state.stance, state.side);
-    all.push({ start, end, color: color.id, text });
+    all.push(entry);
     setHighlights(state.trick.id, state.stance, all, state.side);
 
     // fecha seleção e toolbar
@@ -574,16 +665,42 @@ function getRangeOffsets(contentEl, range) {
     return { start, end };
 }
 
-/** Reaplica highlights salvos no DOM já renderizado. */
+/** Toque num trecho marcado: remove só ele. */
+function enableRemoval(contentEl, span, state, entry) {
+    span.addEventListener('click', () => {
+        if (!confirm('Remover este destaque?')) return;
+        const parent = span.parentNode;
+        while (span.firstChild) parent.insertBefore(span.firstChild, span);
+        parent.removeChild(span);
+        parent.normalize();
+        const rest = getHighlights(state.trick.id, state.stance, state.side).filter((h) =>
+            !(h.start === entry.start && h.end === entry.end && h.text === entry.text));
+        setHighlights(state.trick.id, state.stance, rest, state.side);
+    });
+}
+
+/**
+ * Reaplica highlights salvos no DOM já renderizado.
+ * Retorna os que não existem mais no texto (continuam salvos).
+ */
 function applyHighlights(contentEl, state) {
     const list = getHighlights(state.trick.id, state.stance, state.side);
-    if (!list || list.length === 0) return;
+    if (!list || list.length === 0) return [];
 
-    // ordena do maior offset pro menor pra não invalidar os seguintes ao modificar DOM
-    const sorted = list.slice().sort((a, b) => b.start - a.start);
+    const text = contentEl.textContent;
+    const missing = [];
+    const found = [];
+    list.forEach((hl) => {
+        const at = locate(text, hl);
+        if (at) found.push({ hl, at });
+        else if (hl.text) missing.push(hl);
+    });
 
-    sorted.forEach((hl) => {
-        const range = createRangeFromOffsets(contentEl, hl.start, hl.end);
+    // do maior offset pro menor pra não invalidar os seguintes ao modificar o DOM
+    found.sort((a, b) => b.at.start - a.at.start);
+
+    found.forEach(({ hl, at }) => {
+        const range = createRangeFromOffsets(contentEl, at.start, at.end);
         if (!range) return;
 
         const color = HIGHLIGHT_COLORS.find((c) => c.id === hl.color) || HIGHLIGHT_COLORS[0];
@@ -600,16 +717,9 @@ function applyHighlights(contentEl, state) {
             range.insertNode(span);
         }
 
-        span.addEventListener('click', () => {
-            if (confirm('Remover este destaque?')) {
-                const parent = span.parentNode;
-                while (span.firstChild) parent.insertBefore(span.firstChild, span);
-                parent.removeChild(span);
-                parent.normalize();
-                saveHighlightsFromDom(contentEl, state);
-            }
-        });
+        enableRemoval(contentEl, span, state, hl);
     });
+    return missing;
 }
 
 /** Cria range a partir de offsets de texto dentro do contentEl. */
@@ -643,28 +753,6 @@ function createRangeFromOffsets(contentEl, start, end) {
     } catch (err) {
         return null;
     }
-}
-
-/** Recalcula lista de highlights a partir dos spans existentes e salva. */
-function saveHighlightsFromDom(contentEl, state) {
-    const spans = contentEl.querySelectorAll('.user-highlight');
-    const list = [];
-    spans.forEach((span) => {
-        const range = document.createRange();
-        range.selectNodeContents(span);
-        const pre = document.createRange();
-        pre.selectNodeContents(contentEl);
-        pre.setEnd(range.startContainer, range.startOffset);
-        const start = pre.toString().length;
-        const end = start + span.textContent.length;
-        list.push({
-            start,
-            end,
-            color: span.dataset.hlColor || 'yellow',
-            text: span.textContent
-        });
-    });
-    setHighlights(state.trick.id, state.stance, list, state.side);
 }
 
 /* ---------------- HELPERS ---------------- */

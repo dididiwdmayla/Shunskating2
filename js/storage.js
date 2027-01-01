@@ -26,8 +26,14 @@ export const STORAGE_KEYS = {
     dailySugg:  `${STORAGE_VERSION}.dailySugg`,  // { date, trickIds, attempts: { [trickId]: lastAttemptDate } }
     onboardingSkatistasDone: `${STORAGE_VERSION}.onboardingSkatistasDone`,
     swipeHintShown:          `${STORAGE_VERSION}.swipeHintShown`,
-    unlockedBots:            `${STORAGE_VERSION}.unlockedBots`     // [botId, ...] — bots especiais desbloqueados
+    unlockedBots:            `${STORAGE_VERSION}.unlockedBots`,    // [botId, ...] — bots especiais desbloqueados
+    dicasExpanded:           `${STORAGE_VERSION}.dicasExpanded`,   // { [sectionId]: true }
+    sfx:                     `${STORAGE_VERSION}.sfx`,             // 1 ligado, 0 desligado
+    eq:                      `${STORAGE_VERSION}.eq`               // { gains: [7], enabled }
 };
+
+/** Metadados dos vídeos gravados. Fora do backup: os arquivos ficam no IndexedDB. */
+export const VIDEOS_META_KEY = `${STORAGE_VERSION}.videosMeta`;
 
 const MATCHES_CAP = 50;
 const BASES_CAP = 10;
@@ -74,13 +80,26 @@ export function remove(key) {
     }
 }
 
-/**
- * Exporta todas as chaves do namespace em objeto único (para backup).
- */
+/** Tipo esperado de cada chave, pra não restaurar lixo por cima do progresso. */
+const SHAPES = {
+    progress: 'object', notes: 'object', favorites: 'array', highlights: 'object',
+    settings: 'object', bombUseful: 'object', links: 'object', goals: 'array',
+    bases: 'array', matches: 'array', medals: 'array', myIdentity: 'object',
+    crew: 'array', crews: 'array', userLines: 'array', suggestedLine: 'object',
+    dailySugg: 'object', onboardingSkatistasDone: 'boolean', swipeHintShown: 'boolean',
+    unlockedBots: 'array', dicasExpanded: 'object', sfx: 'number', eq: 'object'
+};
+
+function shapeOf(value) {
+    return Array.isArray(value) ? 'array' : typeof value;
+}
+
+/** Exporta todas as chaves preenchidas em um objeto único (para backup). */
 export function exportAll() {
     const data = {};
     for (const [name, key] of Object.entries(STORAGE_KEYS)) {
-        data[name] = get(key);
+        const value = get(key);
+        if (value !== null) data[name] = value;
     }
     return {
         version: STORAGE_VERSION,
@@ -89,18 +108,30 @@ export function exportAll() {
     };
 }
 
+/** Nomes das chaves que um backup vai trocar, ou null se o arquivo não serve. */
+export function checkBackup(backup) {
+    if (!backup || backup.version !== STORAGE_VERSION) return null;
+    if (!backup.data || shapeOf(backup.data) !== 'object') return null;
+    const names = Object.keys(STORAGE_KEYS)
+        .filter((n) => backup.data[n] !== undefined && backup.data[n] !== null);
+    if (names.length === 0) return null;
+    if (names.some((n) => shapeOf(backup.data[n]) !== SHAPES[n])) return null;
+    return names;
+}
+
 /**
- * Importa backup validando schema básico.
- * Retorna true se aplicou, false se inválido.
+ * Restaura um backup. Chaves ausentes no arquivo ficam como estão.
+ * Se faltar espaço no meio, desfaz tudo. Retorna true se aplicou.
  */
 export function importAll(backup) {
-    if (!backup || backup.version !== STORAGE_VERSION || !backup.data) return false;
-    for (const [name, key] of Object.entries(STORAGE_KEYS)) {
-        if (backup.data[name] !== undefined) {
-            set(key, backup.data[name]);
-        }
+    const names = checkBackup(backup);
+    if (!names) return false;
+    const before = names.map((n) => [STORAGE_KEYS[n], get(STORAGE_KEYS[n])]);
+    const ok = names.every((n) => set(STORAGE_KEYS[n], backup.data[n]));
+    if (!ok) {
+        before.forEach(([key, value]) => (value === null ? remove(key) : set(key, value)));
     }
-    return true;
+    return ok;
 }
 
 /* ---------- helpers de alto nível ----------
@@ -188,6 +219,11 @@ export function getHighlights(trickId, stance, side) {
     const all = get(STORAGE_KEYS.highlights, {});
     const full = side ? `${trickId}|${stance}|${side}` : `${trickId}|${stance}`;
     return all[full] || [];
+}
+
+/** Highlights: todos, por chave `trickId|stance[|side]`. */
+export function getAllHighlights() {
+    return get(STORAGE_KEYS.highlights, {});
 }
 
 /** Highlights: grava lista. */

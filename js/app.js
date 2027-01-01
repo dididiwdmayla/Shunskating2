@@ -5,7 +5,8 @@
 
 import { registerScreen, navigate, start } from './navigation.js';
 import { el } from './utils.js';
-import { getSettings, isSwipeHintShown, markSwipeHintShown } from './storage.js';
+import { getSettings } from './storage.js';
+import { registerServiceWorker } from './sw-register.js';
 import * as sfx from './sfx.js';
 
 import home from './screens/home.js';
@@ -17,6 +18,7 @@ import game from './screens/game.js';
 import skatistas from './screens/skatistas.js';
 import music from './screens/music.js';
 import historicTricks from './screens/historic-tricks.js';
+import ajustes from './screens/ajustes.js';
 import * as musicMini from './screens/music-mini.js';
 
 /* --- registra telas --- */
@@ -29,6 +31,7 @@ registerScreen('game', game);
 registerScreen('skatistas', skatistas);
 registerScreen('music', music);
 registerScreen('historicTricks', historicTricks);
+registerScreen('ajustes', ajustes);
 
 /* --- Som global em cliques de botão.
  *
@@ -145,113 +148,4 @@ function applySettings() {
 buildBottomNav();
 applySettings();
 start();
-
-/* =========================================================
-   GESTO: DOIS SWIPES da direita pra esquerda = abrir Skatistas
-   Precisa de dois swipes em sequência pra não conflitar com
-   o gesto de voltar do Android (que também vem da borda).
-   Edge zone de 40px; janela de 1200ms entre os dois swipes.
-   ========================================================= */
-
-(function installSwipeGesture() {
-    const EDGE_FRACTION = 0.5;  // metade da tela
-    const MIN_DX = 80;          // px de movimento horizontal mínimo
-    const MAX_DY = 80;          // vertical tolerado
-    const MAX_DURATION = 800;   // ms do swipe em si
-    const DOUBLE_WINDOW = 1200; // ms entre dois swipes pra contar como duplo
-
-    let tStart = null;
-    let tStartSide = null;      // 'right' ou 'left' — qual metade originou
-    let lastRightSwipeAt = 0;
-
-    document.addEventListener('touchstart', (e) => {
-        if (!e.touches || e.touches.length !== 1) return;
-        const t = e.touches[0];
-        const vw = window.innerWidth;
-        // metade direita = candidato a Skatistas (duplo)
-        // metade esquerda = candidato a Música (único)
-        if (t.clientX >= vw * EDGE_FRACTION) {
-            tStartSide = 'right';
-        } else {
-            tStartSide = 'left';
-        }
-        tStart = { x: t.clientX, y: t.clientY, time: Date.now() };
-    }, { passive: true });
-
-    document.addEventListener('touchend', (e) => {
-        if (!tStart) return;
-        const end = (e.changedTouches && e.changedTouches[0]);
-        if (!end) { tStart = null; tStartSide = null; return; }
-        const dx = end.clientX - tStart.x;
-        const dy = Math.abs(end.clientY - tStart.y);
-        const elapsed = Date.now() - tStart.time;
-        const side = tStartSide;
-        tStart = null;
-        tStartSide = null;
-        if (dy >= MAX_DY || elapsed >= MAX_DURATION) return;
-
-        if (side === 'right' && dx < -MIN_DX) {
-            // metade direita + swipe pra esquerda = Skatistas (duplo)
-            const now = Date.now();
-            if (now - lastRightSwipeAt < DOUBLE_WINDOW) {
-                lastRightSwipeAt = 0;
-                sfx.whoosh();
-                navigate('skatistas');
-            } else {
-                lastRightSwipeAt = now;
-                sfx.whoosh();
-                showSwipeFirstFeedback('right');
-            }
-        } else if (side === 'left' && dx > MIN_DX) {
-            // metade esquerda + swipe pra direita = Música (único)
-            sfx.whoosh();
-            navigate('music');
-        }
-    }, { passive: true });
-
-    function showSwipeFirstFeedback(side) {
-        const flash = el('div', { className: `swipe-first-flash swipe-flash-${side}` });
-        document.body.appendChild(flash);
-        setTimeout(() => flash.remove(), 600);
-    }
-})();
-
-/* =========================================================
-   TUTORIAL DO GESTO (primeira vez)
-   ========================================================= */
-
-(function showSwipeHintOnce() {
-    if (isSwipeHintShown()) return;
-    // aguarda carregar tela pra não sobrepor splash
-    setTimeout(() => {
-        const overlay = el('div', { className: 'swipe-hint-overlay' });
-        overlay.appendChild(el('div', { className: 'swipe-hint-arrow' }, '← ←'));
-        overlay.appendChild(el('h2', { className: 'swipe-hint-title' }, 'GESTOS SECRETOS'));
-        overlay.appendChild(el('p', { className: 'swipe-hint-text' },
-            el('strong', {}, 'metade direita → esquerda 2x'),
-            ': abre a galeria de SKATISTAS. duas vezes porque o android usa um swipe só pra voltar.'
-        ));
-        overlay.appendChild(el('p', { className: 'swipe-hint-text' },
-            el('strong', {}, 'metade esquerda → direita 1x'),
-            ': abre a tela de MÚSICA.'
-        ));
-        overlay.appendChild(el('button', {
-            className: 'swipe-hint-btn',
-            type: 'button',
-            onClick: () => {
-                markSwipeHintShown();
-                overlay.classList.add('is-closing');
-                setTimeout(() => overlay.remove(), 250);
-            }
-        }, 'ENTENDI'));
-        // tap fora também fecha
-        overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) {
-                markSwipeHintShown();
-                overlay.classList.add('is-closing');
-                setTimeout(() => overlay.remove(), 250);
-            }
-        });
-        document.body.appendChild(overlay);
-    }, 800);
-})();
+registerServiceWorker();

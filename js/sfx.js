@@ -2,20 +2,15 @@
  * sfx.js — sons de interatividade gerados proceduralmente.
  *
  * Tudo em Web Audio (oscillators, noise, envelopes). Sem arquivos.
- * Toggle global via localStorage (key: shun_v2.sfx).
+ * Toggle global salvo por storage.js (key: shun_v2.sfx).
  */
 
-const STORAGE_KEY = 'shun_v2.sfx';
+import { get, set, STORAGE_KEYS } from './storage.js';
 
 let _ctx = null;
 let _enabled = true;
 
-(function loadPref() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw !== null) _enabled = raw === '1';
-    } catch (e) { /* ignora */ }
-})();
+_enabled = get(STORAGE_KEYS.sfx, 1) === 1;
 
 function ensureCtx() {
     if (_ctx) return _ctx;
@@ -33,7 +28,7 @@ export function isEnabled() { return _enabled; }
 
 export function setEnabled(on) {
     _enabled = !!on;
-    try { localStorage.setItem(STORAGE_KEY, _enabled ? '1' : '0'); } catch (e) {}
+    set(STORAGE_KEYS.sfx, _enabled ? 1 : 0);
 }
 
 /** Resume contexto se estiver suspenso. Chamar em primeira interação. */

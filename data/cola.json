@@ -1,0 +1,256 @@
+{
+  "version": "1.0",
+  "colas": {
+    "ollie": {
+      "frase": "Bate e sobe o joelho de trás.",
+      "erro": "O pé de trás fica embaixo depois da batida e segura o skate no chão.",
+      "conserto": "Pule junto com a batida e puxe o joelho de trás pro peito. Ombros em cima do skate.",
+      "treino": "10 por cima de um tênis deitado. Passou 8, aumente a altura.",
+      "sintomas": [
+        ["Sobe pouco", "Falta tirar o pé de trás. Bata rápido, não forte, e recolha."],
+        ["Sobe de bico e não nivela", "Leve o pé da frente até o nose e empurre de leve pra frente."],
+        ["Cada um sai de um jeito", "Venha em pé e solto, desça pelos joelhos e suba num movimento só."],
+        ["Cai com um pé fora", "Ombros retos na linha do skate até as rodas tocarem."]
+      ],
+      "passos": ["Parado, batida seca e joelho alto", "Andando devagar, 8 de 10", "Por cima de um tênis, 8 de 10", "Por cima de algo da altura de um caixote, 8 de 10", "O mesmo, na velocidade de remada"]
+    },
+    "shove-it": {
+      "frase": "Empurra pro lado dos dedos, corpo parado.",
+      "erro": "O corpo gira ou pula pra frente junto com o skate.",
+      "conserto": "Ombros quietos. O pé de trás empurra o tail e o da frente só sai do caminho.",
+      "treino": "20 só com o pé de trás no skate, vendo a meia volta. Depois 10 valendo."
+    },
+    "varial": {
+      "frase": "Puxa pra trás, ombro parado.",
+      "erro": "A puxada sai reta e o skate foge.",
+      "conserto": "A ponta do pé de trás raspa o tail pro lado do calcanhar, numa curva curta. Pule no lugar.",
+      "treino": "20 puxadas com o pé da frente no chão. Depois 10 valendo."
+    },
+    "fs-180": {
+      "frase": "Torce pra trás, abre o peito.",
+      "erro": "A cabeça para no meio, e o giro morre nos 90.",
+      "conserto": "Antes da batida, leve os ombros um pouco pro lado contrário. Na batida, abra o peito pra frente e siga olhando até o fim.",
+      "treino": "10 pulos de 180 sem skate, 10 meias voltas terminando com as rodas no chão, 10 inteiros.",
+      "sintomas": [
+        ["Para em 90", "Torça mais os ombros antes e continue virando a cabeça."],
+        ["Gira, mas baixo", "Ollie primeiro. O giro começa na batida, e os joelhos sobem."],
+        ["O skate fica pra trás", "Quadril gira junto com o ombro. Os pés acompanham, não empurram."],
+        ["Cai sentado", "Você recuou. Peito em cima do skate até as rodas tocarem."]
+      ],
+      "passos": ["Pulo de 180 sem skate", "Meia volta no ar, resto com as rodas no chão", "Inteiro e baixo, andando devagar", "Inteiro por cima de um skate deitado", "Inteiro, alto e na velocidade"]
+    },
+    "bs-180": {
+      "frase": "Fecha o ombro da frente, queixo no de trás.",
+      "erro": "O medo da parte às cegas faz o corpo recuar e largar o skate.",
+      "conserto": "Ollie primeiro, giro depois. A cabeça puxa pro ombro de trás e o corpo fica em cima do skate.",
+      "treino": "10 half-cabs (fakie BS 180) e depois 10 valendo.",
+      "sintomas": [
+        ["Para em 90", "A cabeça travou. Leve o queixo até o ombro de trás."],
+        ["O skate escapa", "Você girou sem ele. Joelhos altos e pés em cima dos parafusos."],
+        ["Cai sentado", "Peso foi pro calcanhar. Peito em cima do skate."]
+      ],
+      "passos": ["Half-cab confortável", "BS 180 andando devagar", "Por cima de um skate deitado", "Alto e na velocidade"]
+    },
+    "kickflip": {
+      "frase": "Peito alto, quadril em cima.",
+      "erro": "O tronco dobra, o quadril fica atrás e o skate cai na sua frente.",
+      "conserto": "Ollie alto. O pé da frente sai pela borda do calcanhar, perto do nose, e volta pra pegar o skate no ar.",
+      "treino": "5 ollies, 10 flips baixos caindo com os dois pés, 5 altos.",
+      "sintomas": [
+        ["Cai na sua frente", "Quadril em cima dos parafusos e peito alto antes de bater."],
+        ["Gira meia volta", "O pé saiu cedo ou reto. Raspe na diagonal até o canto do nose."],
+        ["Gira demais", "Chute mais leve e pegue com o pé da frente."],
+        ["Cai só com um pé", "Decida pisar antes de bater. Meia tentativa não conta."]
+      ],
+      "passos": ["Parado, só a volta completa", "Andando, baixo, dois pés", "Pegando no ar com o pé da frente", "Alto, com as mãos abaixo do ombro"]
+    },
+    "tre-flip": {
+      "frase": "Raspa pra trás, o da frente só acompanha.",
+      "erro": "A força vai toda pro pé da frente, e o skate vira sem dar a volta.",
+      "conserto": "O giro vem do pé de trás: ponta do pé na beirada do tail, raspando pra trás do corpo. O da frente dá um chute leve e sai.",
+      "treino": "20 raspadas com o pé da frente no chão, 10 varials de 360, 10 valendo.",
+      "sintomas": [
+        ["Vira, mas não dá a volta", "Mais raspada com o pé de trás, menos chute."],
+        ["Dá a volta, mas não vira", "Chute leve pela borda do calcanhar, logo depois da raspada."],
+        ["Passa da volta e foge", "Chute mais leve e pegue com o pé da frente."],
+        ["Cai longe", "Pule no lugar, com o ombro em cima do skate."]
+      ],
+      "passos": ["Varial firme", "Varial flip firme", "Varial de 360", "360 flip caindo com um pé", "Dois pés, andando"]
+    },
+    "heelflip": {
+      "frase": "Pula reto, sai pelo calcanhar.",
+      "erro": "O ombro cai pra frente e o skate sobe de bico.",
+      "conserto": "Ombros em cima do skate. O pé da frente sai pela borda dos dedos, e o calcanhar é o último a soltar.",
+      "treino": "5 ollies, 10 heelflips baixos, 5 altos. Decida pisar antes de bater."
+    },
+    "varial-heelflip": {
+      "frase": "Empurra o tail, calcanhar pro lado.",
+      "erro": "O chute encolhe e o flip fica pela metade.",
+      "conserto": "Chute mais baixo e com a perna mais reta que no heelflip. Recolha a perna pra cair.",
+      "treino": "10 shove-its, 10 heelflips, 10 valendo."
+    },
+    "varial-kickflip": {
+      "frase": "Varial atrás, flip na frente.",
+      "erro": "O chute encolhe por causa da puxada, e o flip não fecha.",
+      "conserto": "Chute com a mesma força do flip normal. Ombros parados.",
+      "treino": "10 varials, 10 flips, 10 valendo."
+    },
+    "double-kickflip": {
+      "frase": "Mais alto e mais rápido, não mais forte.",
+      "erro": "Chute forte e lento: dá uma volta e meia.",
+      "conserto": "Ollie mais alto, pé solto passando rápido pela borda. Espere a segunda lixa pra pisar.",
+      "treino": "10 flips altos, 20 duplos valendo só as duas voltas."
+    },
+    "double-heelflip": {
+      "frase": "Estala e recolhe.",
+      "erro": "O corpo desce antes da segunda volta.",
+      "conserto": "Joelhos no peito e segura. Só pise quando vir a lixa pela segunda vez.",
+      "treino": "10 heelflips altos, 20 duplos valendo só as duas voltas."
+    },
+    "hardflip": {
+      "frase": "Empurra o tail, abre espaço com a perna.",
+      "erro": "O corpo gira junto e vira FS flip.",
+      "conserto": "O pé de trás empurra pro lado dos dedos, e o da frente chuta e sai rápido pra deixar o skate passar. Ombros quase parados.",
+      "treino": "10 shove-its, 10 flips, 10 valendo."
+    },
+    "nollie-late-flip": {
+      "frase": "Nivela, toca na borda, joelho no peito.",
+      "erro": "O toque vem no meio do skate, ou quando ele já está caindo.",
+      "conserto": "O pé de trás empurra o tail cedo pra nivelar. Com o skate reto e alto, só a ponta do pé da frente toca a borda do calcanhar, perto dos parafusos da frente, e sai na hora.",
+      "treino": "10 nollies altos pairando o pé na borda. 20 valendo só a volta completa.",
+      "sintomas": [
+        ["Não gira", "Você apertou o meio. Toque só na borda do calcanhar."],
+        ["Gira meia volta", "Toque mais cedo e tire o pé na hora, como em chapa quente."],
+        ["O pé cai no chão", "Depois do toque, joelho pra cima. Não desça junto."],
+        ["Skate ainda em pé no toque", "Nivele antes: empurre o tail com o pé de trás mais cedo."]
+      ],
+      "passos": ["Nollie alto e reto, 8 de 10", "Nollie pairando o pé na borda, 8 de 10", "Volta completa sem cair em cima, 5 de 10", "Cair com um pé", "Cair com os dois"]
+    },
+    "manual": {
+      "frase": "Senta o quadril, olha longe.",
+      "erro": "O tail bate porque o corpo inteiro foi pra trás.",
+      "conserto": "Pé da frente nos parafusos, pé de trás no tail. Ajuste com quadril e joelhos, não com os braços.",
+      "treino": "Entre dois riscos no chão, a 2 skates de distância. Passou 5 de 10, aumente 1 skate."
+    },
+    "ollie-manual": {
+      "frase": "Já cai sentado.",
+      "erro": "Cai reto e só depois tenta levantar o nose.",
+      "conserto": "Comece a levar o quadril pra trás ainda no ar. Peito em pé.",
+      "treino": "10 subidas com as quatro rodas, 10 manuals no chão, 10 juntando os dois."
+    },
+    "ollie-nose-manual": {
+      "frase": "Sobe inteiro, pé no nose, quadril pra trás.",
+      "erro": "O truck bate no caixote, o skate trava e só você sobe.",
+      "conserto": "Bata mais cedo: risque o chão a um skate do caixote e ajuste. Caia com o pé da frente no começo do nose, joelho dobrado e quadril um pouco atrás dele.",
+      "treino": "10 subidas com as quatro rodas, 10 nosemanuals no chão. Só então junte.",
+      "sintomas": [
+        ["O truck bate no caixote", "Batida tarde ou baixa. Bata antes e recolha o joelho de trás."],
+        ["O nose raspa e trava", "Peso passou do pé da frente. Quadril um pouco atrás e joelho dobrado."],
+        ["As rodas de trás descem", "Falta peso na frente. Pé no nose, não nos parafusos."],
+        ["Você sai correndo na frente", "Perna da frente esticada. Caia com ela dobrada."]
+      ],
+      "passos": ["Ollie por cima de algo da altura do caixote", "Subir com as quatro rodas, 8 de 10", "Nosemanual no chão por 3 skates de distância", "Subir e encostar o nosemanual", "Atravessar o caixote"]
+    },
+    "bs-flip": {
+      "frase": "Chuta cedo, com uns 30 graus de giro.",
+      "erro": "Espera virar demais e chuta de lado.",
+      "conserto": "Comece pelos ombros, chute quase como um flip normal e termine o giro com o skate.",
+      "treino": "10 BS 180, 10 flips, 10 valendo."
+    },
+    "bs-heelflip": {
+      "frase": "Calcanhar cedo, giro vem depois.",
+      "erro": "Gira primeiro e perde o lado do chute.",
+      "conserto": "Chute com uns 30 graus de giro, quase como um heelflip normal, e deixe o corpo terminar.",
+      "treino": "10 BS 180, 10 heelflips, 10 valendo."
+    },
+    "bigspin": {
+      "frase": "Raspa forte, vira meia volta em cima.",
+      "erro": "O skate não completa a volta inteira.",
+      "conserto": "Raspe o tail pra trás com mais força que no varial. O corpo gira só meia volta, puxado pelo ombro.",
+      "treino": "10 varials de 360, 10 BS 180, 10 valendo."
+    },
+    "noseslide|bs": {
+      "frase": "Queixo no pé da frente, pé de trás leve.",
+      "erro": "O quadril fica pro lado do chão, e o pé de trás foge.",
+      "conserto": "Primeiro o ollie, depois a virada. Pise o nose na borda e leve a cabeça junto. Se abortar, saia pisando por cima da borda, nunca com o pé de trás no chão.",
+      "treino": "5 saindo por cima da borda de propósito, 10 valendo.",
+      "sintomas": [
+        ["O corpo cai pra fora", "Cabeça em cima do pé da frente. O pé de trás não empurra o tail."],
+        ["Encaixa e trava", "Vela na borda, um pouco mais de velocidade e menos peso de uma vez."],
+        ["Não encaixa", "Ollie antes da virada. Mire o nose um palmo pra dentro."],
+        ["Desliza e cai na saída", "Olhe o fim da borda e leve o ombro de volta pra linha."]
+      ],
+      "passos": ["Parado em cima do nose, 10 segundos", "Entrar e sair por cima da borda", "Encaixar e segurar", "Deslizar um skate de distância", "5 de 10 em três sessões seguidas"]
+    },
+    "noseslide|fs": {
+      "frase": "Gira só o quadril, olha o fim da borda.",
+      "erro": "Os ombros giram junto, e você desliza sem ver nada.",
+      "conserto": "Ombros quase na linha da borda, quadril virado, peso no pé da frente. A cabeça fica virada pra onde você vai.",
+      "treino": "5 saindo por cima da borda, 10 valendo.",
+      "sintomas": [
+        ["Cai de costas pro chão", "Peso no pé da frente, em cima da borda."],
+        ["Trava e joga pra frente", "Entre mais paralelo e com vela."]
+      ]
+    },
+    "boardslide|bs": {
+      "frase": "Abre o peito, senta no meio.",
+      "erro": "O corpo fica pra trás e o skate foge pra frente.",
+      "conserto": "Meia volta de FS 180. Peso no meio do skate e ombros em cima da borda.",
+      "treino": "10 parado em cima da borda baixa, 10 deslizando devagar."
+    },
+    "boardslide|fs": {
+      "frase": "Gira só o quadril, olha a saída.",
+      "erro": "O corpo inteiro vira e perde o equilíbrio de costas.",
+      "conserto": "Ombros quase retos, quadril virado, olho na saída desde o começo.",
+      "treino": "BS boardslide firme antes. Depois 10 numa borda baixa."
+    },
+    "tailslide|fs": {
+      "frase": "Abre o peito, puxa o tail pra borda.",
+      "erro": "O peso fica no pé da frente e o tail não chega.",
+      "conserto": "Meia volta de FS 180. Joelho da frente alto, pé de trás empurra o tail em cima da borda. Você vê o caminho: olhe pra frente.",
+      "treino": "10 meias voltas de FS 180, 10 só encostando o tail."
+    },
+    "tailslide|bs": {
+      "frase": "Fecha o ombro, senta no tail.",
+      "erro": "O tail encosta, mas o peso não vai junto e escapa.",
+      "conserto": "Meia volta de BS 180. Quadril em cima do pé de trás, joelho da frente alto, olho pra onde você está indo.",
+      "treino": "10 meias voltas de BS 180, 10 só encostando o tail."
+    },
+    "noseblunt|fs": {
+      "frase": "Passa da altura e desce o pé da frente.",
+      "erro": "Falta altura, e as rodas batem na borda.",
+      "conserto": "Ollie mais alto que no tailslide, meia volta de FS 180 e pé da frente descendo até as rodas da frente travarem em cima.",
+      "treino": "10 travadas de 1 segundo num obstáculo baixo, sem deslizar."
+    },
+    "noseblunt|bs": {
+      "frase": "Passa da altura e desce o pé da frente.",
+      "erro": "Falta altura, e as rodas batem na borda.",
+      "conserto": "Ollie mais alto que no tailslide, meia volta de BS 180 e pé da frente descendo até as rodas da frente travarem em cima.",
+      "treino": "10 travadas de 1 segundo num obstáculo baixo, sem deslizar."
+    },
+    "50-50|fs": {
+      "frase": "Ollie reto, cai com os dois trucks.",
+      "erro": "O ombro vira e só um truck encaixa.",
+      "conserto": "Chegue num ângulo pequeno, ombros na linha da borda e peso igual nos dois pés.",
+      "treino": "10 subidas com as quatro rodas, 10 travadas paradas, depois deslize."
+    },
+    "50-50|bs": {
+      "frase": "Mede a borda antes, sobe reto.",
+      "erro": "Sem ver a borda direito, o corpo recua e um truck cai.",
+      "conserto": "Olhe a borda na chegada e leve o quadril pra cima dela. Ombros na linha.",
+      "treino": "10 travadas paradas, 10 deslizando um palmo."
+    },
+    "nosegrind|fs": {
+      "frase": "Pisa o degrau com o pé da frente.",
+      "erro": "O tail abre e vira crooked.",
+      "conserto": "Pé da frente no nose, pé de trás segura o tail na linha. Ombros na linha da borda.",
+      "treino": "Nosemanual firme antes. Depois 10 travadas paradas."
+    },
+    "nosegrind|bs": {
+      "frase": "Pisa o degrau com o pé da frente.",
+      "erro": "O corpo fica pra fora da borda e o truck escapa.",
+      "conserto": "Quadril em cima da borda, pé da frente no nose, pé de trás mantém o tail na linha.",
+      "treino": "Nosemanual firme antes. Depois 10 travadas paradas."
+    }
+  }
+}

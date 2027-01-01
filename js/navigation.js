@@ -97,7 +97,8 @@ function updatePageMarker(screenId) {
         trickDetail: '// pg. 02b //',
         game:        '// pg. 03 //',
         metas:       '// pg. 04 //',
-        dicas:       '// pg. 05 //'
+        dicas:       '// pg. 05 //',
+        ajustes:     '// pg. 06 //'
     };
     marker.textContent = labels[screenId] || `// ${screenId} //`;
 }

@@ -28,6 +28,12 @@ export function el(tag, attrs = {}, ...children) {
     return node;
 }
 
+/** Movimento reduzido: pelo sistema ou pela tela de Ajustes. */
+export function prefersReducedMotion() {
+    return document.body.classList.contains('reduced-motion')
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 /** Escape HTML (para quando precisamos mostrar input do usuário como texto). */
 export function escapeHtml(str) {
     if (str == null) return '';

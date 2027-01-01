@@ -18,7 +18,7 @@
  * da categoria (flatground/slides/grinds/etc).
  */
 
-import { el } from '../utils.js';
+import { el, prefersReducedMotion } from '../utils.js';
 import { getBombUseful, toggleBombUseful } from '../storage.js';
 
 const IDEAS_PER_EXPLOSION = 3;
@@ -87,7 +87,7 @@ function triggerBomb(btn, trick, tricksData) {
     isFusing = true;
 
     // respeita reduced motion: pula direto pro overlay
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     if (reduced) {
         isFusing = false;
         openBombOverlay(trick, tricksData);
