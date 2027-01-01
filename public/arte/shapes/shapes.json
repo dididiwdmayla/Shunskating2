@@ -29,6 +29,131 @@
    "familia": "rosa",
    "cor": "#F06AA0",
    "fundo": "#1F5FD1"
+  },
+  "kickflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F8F5F"
+  },
+  "heelflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "nollie-late-flip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "tre-flip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F8F5F"
+  },
+  "hardflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "shove-it": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "varial": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F8F5F"
+  },
+  "fs-180": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#F06AA0"
+  },
+  "bigspin": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "bs-flip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F8F5F"
+  },
+  "varial-kickflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#F06AA0"
+  },
+  "varial-heelflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "double-kickflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "double-heelflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F8F5F"
+  },
+  "bs-heelflip": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#F06AA0"
+  },
+  "boardslide": {
+   "familia": "azul",
+   "cor": "#1F5FD1",
+   "fundo": "#F7C600"
+  },
+  "tailslide": {
+   "familia": "azul",
+   "cor": "#1F5FD1",
+   "fundo": "#F06AA0"
+  },
+  "noseblunt": {
+   "familia": "azul",
+   "cor": "#1F5FD1",
+   "fundo": "#F7C600"
+  },
+  "nosegrind": {
+   "familia": "verde",
+   "cor": "#1F8F5F",
+   "fundo": "#F06AA0"
+  },
+  "ollie-manual": {
+   "familia": "rosa",
+   "cor": "#F06AA0",
+   "fundo": "#F7C600"
+  },
+  "ollie-nose-manual": {
+   "familia": "rosa",
+   "cor": "#F06AA0",
+   "fundo": "#1F5FD1"
+  },
+  "casa": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
+  },
+  "gap": {
+   "familia": "azul",
+   "cor": "#1F5FD1",
+   "fundo": "#F7C600"
+  },
+  "amigo": {
+   "familia": "verde",
+   "cor": "#1F8F5F",
+   "fundo": "#F7C600"
+  },
+  "novato": {
+   "familia": "amarelo",
+   "cor": "#F7C600",
+   "fundo": "#1F5FD1"
   }
  }
 }

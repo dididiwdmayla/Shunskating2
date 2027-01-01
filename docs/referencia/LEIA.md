@@ -3,7 +3,9 @@
 Aprovada pelo dono em 01/01/2027.
 
 - `prova-telas.webp`: o clima do app novo. Vale o estilo, não os detalhes. Os bichos e os textos de lá são ilustrativos.
-- `prototipo/`: a impressão das tintas e as 26 manobras em 3D, com um skatista completo, borda, cano e caixote. Tudo já funciona.
+- `prototipo/`: a parede com os 26 shapes, a impressão das tintas e as 26 manobras em 3D, com um skatista completo, borda, cano e caixote. Tudo já funciona.
+
+A arte do app está em `public/arte/`, com as fichas em `docs/arte/fichas-arte-v3.md`.
 
 ## Abrir o protótipo
 
