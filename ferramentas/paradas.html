@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <title>Imagens paradas</title>
+  <canvas id="tela"></canvas>
+  <script type="module">
+    import '/src/tema/tokens.css';
+    import { criaCena } from '/src/componentes/cena/cena.ts';
+    import { ANGULOS, anguloDeEntrada } from '/src/componentes/ver/angulos.ts';
+    import { pintaEstampa } from '/src/componentes/ver/estampa.ts';
+    import { MANOBRAS, principal, temLado } from '/src/nucleo/movimento.ts';
+
+    const tela = document.getElementById('tela'), cena = criaCena(tela);
+    cena.tamanho(390, 406);
+    window.tira = async () => {
+      const saida = {};
+      for (const id in MANOBRAS)
+        for (const lado of temLado(id) ? [1, -1] : [1]) {
+          await pintaEstampa(cena, id, 1);
+          const a = ANGULOS.find((x) => x.id === anguloDeEntrada(id, lado));
+          Object.assign(cena.vista, { yaw: a.yaw, alto: a.alto, modo: a.modo });
+          cena.desenha(id, principal(id), lado, false);
+          saida[id + (temLado(id) ? (lado > 0 ? '-fs' : '-bs') : '')] = tela.toDataURL('image/webp', 0.82).split(',')[1];
+        }
+      return saida;
+    };
+  </script>
+</html>

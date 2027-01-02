@@ -1,0 +1,198 @@
+/* sempre escuro, de dia e de noite: é a tela de cinema da página */
+.ver {
+  --apoio: var(--apoio-escuro);
+  background: var(--preto);
+  color: var(--branco);
+  padding: 32px 0 36px;
+}
+.ver .meio {
+  display: grid;
+  gap: 14px;
+}
+.ver h2 {
+  font-size: 46px;
+}
+.ver-frase {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+.ver-erro,
+.ver-aviso {
+  font-size: 16px;
+  color: var(--cimento);
+}
+.palco {
+  position: relative;
+  margin: 0 calc(-1 * var(--borda));
+  background: var(--azul);
+  overflow: hidden;
+}
+.palco-3d,
+.palco > img {
+  width: 100%;
+  height: min(104vw, 520px);
+  object-fit: cover;
+}
+.palco-3d {
+  position: relative;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.palco-3d > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.espelho {
+  transform: scaleX(-1);
+}
+.palco-instante {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  font-size: 28px;
+  background: var(--preto);
+  color: var(--branco);
+  padding: 7px 14px 8px var(--borda);
+  pointer-events: none;
+}
+.palco-legenda {
+  position: absolute;
+  right: 0;
+  top: 14px;
+  display: grid;
+  gap: 4px;
+  background: var(--preto);
+  color: var(--branco);
+  padding: 8px 14px 9px 12px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.palco-legenda span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.pe-da-frente::before {
+  background: var(--vermelho);
+}
+.pe-de-tras::before {
+  background: var(--amarelo);
+}
+.ombros::before {
+  background: var(--verde);
+}
+.palco-etapas {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 360px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+.palco-etapas button {
+  border-radius: 0;
+  padding: 0;
+  background: var(--preto);
+  color: var(--branco);
+  font-weight: 650;
+}
+.palco-etapas button[aria-pressed='true'] {
+  background: var(--amarelo);
+  color: var(--preto);
+  font-weight: 800;
+}
+.palco-etapas button:focus-visible {
+  outline-color: var(--branco);
+  outline-offset: -5px;
+}
+.ver-dica {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 650;
+  min-height: 4.05em; /* três linhas: a página não pula enquanto a manobra roda */
+}
+.ver .escolhas button[aria-pressed='true'] {
+  background: var(--amarelo);
+  color: var(--preto);
+}
+.ver .escolhas button.da-errado[aria-pressed='true'] {
+  background: var(--branco);
+}
+.ver-instantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.ver-instantes button {
+  min-width: 44px;
+  padding: 0;
+  text-align: left;
+  color: var(--cimento);
+  font-weight: 600;
+}
+.ver-instantes button[aria-current] {
+  color: var(--amarelo);
+  font-weight: 800;
+}
+.ver-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.ver-tocar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--branco);
+  color: var(--preto);
+  font-weight: 750;
+  min-width: 118px;
+}
+.ver-lenta {
+  background: var(--apoio);
+  font-weight: 650;
+}
+.ver-lenta[aria-pressed='true'] {
+  background: var(--amarelo);
+  color: var(--preto);
+}
+.ver-falhou {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+.ver-angulos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 520px;
+}
+.ver-angulos button {
+  padding: 0 2px;
+}
+.ver-lista {
+  display: grid;
+  gap: 14px;
+}
+.ver-lista strong {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+@media (min-width: 800px) {
+  .palco {
+    margin: 0;
+    border-radius: var(--raio);
+  }
+}
