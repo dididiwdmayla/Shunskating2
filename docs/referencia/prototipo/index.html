@@ -58,11 +58,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-o
 #tela{width:100%;height:100%;display:block}
 #instante{position:absolute;left:0;top:14px;font-size:30px;color:#fff;background:var(--preto);padding:5px 14px 7px 20px;pointer-events:none}
 #pesinho{position:absolute;right:0;top:14px;color:#fff;background:var(--preto);padding:7px 16px 8px 12px;font-size:14px;font-weight:650;display:grid;gap:4px;pointer-events:none}
-#pesinho i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:2px solid var(--preto)}
+#pesinho[hidden]{display:none}#pesinho i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:2px solid var(--preto)}
 .linha{display:flex;flex-wrap:wrap;gap:8px}
 #giro button{background:#2b2f34;border-radius:8px;padding:0 12px;font-weight:650}
 #giro button[aria-pressed=true]{background:var(--amarelo);color:var(--preto)}
 #giro #vistas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:460px}#giro #vistas button{padding:0;min-width:0}
+#giro #etapas{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:8px;overflow:hidden;max-width:360px;touch-action:manipulation}#giro #etapas button{border-radius:0;padding:0;background:var(--preto);color:#fff}#giro #etapas button[aria-pressed=true]{background:var(--amarelo);color:var(--preto)}
 #giro .passos{gap:0 14px}#giro .passos button{background:none;padding:0;color:#b9bfbc;min-height:40px;font-weight:600}
 #giro .passos button[aria-current=true]{color:var(--amarelo)}
 #giro h3{font-size:16px;margin:10px 0 -4px;font-weight:650}
@@ -74,12 +75,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--amarelo);margin:0}
 <h2 id="manobra">Noseslide</h2><p id="frase3"></p><p id="erro3"></p>
 <div class="linha" id="lados" role="group" aria-label="Lado da borda"></div>
 <div class="linha" id="formas" role="group" aria-label="Forma de mandar"></div>
-<div id="palco"><canvas id="tela" aria-label="Skate e pernas em três dimensões. Arraste para olhar de outro ângulo."></canvas><div id="instante" class="forte"></div><div id="pesinho"><span><i style="background:var(--vermelho)"></i>Pé da frente</span><span><i style="background:var(--amarelo)"></i>Pé de trás</span><span id="legOmbro" hidden><i style="background:var(--verde)"></i>Ombros</span></div></div>
+<div id="palco"><canvas id="tela" aria-label="A manobra em três dimensões. Arraste para olhar de outro ângulo. Toque para mostrar as pernas, depois o corpo todo."></canvas><div id="instante" class="forte"></div><div id="pesinho"><span><i style="background:var(--vermelho)"></i>Pé da frente</span><span><i style="background:var(--amarelo)"></i>Pé de trás</span><span id="legOmbro" hidden><i style="background:var(--verde)"></i>Ombros</span></div><div id="etapas" role="group" aria-label="Quanto do skatista aparece"><button data-e="1">Skate</button><button data-e="2">Pernas</button><button data-e="3">Corpo</button></div></div>
 <p id="dica3" aria-live="polite"></p>
 <div class="linha" id="vistas" role="group" aria-label="De onde olhar"></div>
 <div class="linha passos" id="passos" role="group" aria-label="Instantes"></div>
 <input type="range" id="tempo" min="0" max="1000" value="0" aria-label="Momento da manobra">
-<div class="linha"><button id="toca"></button><button id="lento">Câmera lenta</button><button id="corpo">Corpo</button><button id="cabeca">Cabeça</button><button id="base">Goofy</button></div>
+<div class="linha"><button id="toca"></button><button id="lento">Câmera lenta</button><button id="base">Goofy</button></div>
 <h3>No chão</h3><div class="linha" id="chips-chao"></div>
 <h3>Na borda e no cano</h3><div class="linha" id="chips-borda"></div>
 <h3>Manual</h3><div class="linha" id="chips-manual"></div>
@@ -116,7 +117,7 @@ $('imprimir').onclick=()=>{if(imprimindo||nivel[sel.id]>4)return;const s=sel,n=n
 
 const FR={"ollie": ["Bate e sobe o joelho de trás.", "O pé de trás fica embaixo depois da batida e segura o skate no chão."], "shove-it": ["Empurra pro lado dos dedos, corpo parado.", "O corpo gira ou pula pra frente junto com o skate."], "varial": ["Puxa pra trás, ombro parado.", "A puxada sai reta e o skate foge."], "fs-180": ["Torce pra trás, abre o peito.", "A cabeça para no meio, e o giro morre nos 90."], "bs-180": ["Fecha o ombro da frente, queixo no de trás.", "O medo da parte às cegas faz o corpo recuar e largar o skate."], "kickflip": ["Peito alto, quadril em cima.", "O tronco dobra, o quadril fica atrás e o skate cai na sua frente."], "tre-flip": ["Raspa pra trás, o da frente só acompanha.", "A força vai toda pro pé da frente, e o skate vira sem dar a volta."], "heelflip": ["Pula reto, sai pelo calcanhar.", "O ombro cai pra frente e o skate sobe de bico."], "varial-heelflip": ["Empurra o tail, calcanhar pro lado.", "O chute encolhe e o flip fica pela metade."], "varial-kickflip": ["Varial atrás, flip na frente.", "O chute encolhe por causa da puxada, e o flip não fecha."], "double-kickflip": ["Mais alto e mais rápido, não mais forte.", "Chute forte e lento: dá uma volta e meia."], "double-heelflip": ["Estala e recolhe.", "O corpo desce antes da segunda volta."], "hardflip": ["Empurra o tail, abre espaço com a perna.", "O corpo gira junto e vira FS flip."], "nollie-late-flip": ["Nivela, toca na borda, joelho no peito.", "O toque vem no meio do skate, ou quando ele já está caindo."], "manual": ["Senta o quadril, olha longe.", "O tail bate porque o corpo inteiro foi pra trás."], "ollie-manual": ["Já cai sentado.", "Cai reto e só depois tenta levantar o nose."], "ollie-nose-manual": ["Sobe inteiro, pé no nose, quadril pra trás.", "O truck bate no caixote, o skate trava e só você sobe."], "bs-flip": ["Chuta cedo, com uns 30 graus de giro.", "Espera virar demais e chuta de lado."], "bs-heelflip": ["Calcanhar cedo, giro vem depois.", "Gira primeiro e perde o lado do chute."], "bigspin": ["Raspa forte, vira meia volta em cima.", "O skate não completa a volta inteira."], "noseslide|bs": ["Queixo no pé da frente, pé de trás leve.", "O quadril fica pro lado do chão, e o pé de trás foge."], "noseslide|fs": ["Gira só o quadril, olha o fim da borda.", "Os ombros giram junto, e você desliza sem ver nada."], "boardslide|bs": ["Abre o peito, senta no meio.", "O corpo fica pra trás e o skate foge pra frente."], "boardslide|fs": ["Gira só o quadril, olha a saída.", "O corpo inteiro vira e perde o equilíbrio de costas."], "tailslide|fs": ["Abre o peito, puxa o tail pra borda.", "O peso fica no pé da frente e o tail não chega."], "tailslide|bs": ["Fecha o ombro, senta no tail.", "O tail encosta, mas o peso não vai junto e escapa."], "noseblunt|fs": ["Passa da altura e desce o pé da frente.", "Falta altura, e as rodas batem na borda."], "noseblunt|bs": ["Passa da altura e desce o pé da frente.", "Falta altura, e as rodas batem na borda."], "50-50|fs": ["Ollie reto, cai com os dois trucks.", "O ombro vira e só um truck encaixa."], "50-50|bs": ["Mede a borda antes, sobe reto.", "Sem ver a borda direito, o corpo recua e um truck cai."], "nosegrind|fs": ["Pisa o degrau com o pé da frente.", "O tail abre e vira crooked."], "nosegrind|bs": ["Pisa o degrau com o pé da frente.", "O corpo fica pra fora da borda e o truck escapa."]};
 /* ---- o skate e as pernas */
-let man='noseslide',lado=-1,t=0,toca=!parado,lento=true,goofy=false,comCorpo=true,comCabeca=true,forma='',ant=0,visivel=true;
+let man='noseslide',lado=-1,t=0,toca=!parado,lento=true,goofy=false,etapa=1,mudava=false,forma='',ant=0,visivel=true;
 const grupos={chao:[],borda:[],manual:[]};
 for(const [k,m] of Object.entries(MANOBRAS))grupos[m.chao||m.borda=='caixa'?'manual':m.borda?'borda':'chao'].push(k);
 const cena=criaCena($('tela'));
@@ -124,28 +125,30 @@ const cena=criaCena($('tela'));
 (async()=>{let b;try{b=Uint8Array.from(atob((await import('./skatista.js')).default),c=>c.charCodeAt(0)).buffer}catch{try{const r=await fetch('./skatista.glb');if(!r.ok)return;b=await r.arrayBuffer()}catch{return}}cena.modelo(b);quadro()})();
 const VISTAS={Frente:[-24,12,'corpo'],Costas:[-204,16,'corpo'],'Trás':[-97,14,'corpo'],'Cima':[-14,80,'cima'],'Pés':[-24,14,'pes']};
 let vista='Frente';
-const mira=n=>{vista=n;let [y,a,m]=VISTAS[n];if(n=='Pés'&&MANOBRAS[man].flip>0)y=158;if(goofy&&n!='Trás'&&n!='Cima')y=-y;[cena.vista.yaw,cena.vista.alto,cena.vista.modo]=[y,a,m];$('legOmbro').hidden=n!='Cima'};
+const mira=n=>{vista=n;let [y,a,m]=VISTAS[n];if(n=='Pés'&&MANOBRAS[man].flip>0)y=158;if(goofy&&n!='Trás'&&n!='Cima')y=-y;[cena.vista.yaw,cena.vista.alto,cena.vista.modo]=[y,a,m];if(n=='Pés'||n=='Cima')aparece(Math.max(2,etapa));$('legOmbro').hidden=n!='Cima'||etapa<3};
+// toque na cena: só o skate, depois as pernas, depois o corpo todo
+const aparece=n=>{if(n!=etapa){etapa=n;cena.etapa(n,parado)}for(const b of $('etapas').children)b.setAttribute('aria-pressed',b.dataset.e==n);$('pesinho').hidden=n<2;$('legOmbro').hidden=vista!='Cima'||n<3};
 function arte(){const s=S.find(s=>s.id==man)||sel,n=Math.max(1,nivel[s.id]);cena.estampa(c=>{c.fillStyle='#DFB98A';c.fillRect(0,0,240,930);if(n>4){c.fillStyle=s.fundo;c.fillRect(0,0,240,930)}
  for(const [k,tt,cor] of [[4,'branco',COR.branco],[3,'cor',s.cor],[2,'vermelho',COR.vermelho],[1,'preto',COR.preto]])if(n>=k){c.fillStyle=cor;c.fill(new Path2D($(s.id+'-'+tt).getAttribute('d')),'evenodd')}})}
 function quadro(){const p=cena.desenha(man,Math.min(1,t),lado,goofy,forma);if($('instante').textContent!=p.instante||$('dica3').dataset.k!=man+lado+forma){$('instante').textContent=p.instante;$('dica3').dataset.k=man+lado+forma;$('dica3').textContent=dica(man,p.instante,lado,forma)}for(const b of $('passos').children)b.setAttribute('aria-current',b.textContent==p.instante)}
-function laco(h){const d=ant?Math.min(60,h-ant):0;ant=h;if(toca&&visivel){t+=d/(lento?6500:1700);if(t>1.1)t=0;quadro();$('tempo').value=Math.min(1,t)*1000}requestAnimationFrame(laco)}
+function laco(h){const d=ant?Math.min(60,h-ant):0;ant=h;const m=cena.mudando();if(toca&&visivel){t+=d/(lento?6500:1700);if(t>1.1)t=0;quadro();$('tempo').value=Math.min(1,t)*1000}else if(m||mudava)quadro();mudava=m;requestAnimationFrame(laco)}
 function poe(){const m=MANOBRAS[man],tl=temLado(man),f=FR[tl?man+(lado>0?'|fs':'|bs'):man]||['',''];
  $('manobra').textContent=(tl?(lado>0?'FS ':'BS '):'')+(tl&&m.nome!='50-50'?m.nome.toLowerCase():m.nome);$('frase3').textContent=f[0];$('erro3').textContent='Erro comum: '+f[1];
  $('lados').hidden=!tl;$('lados').innerHTML=tl?`<button data-l="1" aria-pressed="${lado>0}">FS, na frente</button><button data-l="-1" aria-pressed="${lado<0}">BS, nas costas</button>`:'';
  {const fs=formas(man);$('formas').hidden=fs.length<2;$('formas').innerHTML=fs.length<2?'':fs.map(f=>`<button data-f="${f.id}" class="${f.erro?'erro':''}" aria-pressed="${f.id==forma}">${f.nome}</button>`).join('')}
  $('passos').innerHTML=instantes(man,forma).map(([q,n])=>`<button data-q="${q}">${n}</button>`).join('');
- $('toca').textContent=toca?'Pausar':'Rodar';$('lento').setAttribute('aria-pressed',lento);$('corpo').setAttribute('aria-pressed',comCorpo);$('cabeca').setAttribute('aria-pressed',comCabeca);$('base').setAttribute('aria-pressed',goofy);
+ $('toca').textContent=toca?'Pausar':'Rodar';$('lento').setAttribute('aria-pressed',lento);$('base').setAttribute('aria-pressed',goofy);
  for(const g in grupos)$('chips-'+g).innerHTML=grupos[g].map(k=>`<button data-m="${k}" aria-pressed="${k==man}">${MANOBRAS[k].nome}</button>`).join('');
  $('vistas').innerHTML=Object.keys(VISTAS).map(v=>`<button aria-pressed="${v==vista}">${v}</button>`).join('');quadro()}
 function troca(k,l){if(k!=man||!forma)forma=formas(k)[0].id;man=k;if(l)lado=l;if(!formas(k).some(f=>f.id==forma))forma=formas(k)[0].id;t=0;mira(temLado(k)&&lado>0?'Costas':'Frente');arte();poe()}
-$('giro').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)troca(b.dataset.m);else if(b.dataset.l)troca(man,+b.dataset.l);else if(b.dataset.f){forma=b.dataset.f;t=0;toca=!parado;poe()}else if(b.dataset.q){t=+b.dataset.q+.03;toca=false;poe();$('tempo').value=t*1000}else if(b.parentNode.id=='vistas'){mira(b.textContent);poe()}};
-$('toca').onclick=()=>{toca=!toca;if(t>=1)t=0;poe()};$('lento').onclick=()=>{lento=!lento;poe()};$('base').onclick=()=>{goofy=!goofy;troca(man)};$('corpo').onclick=()=>{comCorpo=!comCorpo;cena.corpo(comCorpo);poe()};$('cabeca').onclick=()=>{comCabeca=!comCabeca;cena.cabeca(comCabeca);poe()};
+$('giro').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)troca(b.dataset.m);else if(b.dataset.l)troca(man,+b.dataset.l);else if(b.dataset.e){aparece(+b.dataset.e);quadro()}else if(b.dataset.f){forma=b.dataset.f;t=0;toca=!parado;if(formas(man).find(f=>f.id==forma).erro)aparece(3);poe()}else if(b.dataset.q){t=+b.dataset.q+.03;toca=false;poe();$('tempo').value=t*1000}else if(b.parentNode.id=='vistas'){mira(b.textContent);poe()}};
+$('toca').onclick=()=>{toca=!toca;if(t>=1)t=0;poe()};$('lento').onclick=()=>{lento=!lento;poe()};$('base').onclick=()=>{goofy=!goofy;troca(man)};
 $('tempo').oninput=e=>{t=e.target.value/1000;toca=false;poe()};
-let px=0,py=0,pega=0;const pl=$('palco');
-pl.onpointerdown=e=>{pega=1;px=e.clientX;py=e.clientY;pl.setPointerCapture(e.pointerId)};
+let px=0,py=0,pega=0,ix=0,iy=0,quando=0;const pl=$('palco');
+pl.onpointerdown=e=>{if(e.target.closest('button'))return;pega=1;ix=e.clientX;iy=e.clientY;quando=e.timeStamp;px=e.clientX;py=e.clientY;pl.setPointerCapture(e.pointerId)};
 pl.onpointermove=e=>{if(!pega)return;cena.vista.yaw-=(e.clientX-px)*.5;cena.vista.alto=Math.max(-4,Math.min(86,cena.vista.alto+(e.clientY-py)*.35));px=e.clientX;py=e.clientY;quadro()};
-pl.onpointerup=pl.onpointercancel=()=>pega=0;
+pl.onpointerup=e=>{if(pega&&e.timeStamp-quando<350&&Math.hypot(e.clientX-ix,e.clientY-iy)<9){aparece(etapa%3+1);quadro()}pega=0};pl.onpointercancel=()=>pega=0;
 new IntersectionObserver(e=>visivel=e[0].isIntersecting).observe(pl);new ResizeObserver(()=>quadro()).observe(pl);
-window.__t=(m,x,l,f,v)=>{troca(m,l);if(f)forma=f;if(v)mira(v);t=x;toca=false;poe()};
-pinta();troca('noseslide',-1);requestAnimationFrame(laco)}</script>
+window.__e=()=>etapa;window.__t=(m,x,l,f,v)=>{troca(m,l);if(f)forma=f;if(v)mira(v);t=x;toca=false;poe()};
+pinta();aparece(1);troca('noseslide',-1);requestAnimationFrame(laco)}</script>
 </body></html>

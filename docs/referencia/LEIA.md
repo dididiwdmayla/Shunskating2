@@ -27,6 +27,7 @@ Não envie esses três arquivos no commit. Sem o `skatista.glb`, a página mostr
 | `movimento.js` | As manobras em números, sem tela. `pose()` dá a posição do skate, dos pés, do quadril, dos ombros, das mãos e da cabeça em cada instante. `formas()` lista as versões de cada manobra. `instantes()` e `dica()` dão os nomes e as frases |
 | `movimento.teste.mjs` | `node movimento.teste.mjs`. Confere as 50 versões: sentidos, lado da borda, distância da chegada, ordem ombro e skate, nenhum salto entre quadros, nenhuma dica faltando |
 | `cena.js` | Desenha o que `movimento.js` devolve. Cores chapadas, contorno preto e sombra dura |
+| `medida-dos-pes.js` | Conta os quadros com um pé atravessando o shape |
 | `corpo3d.js` | Lê o `skatista.glb` e põe os 15 ossos onde `movimento.js` mandou. Se o modelo não chega, `cena.js` desenha o corpo em código |
 | `index.html` | A página de teste |
 
@@ -50,12 +51,22 @@ Não envie esses três arquivos no commit. Sem o `skatista.glb`, a página mostr
 
 ## O skatista
 
-**Fica fora do app por enquanto.** O dono achou o movimento do boneco ainda duro e vai testar vídeos gerados, com o 3D ou uma filmagem real de guia. O app usa só o skate e os tênis (`cena.corpo(false)`). O modelo fica guardado aqui.
+**Aparece em três etapas:** só o skate, depois as pernas, depois o corpo todo. Cada toque na cena passa para a seguinte e, da terceira, volta ao skate. `cena.etapa(n)` troca, com a câmera abrindo e o corpo crescendo de baixo para cima; `cena.mudando()` diz se ainda está trocando.
 
 - **Modelo:** `public/arte/3d/skatista.glb`, 393 KB (221 KB compactado), 21 mil triângulos, uma malha só, sem textura. Gerado pelo dono a partir da arte dele e tratado pela coordenação. Como foi feito: `docs/arte/skatista-3d/`.
 - **Cores:** uma por região, na própria malha (`COLOR_0`), cortadas na linha certa. A sombra é a mesma cor mais escura. Trocar a roupa é trocar a cor da região.
 - **Ossos:** `quadril`, `coluna`, `peito`, `pescoco`, `cabeca` e, com final `E` ou `D`, `coxa`, `canela`, `braco`, `antebraco`, `mao`. Em repouso, y segue o osso e z é a frente da pessoa. Medidas em centímetros.
 - **Os tênis e as meias não estão no modelo.** São os de `cena.js`, que encaixam no shape e têm as cores de frente e de trás.
 - **Goofy** não espelha a malha: o pé da frente passa a ser o direito.
-- **Sem cabeça:** os triângulos da cabeça ficam no fim da lista, e `extras.corpo` diz onde ela começa.
+- **Etapas:** na lista de triângulos vêm primeiro as pernas, depois tronco e braços, depois a cabeça. `extras.pernas` e `extras.corpo` dizem onde cada parte acaba.
 - **Conferido:** nas 50 versões, em regular e goofy, nenhum osso salta entre quadros nem estica mais de um terço.
+
+## Os pés
+
+Refeitos em 02/01/2027, com base numa filmagem do dono mandando 360 flip. Não simplifique:
+
+- **Calcanhar:** sobe na batida, com a ponta apoiada. O tênis dobra na bola do pé (`dobraTenis`).
+- **No ar:** o pé fica pendurado, com a ponta para baixo. O de trás sai do tail por último e sobe atrasado.
+- **Na queda:** o pé da frente pega primeiro, e os calcanhares assentam depois.
+- **Folga:** `folga()` mantém o pé acima do skate enquanto ele gira embaixo.
+- **Medida:** `medida-dos-pes.js` conta os quadros com um pé atravessando o shape. Hoje são 43 em 7.550, somando as 50 versões. Não deixe subir.

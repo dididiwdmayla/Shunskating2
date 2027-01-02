@@ -74,7 +74,17 @@ export function criaCena(tela) {
   const SZ = i => -14.5 * Math.cos(Math.PI * i);
   const gSola = grade(26, 12, (i, j) => { if (i == 0 || i == 1) return [0, 1.35, SZ(i) * 1.03]; const s = SZ(i), w = sola(s) + .35, a = -Math.PI / 2 + 2 * Math.PI * j, c = Math.cos(a), n = Math.sin(a); return [w * Math.sign(c) * Math.abs(c) ** .35, 1.35 + 1.35 * Math.sign(n) * Math.abs(n) ** .35, s * 1.02] });
   const gCabedal = grade(26, 14, (i, j) => { if (i == 0 || i == 1) return [0, 2.4, SZ(i) * .98]; const s0 = SZ(i), s = s0 * .97, w = sola(s0) * .98, h = altura(s0), a = Math.PI * j; return [w * Math.cos(a) * (1 - .25 * Math.sin(a) ** 3), 2.2 + (h - 2.2) * Math.sin(a) ** .62, s] });
-  const tenis = (luz, sombra) => { const g = new THREE.Group(); g.scale.setScalar(1.06); cena.add(g); peca(g, gSola, tinta(C.branco, '#C4C7C0')); peca(g, gCabedal, tinta(luz, sombra)); return g };
+  const tenis = (luz, sombra) => { const g = new THREE.Group(), gs = [gSola.clone(), gCabedal.clone()]; g.scale.setScalar(1.06); cena.add(g); peca(g, gs[0], tinta(C.branco, '#C4C7C0')); peca(g, gs[1], tinta(luz, sombra)); g.userData = { gs, dobra: 0 }; return g };
+  // o tênis dobra na bola do pé: quando o calcanhar sobe, a ponta continua deitada na lixa
+  const DOBRA = 3.2, CURVA = 5.5, bases = [gSola, gCabedal].map(g => [g.attributes.position.array.slice(), g.attributes.normal.array.slice()]);
+  function dobraTenis(g, b) {
+    if (Math.abs(b - g.userData.dobra) < .002) return; g.userData.dobra = b;
+    g.userData.gs.forEach((geo, k) => { const [P, N] = bases[k], p = geo.attributes.position.array, n = geo.attributes.normal.array;
+      for (let i = 0; i < P.length; i += 3) { const y = P[i + 1], z = P[i + 2], m = Math.min(Math.max((z - DOBRA) / CURVA, 0), 1), a = b * m, s = Math.sin(a), c = Math.cos(a), r = b ? CURVA / b : 0, resto = Math.max(0, z - DOBRA - CURVA);
+        if (!m || !b) { p[i + 1] = y; p[i + 2] = z; n[i + 1] = N[i + 1]; n[i + 2] = N[i + 2]; continue }
+        p[i + 1] = r * (1 - c) + resto * s + y * c; p[i + 2] = DOBRA + r * s + resto * c - y * s; n[i + 1] = N[i + 1] * c + N[i + 2] * s; n[i + 2] = N[i + 2] * c - N[i + 1] * s }
+      geo.attributes.position.needsUpdate = geo.attributes.normal.needsUpdate = true });
+  }
   const pes = [tenis(C.vermelho, '#9E1813'), tenis(C.amarelo, '#B88F00')];
 
   // ---- o corpo. Pernas, braços, mangas e tronco são tubos refeitos a cada quadro
@@ -85,7 +95,6 @@ export function criaCena(tela) {
   const PV = [[-13, 3, 3], [-11, 9, 7], [-7, 16, 11], [-2, 19.4, 12.6], [3, 19, 12.6], [8, 16.8, 11.4], [12, 15.6, 10.6]];
   const pelve = i => { const y = -13 + 25 * i; let k = 1; while (k < PV.length - 1 && PV[k][0] < y) k++; const [a, b, c] = PV[k - 1], [d, e, f] = PV[k], m = (y - a) / (d - a); return [b + (e - b) * m, c + (f - c) * m] };
   peca(quadril, grade(14, 24, (i, j) => { const [a, b] = pelve(i), t = -2 * Math.PI * j; return [a * Math.cos(t), -13 + 25 * i, b * Math.sin(t)] }), calca, T07);
-  const gola = new THREE.Mesh(new THREE.CircleGeometry(6.6, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: C.preto })); cena.add(gola);
   // mãos: palma e dedos num volume só, mais o polegar. +z é a ponta dos dedos
   const gMao = grade(14, 12, (i, j) => { const k = i, a = 2 * Math.PI * j, w = k < .05 ? 1.6 : 2.2 + 2.1 * Math.sin(Math.min(1, k * 1.9) * Math.PI / 2) - 2.4 * Math.max(0, (k - .62) / .38) ** 2, h = 1.9 - 1 * k; return [w * Math.cos(a) * (k > .98 ? .3 : 1), h * Math.sin(a) * (k > .98 ? .3 : 1) - 2.4 * k * k, 17 * k] });
   const gPolegar = grade(6, 8, (i, j) => { const a = 2 * Math.PI * j, r = 1.25 * (i > .9 ? .3 : 1); return [r * Math.cos(a), r * Math.sin(a), 6.5 * i] });
@@ -144,7 +153,11 @@ export function criaCena(tela) {
   // o modelo entra no lugar do corpo feito em código. Os tênis e as meias continuam sendo os de cima
   function modelo(glb) { gente = criaCorpo(glb, LUZT); cena.add(...gente.malhas); sombraG = gente.sombra(CHAO); cena.add(sombraG); return gente }
 
-  let vista = { yaw: -24, alto: 12, zoom: 1, modo: 'corpo' }, comCorpo = true, comCabeca = true;
+  let vista = { yaw: -24, alto: 12, zoom: 1, modo: 'corpo' };
+  // as três etapas: 1 só o skate, 2 com as pernas, 3 o corpo todo. Cada uma tem a distância e a altura da câmera
+  const QUADRO = { 1: [265, 34], 2: [410, 66], 3: [545, 88] }; let etapa = 1, antes = 1, inicio = -1e9, camA = QUADRO[1], camB = QUADRO[1];
+  const anda = () => { const k = Math.min(1, (performance.now() - inicio) / 450); return 1 - (1 - k) ** 3 };
+  function mudaEtapa(n, ja) { const k = anda(); camA = camA.map((v, i) => v + (camB[i] - v) * k); camB = QUADRO[n]; antes = ja ? n : etapa; etapa = n; inicio = ja ? -1e9 : performance.now() }
   const q1 = Q(), q2 = Q(), q3 = Q(), q4 = Q(), CIMA = V(0, 1, 0);
   function desenha(id, t, lado, goofy, forma) {
     const p = pose(id, t, lado, forma), g = goofy ? -1 : 1, ry = a => Q().setFromAxisAngle(Y, -rad(a) * g);
@@ -152,17 +165,20 @@ export function criaCena(tela) {
     board.position.copy(centro); board.quaternion.copy(preso).multiply(ry(p.giro - p.corpo)).multiply(q2.setFromAxisAngle(X, -rad(p.flip) * g));
     balanco.rotation.x = rad(p.rola) * g; trucks.forEach((k, i) => k.rotation.y = -rad(p.truck) * g * (i ? -1 : 1));
     // se a pessoa cai, os pés deixam de seguir o skate e passam a seguir o chão
-    const ref = centro.clone().lerp(V(0, 0, p.quadrilZ * g), p.solo), inclina = Q().setFromAxisAngle(X, rad(p.rola) * g);
+    const ref = centro.clone().lerp(V(0, 0, p.quadrilZ * g), p.solo); if (p.erro && !p.obst) ref.z = p.quadrilZ * g;   // o skate foge para o lado e os pés ficam embaixo do corpo
+    const inclina = Q().setFromAxisAngle(X, rad(p.rola) * g);
     const qq = ry(p.quadrilGiro), eixoX = X.clone().applyQuaternion(qq), frente = V(0, 0, g).applyQuaternion(qq);
-    const tornozelos = [p.frente, p.tras].map(([u, v, ang, h, solto, rola, ponta], i) => {
+    const tornozelos = [p.frente, p.tras].map(([u, v, ang, h, solto, rola, ponta, noAr], i) => {
       const du = bico(u + .5) - bico(u - .5), th = Math.atan2(Math.sin(rad(ang)), g * Math.cos(rad(ang)));
-      const A = V(u, bico(u) + .3 + h * (1 - solto) + 7, v * g).applyQuaternion(inclina); A.y -= 7; A.applyQuaternion(preso).add(centro);
-      const B = V(u, h, v * g).applyQuaternion(rc).add(ref);
+      const A = V(u, bico(u) + .3 + Math.max(0, h) * (1 - solto) + 7, v * g).applyQuaternion(inclina); A.y -= 7; A.applyQuaternion(preso).add(centro);
+      const B = V(u, noAr, v * g).applyQuaternion(rc).add(ref);
       const qa = preso.clone().multiply(inclina).multiply(q1.setFromAxisAngle(Z, Math.atan(du))).multiply(q2.setFromAxisAngle(Y, th)), qb = rc.clone().multiply(q2.setFromAxisAngle(Y, th));
       const f = pes[i]; f.position.copy(A).lerp(B, solto); f.quaternion.copy(qa).slerp(qb, solto);
       // tornozelo: a ponta gira sobre a bola do pé (ou o calcanhar), e o tombo, sobre o lado de fora
       const giraEm = (q, x, z) => { const o = V(x, 0, z), d = o.clone().sub(o.clone().applyQuaternion(q)).applyQuaternion(f.quaternion); f.position.add(d); f.quaternion.multiply(q) };
-      giraEm(q3.setFromAxisAngle(X, rad(ponta)), 0, ponta > 0 ? 6 : -9); giraEm(q4.setFromAxisAngle(Z, rad(rola) * g * (i ? 1 : -1)), 4.6 * g * (i ? -1 : 1), 0);
+      // com o calcanhar alto e a ponta apoiada, o tênis dobra; no ar, só um pouco
+      const dobra = rad(Math.min(46, Math.max(0, ponta))) * (1 - .72 * solto); dobraTenis(f, dobra);
+      giraEm(q3.setFromAxisAngle(X, rad(ponta)), 0, ponta > 0 ? DOBRA * 1.06 : -9); if (dobra > .01) f.position.addScaledVector(CIMA.clone().applyQuaternion(qa), (CURVA / dobra * (1 - Math.cos(dobra))) * 1.06 * (1 - solto)); giraEm(q4.setFromAxisAngle(Z, rad(rola) * g * (i ? 1 : -1)), 4.6 * g * (i ? -1 : 1), 0);
       if (f.position.y < .1) f.position.y = .1;
       return V(0, 8.8, -6.6).applyQuaternion(f.quaternion).add(f.position);
     });
@@ -176,7 +192,6 @@ export function criaCena(tela) {
     const qb = CIMA.clone().applyQuaternion(quadril.quaternion), P0 = H.clone().addScaledVector(qb, 3), P1 = P0.clone().addScaledVector(qb, 20), P2 = P1.clone().addScaledVector(sobe, 31);
     const tr = s => { const k = 1 - s, P = P0.clone().multiplyScalar(k * k).addScaledVector(P1, 2 * s * k).addScaledVector(P2, s * s), tg = P1.clone().sub(P0).multiplyScalar(k).add(P2.clone().sub(P1).multiplyScalar(s)).normalize(); return { P, tg, lado: eixoX.clone().lerp(ox, Math.min(1, s * 1.15)).normalize() } };
     escreve(tronco, tr, rTronco); const topo = tr(1), peito = tr(.84), ex = ox.clone().addScaledVector(peito.tg, -ox.dot(peito.tg)).normalize(), ef = of.clone().addScaledVector(peito.tg, -of.dot(peito.tg)).normalize();
-    gola.position.copy(topo.P); gola.quaternion.setFromUnitVectors(CIMA, topo.tg);
     [0, 1].forEach(i => {
       const fora = ex.clone().multiplyScalar(i ? -1 : 1), O = peito.P.clone().addScaledVector(fora, 16.2), [x, y, z] = p.maos.slice(i * 3, i * 3 + 3);
       const M = O.clone().addScaledVector(fora, x).addScaledVector(CIMA, y).addScaledVector(ef, z), o = doisOssos(O, M, 27, 25, ef.clone().multiplyScalar(-.9).addScaledVector(CIMA, -.5).addScaledVector(fora, .35), ef, 7);
@@ -200,10 +215,14 @@ export function criaCena(tela) {
       });
     }
     regua.position.set(peito.P.x, Math.max(p.y + 34, 46), peito.P.z); regua.quaternion.copy(qo); if (g < 0) regua.quaternion.multiply(q1.setFromAxisAngle(Y, Math.PI));
-    const planta = vista.modo == 'cima', corpoV = comCorpo && !planta; regua.visible = planta;
-    for (const m of [...pernas, quadril, tronco, ...bracos, ...mangas, ...maos]) m.visible = corpoV && !gente; for (const m of meias) m.visible = corpoV;
-    if (gente) { gente.cabeca(comCabeca); for (const m of [...gente.malhas, sombraG]) m.visible = corpoV }
-    gola.visible = corpoV && !comCabeca; cabeca.visible = pescoco.visible = corpoV && comCabeca && !gente;
+    const planta = vista.modo == 'cima', k = anda(), maior = k < 1 ? Math.max(etapa, antes) : etapa, comPes = maior > 1, comPernas = comPes && !planta, comTudo = maior > 2 && !planta; regua.visible = planta && maior > 2;
+    for (const f of pes) f.visible = comPes;
+    for (const m of [...pernas, quadril]) m.visible = comPernas && !gente; for (const m of [tronco, ...bracos, ...mangas, ...maos, cabeca, pescoco]) m.visible = comTudo && !gente; for (const m of meias) m.visible = comPernas;
+    if (gente) {
+      // a parte nova cresce de baixo para cima; a que sai desce até sumir
+      const alto = n => n == 1 ? p.y + 6 : n == 2 ? H.y + 12 : cab.y + 26; gente.ate(maior, k < 1 ? alto(antes) + (alto(etapa) - alto(antes)) * k : 1e4);
+      for (const m of [...gente.malhas, sombraG]) m.visible = comPernas;
+    }
     riscos.forEach((r, i) => r.position.x = (i - 4) * 150 - p.mundo % 150);
     quina.visible = cano.visible = caixa.visible = false;
     if (p.obst) { const o = { quina, cano, caixa }[p.obst.tipo]; o.visible = true; o.position.set((p.obst.de + p.obst.ate) / 2 - p.mundo, 0, p.obst.z * g); o.rotation.y = p.obst.lado * g < 0 ? Math.PI : 0 }
@@ -213,10 +232,10 @@ export function criaCena(tela) {
     LUZT.set(.1, 1, .6).normalize().applyAxisAngle(Y, rad(vista.yaw + 24));
     const r = tela.getBoundingClientRect(), w = Math.max(1, r.width), hh = Math.max(1, r.height), dp = Math.min(2, devicePixelRatio || 1);
     if (tela.width != Math.round(w * dp) || tela.height != Math.round(hh * dp)) { rend.setPixelRatio(dp); rend.setSize(w, hh, false) }
-    cam.aspect = w / hh; const perto = vista.modo == 'pes', cheio = comCorpo && vista.modo == 'corpo', dist = (perto ? 205 : cheio ? 545 : vista.modo == 'cima' ? 290 : 250) / vista.zoom * Math.max(1, .86 / cam.aspect), yw = rad(vista.yaw), al = rad(vista.alto);
-    const alvo = perto ? pes[0].position.clone().lerp(board.position, .5).add(V(0, 6, 0)) : V(0, cheio ? 88 : vista.modo == 'cima' ? 20 : 40, p.z * g * .6);
+    cam.aspect = w / hh; const perto = vista.modo == 'pes', cheio = vista.modo == 'corpo', dist = (perto ? 205 : cheio ? camA[0] + (camB[0] - camA[0]) * k : vista.modo == 'cima' ? 290 : 250) / vista.zoom * Math.max(1, .86 / cam.aspect), yw = rad(vista.yaw), al = rad(vista.alto);
+    const alvo = perto ? pes[0].position.clone().lerp(board.position, .5).add(V(0, 6, 0)) : V(0, cheio ? camA[1] + (camB[1] - camA[1]) * k : vista.modo == 'cima' ? 20 : 40, p.z * g * .6);
     cam.position.set(alvo.x + dist * Math.sin(yw) * Math.cos(al), alvo.y + dist * Math.sin(al), alvo.z + dist * Math.cos(yw) * Math.cos(al)); cam.lookAt(alvo); cam.updateProjectionMatrix();
     if (!vista.seco) rend.render(cena, cam); return p;
   }
-  return { desenha, vista, modelo, corpo: v => comCorpo = v, cabeca: v => comCabeca = v, ceu: c => cena.background.set(c), estampa(pinta) { const c = tela2.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); pinta(c); mapa.needsUpdate = true } };
+  return { desenha, vista, modelo, pecas: { board, pes }, etapa: mudaEtapa, mudando: () => anda() < 1, ceu: c => cena.background.set(c), estampa(pinta) { const c = tela2.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); pinta(c); mapa.needsUpdate = true } };
 }

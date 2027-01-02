@@ -38,15 +38,15 @@ for s in(1,-1):
     nn_=np.array([-co_[0],-co_[1],1]); nn_/=np.linalg.norm(nn_); k0=len(V); NP=18; P_=[(0,0)]+[(.82*np.cos(t),1.25*np.sin(t)) for t in np.linspace(0,2*np.pi,NP,endpoint=False)]
     V=np.vstack([V,[[cx+a,cy+b,zz(a,b)+.6] for a,b in P_]]); N=np.vstack([N,np.tile(nn_,(NP+1,1))]); w_=np.zeros((NP+1,len(OS))); w_[:,OS.index('cabeca')]=1; WT=np.vstack([WT,w_])
     tri=np.vstack([tri,[[k0,k0+1+i,k0+1+(i+1)%NP,1] for i in range(NP)]])
-# a cabeça vai por último na lista, para poder ser escondida
-alt=V[tri[:,:3]].mean(1); cab=(alt[:,1]>146)&(np.abs(alt[:,0])<13)&(tri[:,3]!=3); tri=np.vstack([tri[~cab],tri[cab]]); nCorpo=int((~cab).sum())*3
+# na lista, primeiro as pernas, depois tronco e braços, por último a cabeça: cada etapa desenha até um ponto
+alt=V[tri[:,:3]].mean(1); cab=(alt[:,1]>146)&(np.abs(alt[:,0])<13)&(tri[:,3]!=3); per=~cab&((tri[:,3]==4)|((tri[:,3]==1)&(alt[:,1]<115))); tri=np.vstack([tri[per],tri[~cab&~per],tri[cab]]); nPernas=int(per.sum())*3; nCorpo=int((~cab).sum())*3; print('pernas',nPernas//3,alt[per][:,1].min().round(1),alt[per][:,1].max().round(1),np.abs(alt[per][:,0]).max().round(1))
 # pontos separados por cor
 chave=tri[:,:3]*8+tri[:,3:4]; u,inv=np.unique(chave.ravel(),return_inverse=True); vi=u//8; co=u%8; I=inv.reshape(-1,3).astype('<u2'); assert len(u)<65535
 pos=V[vi]; nor=N[vi]; wt=WT[vi]
 top=np.argsort(-wt,1)[:,:4]; w4=np.take_along_axis(wt,top,1); w4/=w4.sum(1,keepdims=True)
 wq=np.round(w4*255).astype(int); wq[:,0]+=255-wq.sum(1)
 # ordem dos triângulos pensada na compressão
-k_=nCorpo//3; I=np.vstack([I[:k_][np.argsort(I[:k_].min(1),kind='stable')],I[k_:][np.argsort(I[k_:].min(1),kind='stable')]])
+I=np.vstack([p_[np.argsort(p_.min(1),kind='stable')] for p_ in np.split(I,[nPernas//3,nCorpo//3])])
 mn,mx=pos.min(0),pos.max(0)
 bufs=[]; views=[]; accs=[]
 def poe(arr,comp,tipo,alvo,extra=None,norm=False,passo=0):
@@ -77,7 +77,7 @@ for i,k in enumerate(OS):
     f_=[OS.index(c) for c in OS if PAI[c]==k]
     if f_: nos[i]['children']=f_
 nos.append({'name':'skatista','mesh':0,'skin':0})
-js={'asset':{'version':'2.0','generator':'Shunskating, coordenação'},'extensionsUsed':['KHR_mesh_quantization'],'extensionsRequired':['KHR_mesh_quantization'],'scene':0,'scenes':[{'nodes':[0,len(OS)]}],'nodes':nos,'meshes':[{'name':'skatista','primitives':[{'attributes':at,'indices':idx,'material':0,'extras':{'corpo':nCorpo}}]}],'materials':[{'name':'tinta','pbrMetallicRoughness':{'metallicFactor':0,'roughnessFactor':1}}],'skins':[{'joints':list(range(len(OS))),'inverseBindMatrices':ib,'skeleton':0}],'accessors':accs,'bufferViews':views,'buffers':[{'byteLength':sum(len(x) for x in bufs)}]}
+js={'asset':{'version':'2.0','generator':'Shunskating, coordenação'},'extensionsUsed':['KHR_mesh_quantization'],'extensionsRequired':['KHR_mesh_quantization'],'scene':0,'scenes':[{'nodes':[0,len(OS)]}],'nodes':nos,'meshes':[{'name':'skatista','primitives':[{'attributes':at,'indices':idx,'material':0,'extras':{'pernas':nPernas,'corpo':nCorpo}}]}],'materials':[{'name':'tinta','pbrMetallicRoughness':{'metallicFactor':0,'roughnessFactor':1}}],'skins':[{'joints':list(range(len(OS))),'inverseBindMatrices':ib,'skeleton':0}],'accessors':accs,'bufferViews':views,'buffers':[{'byteLength':sum(len(x) for x in bufs)}]}
 jb=M(js,ensure_ascii=False,separators=(',',':')).encode(); jb+=b' '*(-len(jb)%4); bb=b''.join(bufs)
 g=struct.pack('<III',0x46546C67,2,12+8+len(jb)+8+len(bb))+struct.pack('<II',len(jb),0x4E4F534A)+jb+struct.pack('<II',len(bb),0x004E4942)+bb
 open('skatista.glb','wb').write(g); import gzip; print('pontos',len(pos),'GLB',len(g)//1024,'KB, compactado',len(gzip.compress(g,9))//1024,'KB')
