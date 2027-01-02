@@ -50,6 +50,8 @@ Não envie esses três arquivos no commit. Sem o `skatista.glb`, a página mostr
 
 ## O skatista
 
+**Fica fora do app por enquanto.** O dono achou o movimento do boneco ainda duro e vai testar vídeos gerados, com o 3D ou uma filmagem real de guia. O app usa só o skate e os tênis (`cena.corpo(false)`). O modelo fica guardado aqui.
+
 - **Modelo:** `public/arte/3d/skatista.glb`, 393 KB (221 KB compactado), 21 mil triângulos, uma malha só, sem textura. Gerado pelo dono a partir da arte dele e tratado pela coordenação. Como foi feito: `docs/arte/skatista-3d/`.
 - **Cores:** uma por região, na própria malha (`COLOR_0`), cortadas na linha certa. A sombra é a mesma cor mais escura. Trocar a roupa é trocar a cor da região.
 - **Ossos:** `quadril`, `coluna`, `peito`, `pescoco`, `cabeca` e, com final `E` ou `D`, `coxa`, `canela`, `braco`, `antebraco`, `mao`. Em repouso, y segue o osso e z é a frente da pessoa. Medidas em centímetros.

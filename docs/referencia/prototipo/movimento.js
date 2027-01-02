@@ -6,12 +6,23 @@ export const MEIO = 40.5, LARG = 10.2, TRUCK = 18, ALT = 11, BORDA = 30, CANO = 
 export const bico = u => { const a = Math.abs(u) - 20; return a > 0 ? 6 * Math.pow(a / 20.5, 1.6) : 0 };
 const rad = g => g * Math.PI / 180, prende = (x, a, b) => Math.min(b, Math.max(a, x));
 const suave = x => { x = prende(x, 0, 1); return x * x * (3 - 2 * x) };
-// quadros: [tempo, v1, v2...]; devolve os valores no tempo t, passando macio de um para o outro
+// Velocidade ao passar por um quadro-chave. Só é zero onde o valor vira ou segura: nos outros, passa direto, sem frear.
+const passo = (q, i, j) => (q[i + 1][j] - q[i][j]) / (q[i + 1][0] - q[i][0]);
+const ritmo = (q, i, j) => {
+  if (i == 0 || i == q.length - 1) return 0;
+  const a = passo(q, i - 1, j), b = passo(q, i, j); if (a * b <= 0) return 0;
+  const ha = q[i][0] - q[i - 1][0], hb = q[i + 1][0] - q[i][0];
+  return 3 * (ha + hb) / ((2 * hb + ha) / a + (hb + 2 * ha) / b);
+};
+// quadros: [tempo, v1, v2...]; devolve os valores no tempo t, numa curva contínua que nunca passa do valor pedido
 export function quadros(q, t) {
   if (t <= q[0][0]) return q[0].slice(1);
   for (let i = 1; i < q.length; i++) if (t <= q[i][0]) {
-    const a = q[i - 1], b = q[i], k = suave((t - a[0]) / (b[0] - a[0]));
-    return b.slice(1).map((v, j) => a[j + 1] + (v - a[j + 1]) * k);
+    const a = q[i - 1], b = q[i], h = b[0] - a[0], k = (t - a[0]) / h, k2 = k * k, k3 = k2 * k;
+    return b.slice(1).map((v, n) => {
+      const j = n + 1;
+      return a[j] * (2 * k3 - 3 * k2 + 1) + v * (3 * k2 - 2 * k3) + h * (ritmo(q, i - 1, j) * (k3 - 2 * k2 + k) + ritmo(q, i, j) * (k3 - k2));
+    });
   }
   return q[q.length - 1].slice(1);
 }
