@@ -1,0 +1,6 @@
+{
+  "regular": { "nome": "Regular" },
+  "switch": { "nome": "Switch" },
+  "fakie": { "nome": "Fakie", "nota": "Mesmos pés, mesma batida, skate andando pra trás." },
+  "nollie": { "nome": "Nollie", "nota": "O pé da frente bate o nose, e o de trás faz o papel do da frente." }
+}

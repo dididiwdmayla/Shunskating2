@@ -1,0 +1,79 @@
+.barra {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  background: var(--cartao);
+  padding: 0 max(8px, calc((100vw - 560px) / 2)) env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  view-transition-name: barra;
+}
+.barra a {
+  min-height: var(--barra);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--letra-2);
+}
+.barra a[aria-current] {
+  color: var(--letra);
+  font-weight: 800;
+}
+.barra a[aria-current]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 44px;
+  height: 4px;
+  background: var(--letra);
+}
+main {
+  padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom) + 28px);
+  min-height: 100dvh;
+}
+.espera {
+  display: grid;
+  place-content: center;
+}
+.abrindo {
+  font-size: 40px;
+}
+.recados {
+  position: fixed;
+  z-index: 9;
+  inset: auto 0 calc(var(--barra) + env(safe-area-inset-bottom) + 12px);
+  padding: 0 12px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.recado {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 480px;
+  min-height: 52px;
+  padding: 14px 18px;
+  background: var(--preto);
+  color: var(--branco);
+  border-radius: var(--raio);
+  font-weight: 650;
+  text-align: left;
+}
+:root[data-tema='noite'] .recado {
+  background: var(--branco);
+  color: var(--preto);
+}
+button.recado {
+  background: var(--amarelo);
+  color: var(--preto);
+  text-align: center;
+  font-size: 18px;
+}
+:root[data-tema='noite'] button.recado {
+  background: var(--amarelo);
+}

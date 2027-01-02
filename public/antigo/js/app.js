@@ -6,7 +6,6 @@
 import { registerScreen, navigate, start } from './navigation.js';
 import { el } from './utils.js';
 import { getSettings } from './storage.js';
-import { registerServiceWorker } from './sw-register.js';
 import * as sfx from './sfx.js';
 
 import home from './screens/home.js';
@@ -148,4 +147,3 @@ function applySettings() {
 buildBottomNav();
 applySettings();
 start();
-registerServiceWorker();

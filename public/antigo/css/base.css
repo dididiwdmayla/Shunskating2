@@ -223,22 +223,16 @@ body.reduced-motion *::after {
     scroll-behavior: auto !important;
 }
 
-/* ---- AVISO DE VERSÃO NOVA ---- */
-.update-banner {
-    position: fixed;
-    left: var(--sp-4);
-    right: var(--sp-4);
-    bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--sp-3));
-    min-height: 48px;
-    padding: var(--sp-3);
-    background: var(--zine-red);
-    color: var(--zine-paper);
-    border: var(--border-black);
-    box-shadow: var(--shadow-hard-sm);
-    font-family: var(--font-typewrite);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    z-index: var(--z-toast);
+/* ---- FAIXA PARA O APP NOVO ---- */
+.voltar-novo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--sp-4);
+    background: #15171a;
+    color: #fafaf5;
+    font: 700 15px/1.2 system-ui, sans-serif;
+    text-decoration: none;
 }
 
 /* ---- BOTÃO "LER TUDO" ---- */
