@@ -1,0 +1,29 @@
+.recolhido summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.recolhido summary::-webkit-details-marker {
+  display: none;
+}
+.recolhido summary h3 {
+  flex: 1;
+}
+.recolhido summary span {
+  color: var(--letra-2);
+  font-size: 16px;
+}
+.recolhido summary svg {
+  flex: none;
+  transition: transform 0.18s;
+}
+.recolhido[open] summary svg {
+  transform: rotate(180deg);
+}
+.recolhido-dentro {
+  padding: 4px 0 24px;
+}
