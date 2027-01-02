@@ -1,0 +1,985 @@
+{
+  "porManobra": {
+    "ollie": [
+      {
+        "category": "pe",
+        "text": "Pé da frente na quina do parafuso dianteiro — não no meio do shape"
+      },
+      {
+        "category": "reframe",
+        "text": "Não tenta 'pular alto' — tenta 'estalar o tail forte'. A altura é consequência"
+      },
+      {
+        "category": "reframe",
+        "text": "Não sobe com o shape — você pula e ele te segue"
+      },
+      {
+        "category": "ritmo",
+        "text": "Agacha MAIS tempo antes do pop — a gente sempre pula rápido demais"
+      },
+      {
+        "category": "erro",
+        "text": "Se só sobe 2cm, você tá raspando o pé de lado, não em diagonal"
+      },
+      {
+        "category": "experimento",
+        "text": "Tenta sem olhar pros pés, olha pra frente 3m — cérebro relaxa"
+      }
+    ],
+    "shove-it": [
+      {
+        "category": "pe",
+        "text": "Pé de trás bem no canto do tail, ponta do pé caindo pra fora"
+      },
+      {
+        "category": "reframe",
+        "text": "Não pula — só varre o shape pra girar. Você levita parado"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa que você tá pegando uma bola com os dedos do pé e arremessando pra frente"
+      },
+      {
+        "category": "erro",
+        "text": "Se o shape voa, você empurrou reto. Scoop é em arco"
+      },
+      {
+        "category": "experimento",
+        "text": "Scoop parado 30x sem pular — só pra ver o shape rodando debaixo"
+      }
+    ],
+    "varial": [
+      {
+        "category": "pe",
+        "text": "Pé de trás com a ponta na beirada do tail, pronta pra puxar"
+      },
+      {
+        "category": "reframe",
+        "text": "A ponta do pé raspa o tail pro lado do calcanhar, numa curva curta"
+      },
+      {
+        "category": "reframe",
+        "text": "Você fica fixo. O tail passa por trás do corpo e o shape completa a meia volta"
+      },
+      {
+        "category": "erro",
+        "text": "Se vira junto com o shape, você girou os ombros — congela o tronco"
+      },
+      {
+        "category": "experimento",
+        "text": "Faz 10 varials parado só pra confirmar que o shape rota completo sem você precisar pular"
+      }
+    ],
+    "fs-180": [
+      {
+        "category": "pe",
+        "text": "Pé da frente um pouco mais pra fora (heelside) — puxa a rotação"
+      },
+      {
+        "category": "reframe",
+        "text": "Abra o peito como quem cumprimenta alguém à sua frente — o quadril vem junto"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é 180 — é um ollie onde seus ombros começaram a girar antes"
+      },
+      {
+        "category": "ritmo",
+        "text": "Pré-carrega os ombros 1 segundo antes do pop — não simultâneo"
+      },
+      {
+        "category": "erro",
+        "text": "Se chega só em 90°, seus ombros não pré-carregaram o suficiente"
+      },
+      {
+        "category": "experimento",
+        "text": "Depois da batida, siga o giro com o olhar até o fim"
+      }
+    ],
+    "bs-180": [
+      {
+        "category": "reframe",
+        "text": "Feche o ombro da frente e leve o queixo até o ombro de trás"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa que você vai mostrar as costas pra alguém na frente — quadril gira, ombros seguem"
+      },
+      {
+        "category": "erro",
+        "text": "Se o skate escapa, você girou sem ele: joelhos altos, pés nos parafusos"
+      },
+      {
+        "category": "experimento",
+        "text": "Pratica half-cab primeiro por 1 semana — ensina a rotação BS sem risco de fakie"
+      },
+      {
+        "category": "experimento",
+        "text": "Olha por cima do ombro traseiro na aproximação — dá referência"
+      }
+    ],
+    "kickflip": [
+      {
+        "category": "pe",
+        "text": "Pé da frente mais diagonal que no ollie — 45° apontando pro parafuso"
+      },
+      {
+        "category": "reframe",
+        "text": "O flick é pra fora e pra cima — não é chute lateral"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa que você tá tirando o pé do shape rápido — o shape flipa porque você saiu dele"
+      },
+      {
+        "category": "ritmo",
+        "text": "Pop + flick quase simultâneos, mas o pop vem 0.1s antes"
+      },
+      {
+        "category": "erro",
+        "text": "Se não completa o flip, você tá chutando reto — tem que ir diagonal pra fora"
+      },
+      {
+        "category": "erro",
+        "text": "Se o shape fica flipando no ar sem parar, você pulou alto demais sem catch"
+      },
+      {
+        "category": "experimento",
+        "text": "Kickflip parado com o shape numa grama — sem medo, só o gesto 30x"
+      }
+    ],
+    "tre-flip": [
+      {
+        "category": "pe",
+        "text": "Pé de trás com a ponta na beirada do tail, pronta pra raspar pra trás do corpo"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é varial + flip em dois tempos — é um movimento diagonal único do pé de trás"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa num varial forte: o pé de trás raspa o canto do tail e o da frente só acompanha"
+      },
+      {
+        "category": "erro",
+        "text": "Se roda mas não flipa, flick do pé da frente tá fraco — reforça o flick mas mantém o scoop"
+      },
+      {
+        "category": "erro",
+        "text": "Se flipa mas não completa a rotação, scoop tá reto — tem que ir diagonal"
+      },
+      {
+        "category": "experimento",
+        "text": "Filma do lado — dá pra ver se o problema é o scoop ou o flick em 1 vídeo"
+      }
+    ],
+    "heelflip": [
+      {
+        "category": "pe",
+        "text": "Pé da frente um pouco mais atrás que no kickflip — calcanhar bem alinhado com a borda toeside"
+      },
+      {
+        "category": "reframe",
+        "text": "É o calcanhar que chuta. Os dedos só seguram até a hora"
+      },
+      {
+        "category": "reframe",
+        "text": "Pop primeiro, flick depois. Sempre. Mesmo que pareça \"tarde demais\""
+      },
+      {
+        "category": "ritmo",
+        "text": "1 segundo do pé saindo de A pra B. Sem pressa, sem força. Só transição"
+      },
+      {
+        "category": "erro",
+        "text": "Se sai foguete, seu peso foi pra frente. Centraliza"
+      },
+      {
+        "category": "erro",
+        "text": "Se rota só metade, o calcanhar saiu reto — tem que ir diagonal"
+      },
+      {
+        "category": "erro",
+        "text": "Se nem flipa, você fez ollie. O calcanhar não saiu pra fora"
+      },
+      {
+        "category": "experimento",
+        "text": "Heelflip parado segurando num poste/parede — só pra sentir o flick sem pular"
+      },
+      {
+        "category": "experimento",
+        "text": "Filma de baixo (camera no chão) — você vê exatamente onde o calcanhar sai"
+      }
+    ],
+    "varial-heelflip": [
+      {
+        "category": "pe",
+        "text": "Pé da frente um pouco mais pra trás que no heelflip normal — perna fica mais reta natural"
+      },
+      {
+        "category": "reframe",
+        "text": "Esquece o heelflip vertical. Esse flick é lateral, perna esticada"
+      },
+      {
+        "category": "reframe",
+        "text": "Scoop é prioridade. Sem ele, é só um heelflip torto"
+      },
+      {
+        "category": "reframe",
+        "text": "Sua perna do flick é uma vara — não dobra, não chuta pra cima. Vai e volta lateral"
+      },
+      {
+        "category": "reframe",
+        "text": "Varial heel = shove-it + heelflip. NÃO é varial puro + heelflip (esse seria o inward)"
+      },
+      {
+        "category": "ritmo",
+        "text": "Pop, scoop começa, milésimos depois o flick. Não simultâneo"
+      },
+      {
+        "category": "ritmo",
+        "text": "1 segundo de A pra B — A: pé no shape, perna reta. B: pé fora, perna ainda reta. Sem subida"
+      },
+      {
+        "category": "erro",
+        "text": "Cai de lixa pra baixo? Falta heel. Flick MAIS forte aqui que num heelflip normal"
+      },
+      {
+        "category": "erro",
+        "text": "Shove só metade? Você cortou o scoop pra coordenar com o flick. Reforça o scoop"
+      },
+      {
+        "category": "erro",
+        "text": "Pousa cruzado? Recolhe a perna depois do flick — ela tá lá fora"
+      },
+      {
+        "category": "experimento",
+        "text": "10 shove-its puros + 10 heelflips puros antes de cada série de varial heel"
+      },
+      {
+        "category": "experimento",
+        "text": "Filma de cima (segura o celular num pau) — vê se o scoop completou e onde o pé do flick foi"
+      }
+    ],
+    "varial-kickflip": [
+      {
+        "category": "pe",
+        "text": "Pé da frente mais pra trás que no kickflip — perna mais esticada natural"
+      },
+      {
+        "category": "reframe",
+        "text": "O flick precisa ser MAIS forte aqui, não menos. Seu instinto vai economizar — ignora"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa kickflip primeiro, varial segundo. Prioriza o flip"
+      },
+      {
+        "category": "reframe",
+        "text": "Varial Flip = varial + kickflip. NÃO é shove-it + kickflip (esse seria o hardflip)"
+      },
+      {
+        "category": "ritmo",
+        "text": "Pop, scoop começa, milésimos depois o flick. Não simultâneo"
+      },
+      {
+        "category": "erro",
+        "text": "Não fecha o flip? Economizou. Chuta mais forte"
+      },
+      {
+        "category": "erro",
+        "text": "Cai com grip pro lado? Flick foi reto. Tem que ser diagonal pelo canto heelside"
+      },
+      {
+        "category": "erro",
+        "text": "Shove curto? Pop puxou demais. Foca no scoop"
+      },
+      {
+        "category": "experimento",
+        "text": "10 kickflips + 10 varials puros antes de cada série de varial flip"
+      },
+      {
+        "category": "experimento",
+        "text": "Filma de baixo (celular no chão) — vê exatamente quão forte o flick foi"
+      }
+    ],
+    "double-kickflip": [
+      {
+        "category": "pe",
+        "text": "Pé da frente igual ao kickflip — não muda posição. Muda só a sensação"
+      },
+      {
+        "category": "reframe",
+        "text": "Velocidade > força. Sempre. Pé como toalha sacudida"
+      },
+      {
+        "category": "reframe",
+        "text": "Pop mais alto, não flick mais forte. A altura dá o tempo pras 2 rotações"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa flip... flip... catch. Não flip... catch"
+      },
+      {
+        "category": "ritmo",
+        "text": "Agacha 30% mais profundo antes do pop. Compressão é o que destrava altura"
+      },
+      {
+        "category": "ritmo",
+        "text": "O flick começa explosivo e termina solto — não é um chute travado"
+      },
+      {
+        "category": "erro",
+        "text": "Kickflip e meio? Você forçou. Relaxa o pé, foca rapidez"
+      },
+      {
+        "category": "erro",
+        "text": "Não tem tempo aéreo? Pop fraco. Agacha mais antes"
+      },
+      {
+        "category": "erro",
+        "text": "Catch antes da hora? Espera um beat. flip... flip... catch"
+      },
+      {
+        "category": "experimento",
+        "text": "10 kickflips parados focando SÓ em velocidade do pé — sem se preocupar com altura"
+      },
+      {
+        "category": "experimento",
+        "text": "Filma do lado — conta quantos flips o shape faz. Visualizar o número ajuda"
+      }
+    ],
+    "double-heelflip": [
+      {
+        "category": "ritmo",
+        "text": "Pop, sobe, FLICK, recolhe — quatro tempos. Flick não acontece durante o pop"
+      },
+      {
+        "category": "pe",
+        "text": "Chuta a porta, não a bola. Estalo de karatê, não chute de futebol"
+      },
+      {
+        "category": "reframe",
+        "text": "Velocidade, não força. Acelera o flick em vez de chutar mais forte"
+      },
+      {
+        "category": "erro",
+        "text": "1.5 flips? Hangtime curto. Joelhos no peito e SEGURA até ver a lixa duas vezes"
+      },
+      {
+        "category": "erro",
+        "text": "Skate cambaleia? Scoop no pé de trás. Pop precisa ser absolutamente reto"
+      },
+      {
+        "category": "experimento",
+        "text": "Conta as listras: lixa, sumiu, lixa de novo. Só pisa na segunda aparição"
+      }
+    ],
+    "hardflip": [
+      {
+        "category": "ritmo",
+        "text": "Pop, scoop, FLICK, congela. Flick é atrasado — espera o skate começar a girar"
+      },
+      {
+        "category": "pe",
+        "text": "Scoop com dedos, flick com dedão. Dedos empurram, dedão chuta"
+      },
+      {
+        "category": "reframe",
+        "text": "FS flip fantasma: imagine que vai fazer um FS flip mas pare os ombros no meio"
+      },
+      {
+        "category": "erro",
+        "text": "Vira FS flip? O corpo girou junto. Fica olhando pra frente, só o skate gira"
+      },
+      {
+        "category": "erro",
+        "text": "Só shove-it sem flip? Pé dianteiro está passivo. Flick ATIVO com dedão"
+      },
+      {
+        "category": "experimento",
+        "text": "Skate gira, corpo flutua. Você não participa da rotação"
+      }
+    ],
+    "bs-flip": [],
+    "bs-heelflip": [],
+    "bigspin": [],
+    "nollie-late-flip": [
+      {
+        "category": "ritmo",
+        "text": "POP. ESPERA. CHUTA. Três tempos, não dois — o espera é a manobra"
+      },
+      {
+        "category": "pe",
+        "text": "Pé do pop (dianteiro) é o mesmo que faz o flick depois — não troca de pé"
+      },
+      {
+        "category": "reframe",
+        "text": "Você tem 150 milésimos no auge pra fazer um kickflip inteiro. É rápido mesmo. Confia"
+      },
+      {
+        "category": "erro",
+        "text": "Flip não fecha? Toque mais na beirada e mais cedo. Força não resolve"
+      },
+      {
+        "category": "erro",
+        "text": "Pé já tá no chão antes do shape rotar? Imagina elástico segurando o pé no ar. Chuta e CONGELA"
+      },
+      {
+        "category": "erro",
+        "text": "Olhou pro chão durante o flick? Cérebro mandou pé descer. Olha pro SHAPE até ele voltar"
+      },
+      {
+        "category": "experimento",
+        "text": "Depois do toque, joelho pro peito. Perna esticada desce junto e para o skate"
+      },
+      {
+        "category": "experimento",
+        "text": "Faz nollie puro sem flip 5x antes de cada série — calibra o pop limpo"
+      }
+    ],
+    "noseslide": [
+      {
+        "category": "pe",
+        "text": "Joga o pé da frente MAIS PRA TUA FRENTE quando cai na borda — não pro lado da borda. Isso muda tudo"
+      },
+      {
+        "category": "pe",
+        "text": "Pé da frente centralizado no nose, não torto — se torce, sai deslizando errado"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é 'deslizar na borda' — é 'pousar 90° em cima dela com o nose'"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa só no pouso — o deslize é automático se pousou certo"
+      },
+      {
+        "category": "erro",
+        "text": "Se sai deslizando pro lado, seu ombro da frente rodou demais — ombros paralelos à borda"
+      },
+      {
+        "category": "erro",
+        "text": "Se o nose não trava na borda, tua altura foi insuficiente — pop mais alto"
+      },
+      {
+        "category": "experimento",
+        "text": "Pratica parado numa meia-guia baixa — só a posição, sem deslizar"
+      }
+    ],
+    "boardslide": [
+      {
+        "category": "pe",
+        "text": "Pé da frente no meio do shape, entre os parafusos — não adianta pôr no nose"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é 'atravessar' a borda — é 'pousar em cima dela com o shape cruzado'"
+      },
+      {
+        "category": "reframe",
+        "text": "Meia volta em cima da borda: FS no BS boardslide, BS no FS boardslide"
+      },
+      {
+        "category": "erro",
+        "text": "Se sai fora, seu peso foi pro lado de fora — inclina o tronco por cima da borda"
+      },
+      {
+        "category": "erro",
+        "text": "Se rotaciona demais, você continuou girando depois de pousar — trava o corpo no pouso"
+      },
+      {
+        "category": "experimento",
+        "text": "Treina a meia volta no chão primeiro — só a rotação, sem obstáculo"
+      }
+    ],
+    "noseblunt": [
+      {
+        "category": "pe",
+        "text": "Pé da frente EXATAMENTE no parafuso dianteiro — nem mais, nem menos"
+      },
+      {
+        "category": "pe",
+        "text": "Pé de trás quase no ar — peso mínimo nele durante o lock"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é 'pousar o nose' — é 'empurrar o nose em direção à borda'"
+      },
+      {
+        "category": "reframe",
+        "text": "O giro é o contrário do noseslide do mesmo lado, e precisa de mais altura"
+      },
+      {
+        "category": "reframe",
+        "text": "Cabeça verticalmente em cima do parafuso dianteiro — nem atrás, nem na frente"
+      },
+      {
+        "category": "ritmo",
+        "text": "Ataca MAIS longe do que parece certo — você sempre tá perto demais"
+      },
+      {
+        "category": "ritmo",
+        "text": "Aborda mais devagar — velocidade não é o segredo aqui"
+      },
+      {
+        "category": "erro",
+        "text": "Se cai pra frente, cabeça foi pra frente do parafuso — puxa pra trás"
+      },
+      {
+        "category": "erro",
+        "text": "Se sai fakie sem querer, cabeça ficou atrás — projeta pra frente na entrada"
+      },
+      {
+        "category": "erro",
+        "text": "Se não trava, rotação foi insuficiente — compromete o 90°"
+      },
+      {
+        "category": "experimento",
+        "text": "Treina noseblunt stall no chão sem deslizar por uma semana"
+      },
+      {
+        "category": "experimento",
+        "text": "Filma do lado — vai ser óbvio onde tua cabeça tá errada"
+      },
+      {
+        "category": "experimento",
+        "text": "Cera MUITO a guia — viscosidade ajuda a sentir o lock"
+      },
+      {
+        "category": "experimento",
+        "text": "Tenta fakie BS noseblunt antes do regular — pode travar primeiro"
+      }
+    ],
+    "tailslide": [
+      {
+        "category": "ritmo",
+        "text": "Pop, olha, senta, congela. Quatro tempos — não três"
+      },
+      {
+        "category": "pe",
+        "text": "Calcanhar do pé de trás é a âncora — pressão no calcanhar resolve quase tudo"
+      },
+      {
+        "category": "reframe",
+        "text": "Em cima da borda é mais seguro que longe dela"
+      },
+      {
+        "category": "erro",
+        "text": "Tail não gruda? 70-75% do peso atrás. Não 60% — exagere"
+      },
+      {
+        "category": "erro",
+        "text": "Body varial? Ombros estão abrindo. Trava os ombros, gira só o pescoço"
+      },
+      {
+        "category": "experimento",
+        "text": "O pé da frente sobe, não empurra — puxa o joelho pro peito"
+      }
+    ],
+    "50-50": [
+      {
+        "category": "pe",
+        "text": "Peso 60% no pé de trás, 40% no da frente — a maioria erra distribuindo igual"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é 'grindar' — é ollie onde você pousa com os 2 trucks na borda ao mesmo tempo"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa só no pouso paralelo — 2 trucks baterem juntos é o segredo"
+      },
+      {
+        "category": "erro",
+        "text": "Se o shape sai do grind pro lado, seu pop foi torto — pop mais limpo"
+      },
+      {
+        "category": "erro",
+        "text": "Se só um truck engrena, você aterrissou em ângulo — ombros paralelos à borda"
+      },
+      {
+        "category": "experimento",
+        "text": "Pratica em caixa bem baixa — menos medo, mais reps pra calibrar o pouso"
+      },
+      {
+        "category": "experimento",
+        "text": "Olha pra onde vai SAIR, não pra onde vai entrar — corpo se prepara pro exit"
+      }
+    ],
+    "nosegrind": [
+      {
+        "category": "ritmo",
+        "text": "Ollie, joga, corrige, pousa — quatro tempos. O \"corrige\" é onde o crooked é evitado"
+      },
+      {
+        "category": "pe",
+        "text": "Pé de trás é leme: ajusta o ângulo durante o grind, não fica passivo"
+      },
+      {
+        "category": "reframe",
+        "text": "Trava o truck, não o shape. Visualize o eixo sobre um trilho de trem"
+      },
+      {
+        "category": "erro",
+        "text": "Vira crooked? Pé de trás não corrigiu. Puxa o tail pra baixo e pra dentro no ar"
+      },
+      {
+        "category": "erro",
+        "text": "Cai pra fora? Peso longe da borda. Tronco sobre o pé dianteiro"
+      },
+      {
+        "category": "experimento",
+        "text": "Ângulo pequeno na entrada, grind reto. Alinhe o shape depois de travar"
+      }
+    ],
+    "manual": [
+      {
+        "category": "pe",
+        "text": "Pé de trás BEM no canto do tail, quase pra fora — leverage máxima"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é levantar o nose — é sentar no tail. Peso pra trás, não pra cima"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa que tem uma cadeira invisível atrás — você senta nela enquanto rola"
+      },
+      {
+        "category": "erro",
+        "text": "Se cai de frente, peso foi pro nose — joga quadril agressivamente pra trás"
+      },
+      {
+        "category": "erro",
+        "text": "Se o tail raspa, peso demais atrás — relaxa os joelhos, não trava"
+      },
+      {
+        "category": "experimento",
+        "text": "Braços abertos tipo corda bamba — micro-ajustes via braços"
+      },
+      {
+        "category": "experimento",
+        "text": "Treina em linha reta mirando numa rachadura — foco fora do shape"
+      }
+    ],
+    "ollie-manual": [
+      {
+        "category": "pe",
+        "text": "Pé da frente um pouco mais atrás que num ollie normal — em cima do parafuso, não na ponta"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é ollie + manual. É um ollie que já está em manual quando pousa"
+      },
+      {
+        "category": "reframe",
+        "text": "O quadril vai pra trás ANTES do pouso, não depois"
+      },
+      {
+        "category": "ritmo",
+        "text": "Recuo gradual, não em bloco. Pivota pelo quadril, tronco ereto"
+      },
+      {
+        "category": "erro",
+        "text": "Tail raspa? Você foi pra trás demais ou tarde demais. Mira um ponto fixo na altura do horizonte"
+      },
+      {
+        "category": "erro",
+        "text": "Manual dura nada? Pé dianteiro inativo. Puxa o nose ativamente"
+      },
+      {
+        "category": "experimento",
+        "text": "Faz manual sem ollie 10x antes de tentar a versão conectada — refresca o equilíbrio"
+      }
+    ],
+    "ollie-nose-manual": [
+      {
+        "category": "pe",
+        "text": "Pé dianteiro pousa entre o parafuso e o canto do nose, na curvatura — não em cima do parafuso"
+      },
+      {
+        "category": "pe",
+        "text": "Pé no parafuso = pé no centro do skate. Não dá alavanca. Vai pra frente"
+      },
+      {
+        "category": "reframe",
+        "text": "Empurra o nose pra baixo E pra frente — raspar de leve, não estampar"
+      },
+      {
+        "category": "reframe",
+        "text": "Perna de trás é co-piloto, não passageira. Pressão constante no tail"
+      },
+      {
+        "category": "ritmo",
+        "text": "Peso vai pra frente durante a queda, não depois do pouso"
+      },
+      {
+        "category": "erro",
+        "text": "Trava no pouso? Empurrou só pra baixo. Tem que ter componente pra frente"
+      },
+      {
+        "category": "erro",
+        "text": "Não levanta? Pé tá no parafuso. Vai pra curvatura do nose"
+      },
+      {
+        "category": "erro",
+        "text": "Dura nada? Perna de trás relaxou. Imagina um fio invisível segurando o tail"
+      },
+      {
+        "category": "experimento",
+        "text": "Nose manual sem ollie 10x antes de cada série — refresca o equilíbrio nas rodinhas"
+      }
+    ]
+  },
+  "porCategoria": {
+    "flatground": [
+      {
+        "category": "pe",
+        "text": "Tenta colocar o pé da frente mais pra frente do que você acha certo — quase no nose"
+      },
+      {
+        "category": "pe",
+        "text": "Tenta o pé de trás bem no canto do tail, quase caindo — mais leverage"
+      },
+      {
+        "category": "pe",
+        "text": "Afasta os pés um dedo a mais — stance muito fechado trava o pop"
+      },
+      {
+        "category": "pe",
+        "text": "Pé da frente diagonal 45° em vez de reto — muda totalmente o flick"
+      },
+      {
+        "category": "reframe",
+        "text": "Não pensa na manobra — pensa só em pular reto primeiro, depois o shape faz o resto"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa que é só um ollie alto — ignora a rotação, ela vem sozinha se o pop tiver bom"
+      },
+      {
+        "category": "reframe",
+        "text": "Imagina que a manobra já aconteceu — você só cai em cima dela"
+      },
+      {
+        "category": "ritmo",
+        "text": "Mais lento. Quase ridiculamente lento. Pop e catch em câmera lenta mental"
+      },
+      {
+        "category": "ritmo",
+        "text": "Conta '1, 2' — 1 pop, 2 catch. Sem pensar em mais nada"
+      },
+      {
+        "category": "ritmo",
+        "text": "Para de pensar antes de pular — executa em 1 segundo depois que decidiu"
+      },
+      {
+        "category": "erro",
+        "text": "Se o shape foge pra longe, seu pé da frente tá raspando pra fora — mira dentro"
+      },
+      {
+        "category": "erro",
+        "text": "Se você cai só com um pé, seu catch é torto — foca em pisar os dois ao mesmo tempo"
+      },
+      {
+        "category": "erro",
+        "text": "Se não sai do chão, você não agachou o suficiente — compressão maior"
+      },
+      {
+        "category": "experimento",
+        "text": "Tenta parado no tapete ou grama — zero medo, só o gesto"
+      },
+      {
+        "category": "experimento",
+        "text": "Filma 10 tentativas de lado e vê em câmera lenta — o erro fica óbvio"
+      },
+      {
+        "category": "experimento",
+        "text": "Tenta de tênis diferente — às vezes o shoe tá roubando feeling"
+      }
+    ],
+    "slides": [
+      {
+        "category": "pe",
+        "text": "Joga o pé da frente mais PRA TUA FRENTE quando cai na borda, não pro lado do obstáculo"
+      },
+      {
+        "category": "pe",
+        "text": "Pé de trás centralizado no tail — não deixa escapar pro lado"
+      },
+      {
+        "category": "pe",
+        "text": "Tenta o pé da frente mais atrás do que você imagina — a borda vem até você"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é 'pular no corrimão' — é 'aterrissar de lado em cima dele'"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa num ollie comum e só gira os ombros no ar — o resto é consequência"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é slide — é pouso rotacionado. Foca só em cair alinhado"
+      },
+      {
+        "category": "ritmo",
+        "text": "Vai mais devagar na aproximação — você tá chegando com velocidade demais"
+      },
+      {
+        "category": "ritmo",
+        "text": "Conta 3 empurradas antes, sem pensar em quantas precisam, só 3"
+      },
+      {
+        "category": "erro",
+        "text": "Se você cai na borda mas desliza mal, seu peso tá no pé de trás — joga peso na frente"
+      },
+      {
+        "category": "erro",
+        "text": "Se sai batido pra dentro, você rodou demais — gira só 80°, não 90"
+      },
+      {
+        "category": "erro",
+        "text": "Se escapa, a cera do obstáculo tá alta demais ou baixa demais — tenta outro"
+      },
+      {
+        "category": "experimento",
+        "text": "Pratica parado, com o shape atravessado numa meia-guia simulada"
+      },
+      {
+        "category": "experimento",
+        "text": "Faz só a subida, cai e desce — sem tentar deslizar. Só o pouso"
+      },
+      {
+        "category": "experimento",
+        "text": "Tenta num obstáculo mais baixo — meio-fio em vez de guia alta"
+      }
+    ],
+    "grinds": [
+      {
+        "category": "pe",
+        "text": "Pé de trás mais avançado no tail — você precisa de mais trava no truck"
+      },
+      {
+        "category": "pe",
+        "text": "Pé da frente perto do parafuso do nose — ajuda a manter o shape nivelado"
+      },
+      {
+        "category": "pe",
+        "text": "Peso em cima da borda, não pro lado de fora — pressão no truck certo"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é grind — é ollie onde você pousa no metal em vez de no shape"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa só em pousar o truck reto em cima — o deslize vem sozinho"
+      },
+      {
+        "category": "reframe",
+        "text": "Esquece que é grind. É só equilíbrio em cima de metal com peso distribuído"
+      },
+      {
+        "category": "ritmo",
+        "text": "Vai mais devagar — você não precisa de velocidade pra grind, precisa de altura"
+      },
+      {
+        "category": "ritmo",
+        "text": "Pop pré-subida: 1 segundo antes do obstáculo, não em cima"
+      },
+      {
+        "category": "erro",
+        "text": "Se o truck sai, seu peso tá pra trás — inclina o tronco por cima do obstáculo"
+      },
+      {
+        "category": "erro",
+        "text": "Se cai pra dentro, pop assimétrico — pop mais limpo, menos torto"
+      },
+      {
+        "category": "erro",
+        "text": "Se o shape não engrena, você tá pulando alto demais — pop mais baixo e preciso"
+      },
+      {
+        "category": "experimento",
+        "text": "Faz só a subida e desce na hora — treina o pouso do truck isolado"
+      },
+      {
+        "category": "experimento",
+        "text": "Pratica em caixa baixa antes de guia — menos medo, mais reps"
+      },
+      {
+        "category": "experimento",
+        "text": "Cera um pouco mais — às vezes o problema é só atrito"
+      }
+    ],
+    "manuals": [
+      {
+        "category": "pe",
+        "text": "Pé de trás bem no cantinho do tail — quase pra fora"
+      },
+      {
+        "category": "pe",
+        "text": "Pé da frente recuado, mais perto do parafuso dianteiro — centro de gravidade melhor"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é levantar o nose — é sentar o tail. Peso pra trás, não pra cima"
+      },
+      {
+        "category": "reframe",
+        "text": "Pensa que você tá sentado num banquinho imaginário atrás"
+      },
+      {
+        "category": "ritmo",
+        "text": "Entra mais devagar — velocidade te desestabiliza"
+      },
+      {
+        "category": "erro",
+        "text": "Se cai de frente, seu peso foi pra frente — joga quadril pra trás"
+      },
+      {
+        "category": "erro",
+        "text": "Se o tail bate, peso demais atrás — relaxa os joelhos"
+      },
+      {
+        "category": "experimento",
+        "text": "Treina em linha no chão — mira numa rachadura pra ir reto"
+      },
+      {
+        "category": "experimento",
+        "text": "Braços abertos tipo corda bamba — ajuda o cérebro a equilibrar"
+      }
+    ],
+    "connected": [
+      {
+        "category": "pe",
+        "text": "Reset mental dos pés entre as manobras — não assume que tão no lugar"
+      },
+      {
+        "category": "reframe",
+        "text": "Não é uma manobra conectada — são duas manobras com 0.5s de intervalo"
+      },
+      {
+        "category": "reframe",
+        "text": "Foca só na primeira — se a primeira sair limpa, a segunda flui"
+      },
+      {
+        "category": "ritmo",
+        "text": "Entre as duas manobras, respira — não seja ansioso na segunda"
+      },
+      {
+        "category": "erro",
+        "text": "Se a segunda sempre falha, você tá se preparando mentalmente tarde demais"
+      },
+      {
+        "category": "experimento",
+        "text": "Treina cada uma isolada de novo, mesmo que já saiba — refresh do fundamento"
+      }
+    ]
+  }
+}

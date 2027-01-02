@@ -1,0 +1,37 @@
+.dicas .meio {
+  display: grid;
+  gap: 16px;
+}
+.dicas h1 {
+  padding: 18px 0 4px;
+}
+.dica {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 20px 20px 6px;
+}
+.dica-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  align-items: center;
+  gap: 16px;
+}
+.dica-topo img {
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
+}
+.dica h2 {
+  font-size: 38px;
+}
+.dica-resumo {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0 8px;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.dica .leitura h2 {
+  display: none; /* o título já está no alto do cartão */
+}

@@ -1,0 +1,12 @@
+.vazio {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.vazio img {
+  width: 200px;
+  height: auto;
+}

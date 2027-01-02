@@ -1,0 +1,147 @@
+{
+  "formas": {
+    "paralelo": "Entrada paralela",
+    "angulado": "Entrada angulada",
+    "ponta": "Ponta do pé na borda",
+    "pisada": "Chute pra baixo",
+    "certo": "Certo",
+    "quadril": "Erro: quadril pro lado do chão",
+    "centro": "Erro: toque no meio",
+    "peito": "Erro: peito dobrado",
+    "trava": "Erro: ombro para no meio"
+  },
+  "dicas": {
+    "virada": {
+      "Chega": {
+        "angulado": "Vem de longe, já apontado pra borda. O truck fecha a curva no fim.",
+        "*": "Anda do lado da borda, reto. No fim, uma curva curta do truck aponta pra ela."
+      },
+      "Batida": {
+        "angulado+junto": "Uma parte do giro já foi feita no chão. Falta pouco no ar.",
+        "angulado": "O ângulo ajuda a chegar, mas aumenta o giro que falta.",
+        "*": "O ombro arma pro lado contrário e solta na batida."
+      },
+      "Sobe e vira": "Nesta ordem: ombro, quadril, skate.",
+      "Encaixa": {
+        "noseslide": "O nose pisa a borda primeiro. O joelho da frente dobra e recebe o peso.",
+        "tailslide": "O tail senta na borda. O joelho da frente fica alto.",
+        "boardslide": "O meio do skate senta no cano, um truck de cada lado.",
+        "noseblunt": "As rodas da frente passam por cima e descem na borda."
+      },
+      "Desliza": {
+        "de-frente": "Peito aberto pro caminho, quadril em cima da borda.",
+        "*": "De costas: ombro quase na linha da borda, olho por cima dele."
+      },
+      "O pé foge": "O quadril ficou do lado do chão. Sem peso no nose, o pé de trás escorrega.",
+      "Cai pra fora": "Pra corrigir, leve o queixo e o quadril pro pé da frente já na subida.",
+      "Volta": "O ombro volta primeiro e puxa o skate.",
+      "Sai andando": "Quatro rodas juntas, joelhos dobrados."
+    },
+    "reta": {
+      "Chega": {
+        "angulado": "Vem apontado pra borda. No ar, o skate precisa alinhar com ela.",
+        "*": "Quase paralelo, com uma curva curta do truck no fim."
+      },
+      "Batida": "Ombros na linha do skate.",
+      "Sobe": "O skate sobe mais alto que a borda e vai pro lado junto com o corpo.",
+      "Encaixa": {
+        "50-50": "Os dois trucks descem juntos.",
+        "*": "O truck da frente desce. O tail fica no alto."
+      },
+      "Desliza": "Quadril em cima da borda.",
+      "Sai": "Um toque no tail no fim da borda.",
+      "Sai andando": "Quatro rodas juntas, joelhos dobrados."
+    },
+    "nollie": {
+      "Anda": "Pé da frente no meio do nose. O de trás perto dos parafusos da frente.",
+      "Bate o nose": "O calcanhar da frente sobe. Quem empurra é a ponta do pé.",
+      "Sobe e nivela": "O pé de trás arrasta até o tail e deixa o skate reto.",
+      "Toca": {
+        "centro": "O pé desceu no meio. Não tem alavanca pra virar.",
+        "*": "Só a ponta, na borda do calcanhar, com o calcanhar alto."
+      },
+      "Pisa": "A sola inteira empurra a borda pra baixo.",
+      "Giro": {
+        "pisada": "Gira, mas o skate desce junto. Pede nollie mais alto.",
+        "*": "O pé sai pra fora e sobe na hora. O skate gira sem cair."
+      },
+      "Meia volta": "Para de cabeça pra baixo.",
+      "Cai fora": "Pra corrigir, mire a borda e tire o pé na hora.",
+      "Pega no ar": "Joelhos altos até ver a lixa.",
+      "Cai": "Pés nos parafusos.",
+      "Sai andando": "Joelhos dobrados."
+    },
+    "chute": {
+      "Anda": "Pé da frente atrás dos parafusos, calcanhar um pouco pra fora.",
+      "Arma": "O ombro torce pro lado contrário antes da batida.",
+      "Batida": {
+        "peito": "O peito dobra e o quadril fica pra trás.",
+        "*": "O calcanhar de trás sobe: a batida é com a ponta do pé."
+      },
+      "Sobe": "O pé da frente tomba e arrasta a lateral do tênis na lixa.",
+      "Chute": {
+        "peito": "Com o corpo atrás, o pé empurra o skate pra frente.",
+        "*": "No canto do nose, o tornozelo estala pra fora."
+      },
+      "O skate foge": "Ele gira certo, mas longe de você.",
+      "Cai atrás dele": "Pra corrigir, quadril em cima dos parafusos e peito alto.",
+      "Giro": "O joelho sobe e sai do caminho.",
+      "Pega no ar": "O pé da frente encontra a lixa primeiro.",
+      "Cai": "Os dois pés nos parafusos.",
+      "Sai andando": "Mãos baixas, peito alto."
+    },
+    "calcanhar": {
+      "Anda": "Ponta do pé da frente pra fora da lixa.",
+      "Arma": "O ombro torce pro lado contrário antes da batida.",
+      "Batida": "O calcanhar de trás sobe: a batida é com a ponta do pé.",
+      "Sobe": "O pé da frente sobe quase reto.",
+      "Chute": "A ponta levanta e o calcanhar é o último a soltar.",
+      "Giro": "O joelho sobe e sai do caminho.",
+      "Pega no ar": "O pé da frente encontra a lixa primeiro.",
+      "Cai": "Os dois pés nos parafusos.",
+      "Sai andando": "Joelhos dobrados."
+    },
+    "corpo": {
+      "Arma": "Cabeça e ombro torcem pro lado contrário. O truck já começa a curva.",
+      "Batida": {
+        "trava": "Até aqui está certo.",
+        "*": "O ombro solta antes do tail bater."
+      },
+      "Sobe": "Ollie primeiro. O quadril vem atrás do ombro.",
+      "Giro": {
+        "bs-180": "Queixo no ombro de trás. Esta metade é às cegas.",
+        "*": "O peito abre e você já vê a queda."
+      },
+      "O ombro para": "A cabeça travou, e o resto do corpo para com ela.",
+      "Cai de lado": "O skate chega atravessado.",
+      "O skate trava": "Pra corrigir, continue virando a cabeça até o fim.",
+      "Pega no ar": "O skate termina o giro junto com o pé.",
+      "Cai": "Peito em cima do skate.",
+      "Sai andando": "Sai de switch, joelhos dobrados."
+    },
+    "giro": {
+      "Anda": "Ombros na linha do skate.",
+      "Batida": {
+        "giro-bs": "O pé de trás raspa o tail pra trás do corpo.",
+        "*": "O pé de trás empurra o tail pra frente do corpo."
+      },
+      "Sobe": "Os dois pés saem do caminho.",
+      "Giro": "O skate gira embaixo. O ombro fica quase parado.",
+      "Pega no ar": "Espere os parafusos chegarem embaixo do pé.",
+      "Cai": "Quatro rodas juntas.",
+      "Sai andando": "Joelhos dobrados."
+    },
+    "base": {
+      "Anda": "Em pé e solto.",
+      "Batida": "O calcanhar de trás sobe: a batida é com a ponta do pé.",
+      "Sobe": "O pé da frente tomba e a lateral do tênis arrasta na lixa.",
+      "Nivela": "O pé da frente empurra o nose e o joelho de trás sobe.",
+      "Cai": "Joelhos recebem a queda.",
+      "Chega": "Risque no chão o ponto da batida.",
+      "Levanta": "O quadril senta pra trás. O pé não puxa.",
+      "Equilibra": "Corrija com quadril e joelhos, não com os braços.",
+      "Desce": "Solte o peso no meio do skate.",
+      "Sai andando": "Mãos baixas, peito alto."
+    }
+  }
+}

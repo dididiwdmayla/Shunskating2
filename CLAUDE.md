@@ -1,35 +1,38 @@
 # SHUNSKATING · regras
 
-## Código
-- App estático: HTML, CSS e módulos ES. Sem build e sem framework. Biblioteca nova só quando o prompt pedir.
+## Antes e depois
 - Antes de começar, ler `docs/ROADMAP.md` e a última rodada em `docs/rodadas/`.
-- No fim, criar `docs/rodadas/AAAA-MM-DD-assunto.md`, até 40 linhas: feito, faltou, decisões, pendências.
+- No fim, criar `docs/rodadas/AAAA-MM-DD-assunto.md`, com até 40 linhas: feito, faltou, decisões, pendências.
+
+## Código
+- Vite, TypeScript estrito e Preact. Única biblioteca visual: `three`. Nenhuma de componentes, ícones ou animação.
+- `src/nucleo/` é puro e testado. `src/conteudo/` só tem dado. Tela não fala com `localStorage` direto: só `src/guardar/`.
+- Cada tela é um pedaço carregado só quando abre. O 3D e o modelo ficam fora da primeira visita.
+- `public/antigo/` é o app anterior. Só recebe conserto, até cada tela ganhar versão nova.
 
 ## Dados do usuário
-- `localStorage` só por `js/storage.js`.
-- Chave publicada não muda de nome nem de formato sem migração que preserve o progresso.
-- Ids de manobra publicados não mudam.
-
-## Texto
-- Texto de manobra segue o "Glossário de direções" em `docs/GLOSSARIO.md`.
-- Cola: frase até 60 caracteres, português do Brasil, direta, sem palavrório.
-- Nenhuma frase atribuída a pessoa real sem link da fonte.
-
-## Segurança
+- Ids de manobra e chaves `shun_v2.*` não mudam de nome nem de formato. Dado novo entra em `shun_v3.*`.
 - Nenhum segredo no repositório nem no navegador.
 
-## Tela
-- Nada rola para o lado, fora tabela e fileira de filtros.
-- Alvo de toque de pelo menos 44 px.
-- Respeitar `prefers-reduced-motion`.
+## Texto
+- Texto de manobra segue `docs/GLOSSARIO.md`. Frase da Cola até 60 caracteres.
+- Nenhuma frase atribuída a pessoa real sem fonte.
 
-## Offline
-- Mudou arquivo do app? Suba `VERSION` em `sw.js`. Arquivo novo entra na lista `SHELL`.
+## Imagem e movimento
+- Movimento de manobra é desenhado pelo app. Imagem ou vídeo gerado nunca ensina movimento.
+- Nenhum texto, marca ou pessoa real dentro de imagem.
+- Zero emoji. Ícone é SVG próprio.
+- Cor literal só em `src/tema/tokens.css` e nos SVG da arte.
+- Animar só `transform`, `opacity` e recorte. Respeitar movimento reduzido.
+
+## Tela
+- Uma ação principal por tela. Nada rola para o lado, fora tabela e fileira de filtros.
+- Toque de 44 px ou mais. Letra de leitura com 16 px ou mais, nada abaixo de 13 px.
 
 ## Testes
-- `node --test` nos módulos puros e nos dados.
-- Capturas em 390 × 844, olhadas de verdade.
+- `npm test` (núcleo, dados, memória) e `npm run e2e` (percurso, offline, larguras, contraste, pés).
+- A medida dos pés não passa de 43. Capturas em 390 × 844, olhadas de verdade.
 
 ## Git e relatório
-- Commits em português, dizendo o resultado. Sempre branch e PR.
+- Sempre branch e PR. Commits em português, dizendo o resultado.
 - Relatório final curto: feito, faltou ou adiado, decisões a conferir, riscos, como ver, próximo passo.

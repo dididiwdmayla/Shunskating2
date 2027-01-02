@@ -1,0 +1,64 @@
+/* Toda cor do app mora aqui. Nos outros arquivos, só var(--nome). */
+:root {
+  --preto: #15171a;
+  --branco: #fafaf5;
+  --vermelho: #e0231c;
+  --amarelo: #f7c600;
+  --azul: #1f5fd1;
+  --verde: #1f8f5f;
+  --rosa: #f06aa0;
+  --madeira: #dfb98a;
+  --cimento: #cdd0cc;
+  --cimento-2: #8d938f;
+
+  /* tons da mesma tinta, para o lado da sombra no 3D e para os veios da madeira */
+  --veio: #d2a873;
+  --madeira-luz: #e9c99c;
+  --madeira-sombra: #b98f5e;
+  --vermelho-sombra: #9e1813;
+  --amarelo-sombra: #b88f00;
+  --verde-sombra: #14603f;
+  --branco-sombra: #c4c7c0;
+  --calca-sombra: #b9bebb;
+  --pele: #b98158;
+  --pele-sombra: #8a5a3c;
+  --meia: #3a3f44;
+  --lixa: #26292d;
+  --ferro: #5d6360;
+  --risco: #b3b8b3;
+  --apoio-escuro: #2b2f34;
+  --concreto: #e4e6e1;
+  --concreto-sombra: #a9afaa;
+
+  /* de dia */
+  color-scheme: light;
+  --fundo: var(--cimento);
+  --cartao: var(--branco);
+  --letra: var(--preto);
+  --letra-2: #474d4a;
+  --apoio: #e6e8e3;
+  --linha: #b3b8b3;
+  --trilho: #a5aba6;
+  --marca: #ffe27a;
+  /* vermelho de letra pequena: o da paleta não chega a 4,5 sobre o cimento */
+  --erro: #b01a14;
+
+  --fonte: 'Archivo', system-ui, sans-serif;
+  --barra: 64px;
+  --borda: 20px;
+  --raio: 10px;
+}
+
+:root[data-tema='noite'] {
+  color-scheme: dark;
+  --fundo: var(--preto);
+  --cartao: #23262b;
+  --letra: var(--branco);
+  --letra-2: #b9bfbc;
+  --apoio: #33383e;
+  --linha: #4a5057;
+  --trilho: #4a5057;
+  --marca: #6b5600;
+  --erro: #ff8a80;
+  --sombra-noite: #3c4248;
+}

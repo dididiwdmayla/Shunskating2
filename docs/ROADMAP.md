@@ -1,17 +1,14 @@
 # Roadmap
 
-## No ar
-- Catálogo com progresso por stance e lado, notas, favoritos, marcações, links e vídeos próprios.
-- Game of S.K.A.T.E. contra bots, metas e linhas, dicas, skatistas (carimbo por QR) e música.
-
-## Lote 1 · Textos certos, Cola e base sólida
+## Lote 1 · Textos certos, Cola e base sólida (no ar)
 Cola por manobra e lado, textos corrigidos pelo Glossário, backup, uso sem rede e peso menor.
 
-## Lote 2 · Subida
-Sessões, escadas, pedágio, medo.
-
-## Lote 3 · Gente
-Conta, amigos, mensagens, rolês.
+## Lote 2 · Base nova e a parede de shapes (este)
+App refeito em Vite, TypeScript e Preact. Parede, Manobra, Dicas e Você no visual novo. Manobra em 3D.
+O app anterior segue em `/antigo/`, com os mesmos dados.
 
 ## Depois
-IA de dicas, avisos no celular, edição do mês.
+1. **Subida:** sessões, escadas, pedágio, medo.
+2. **Game, Som e o resto do app antigo:** Game, Metas, Linhas, Skatistas e Som no visual novo. Aí `/antigo/` sai.
+3. **Gente:** conta, amigos, mensagens, rolês.
+4. **Vídeo:** câmera lenta e comparação.

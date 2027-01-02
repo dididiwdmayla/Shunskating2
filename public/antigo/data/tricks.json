@@ -1,0 +1,1506 @@
+{
+    "version": "2.2",
+    "updated": "2026-04-26",
+    "categories": [
+        {
+            "id": "flatground",
+            "name": "Flatground",
+            "order": 1
+        },
+        {
+            "id": "slides",
+            "name": "Slides",
+            "order": 2
+        },
+        {
+            "id": "grinds",
+            "name": "Grinds",
+            "order": 3
+        },
+        {
+            "id": "manuals",
+            "name": "Manuals",
+            "order": 4
+        },
+        {
+            "id": "connected",
+            "name": "Conectadas",
+            "order": 5
+        }
+    ],
+    "tricks": [
+        {
+            "id": "ollie",
+            "name": "Ollie",
+            "category": "flatground",
+            "difficulty": 1,
+            "prerequisites": [],
+            "tags": [
+                "básico",
+                "pop",
+                "fundamental"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente na quina do parafuso dianteiro — não no meio do shape"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não tenta 'pular alto' — tenta 'estalar o tail forte'. A altura é consequência"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não sobe com o shape — você pula e ele te segue"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Agacha MAIS tempo antes do pop — a gente sempre pula rápido demais"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se só sobe 2cm, você tá raspando o pé de lado, não em diagonal"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Tenta sem olhar pros pés, olha pra frente 3m — cérebro relaxa"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/eoDOC7bwF2c",
+            "lineRole": "solo"
+        },
+        {
+            "id": "shove-it",
+            "name": "Shove-it",
+            "category": "flatground",
+            "difficulty": 2,
+            "prerequisites": [
+                "ollie"
+            ],
+            "tags": [
+                "rotação",
+                "horizontal",
+                "fundamental",
+                "fs"
+            ],
+            "tips": "<h2>Shove-it (FS Shove-it)</h2><p>Aqui no Brasil a gente chama o <strong>FS shove-it de shove-it</strong>. O BS shove é o <em>varial</em> (manobra separada). Essa nomenclatura se cristalizou nos anos 90 e até hoje se uma pessoa fala \"shove\" pelado, todo mundo entende FS.</p><p>É o shove em que o <strong>tail passa pela frente do corpo</strong> — o pé de trás empurra o tail pro lado dos dedos, e o shape roda na sua frente. <mark>Dá pra ver a meia volta inteira.</mark></p><h3>Biomecânica</h3><p>Pé traseiro faz um <em>scoop em arco</em> em direção aos <strong>dedos do próprio pé</strong> — pra frente. <mark>O movimento é menos um \"chute\" e mais um \"varrer\".</mark> Imagina que você tá pegando uma bola com os dedos do pé e jogando pra frente. O tail é jogado pra frente do pé, e como o shape pivota no centro, ele passa pela frente do corpo.</p><p>O pé dianteiro fica neutro: <em>solta o shape</em>. Não pisa, não empurra, não levanta. Só sai do caminho.</p><h3>Viradas de chave</h3><ul><li><strong>Não pule você — deixe o shape rodar.</strong> O erro mais comum é \"pular com o shape\". Pula mínimo. O shape roda sozinho.</li><li><strong>Catch com os dois pés ao mesmo tempo.</strong> Não pisa primeiro com um, depois com o outro. Pousa zerado.</li><li><strong>Use o olho.</strong> O tail passa pela frente: acompanhe com o olhar, sem virar os ombros, e pise quando a meia volta fechar.</li><li><strong>Pé traseiro caindo pra fora.</strong> O scoop é tão completo que seu pé traseiro deve cair quase fora do shape no fim do movimento.</li></ul><h3>Diagnóstico de erros</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Shape não completa 180°</td><td>Scoop fraco ou sem arco</td><td>Treina o scoop parado, vê o shape rodar 5cm e cair completo</td></tr><tr><td>Shape voa pra longe</td><td>Empurrão reto em vez de scoop em arco</td><td>Scoop é em <em>arco</em> — pra cima e pra dentro</td></tr><tr><td>Cai de um pé só</td><td>Pulou desigual</td><td>Pula igual nos dois pés, catch simultâneo</td></tr><tr><td>Pisa em cima e o shape escapa</td><td>Pousou no meio do shape, não nos parafusos</td><td>Mira os parafusos, não o centro</td></tr></tbody></table><h3>Progressão</h3><ol><li>Scoop parado, sem pular — só ver o shape rodar no chão.</li><li>Scoop com pulinho, catch no ar.</li><li>Em movimento muito lento.</li><li>Velocidade normal.</li></ol><blockquote>O shove é a manobra que ensina seu cérebro a separar shape e corpo. Depois que isso clica, todo flip fica mais fácil.</blockquote>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesmos pés: o de trás empurra o tail pro lado dos dedos, com o skate andando pra trás.</p><p><strong>Nollie:</strong> o pé da frente bate o nose e empurra; o de trás só sai do caminho.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé de trás bem no canto do tail, ponta do pé caindo pra fora"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não pula — só varre o shape pra girar. Você levita parado"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa que você tá pegando uma bola com os dedos do pé e arremessando pra frente"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se o shape voa, você empurrou reto. Scoop é em arco"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Scoop parado 30x sem pular — só pra ver o shape rodando debaixo"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/l2apdm5UPqw",
+            "lineRole": "solo"
+        },
+        {
+            "id": "varial",
+            "name": "Varial",
+            "category": "flatground",
+            "difficulty": 2,
+            "prerequisites": [
+                "ollie"
+            ],
+            "tags": [
+                "rotação",
+                "horizontal",
+                "fundamental",
+                "bs",
+                "varial"
+            ],
+            "tips": "<h2>Varial (BS Shove-it)</h2><p>No Brasil, BS shove-it tem <strong>nome próprio: varial</strong>. \"Varial Flip\" e \"Varial Heelflip\" derivam dessa raiz — são manobras compostas com um flip somado ao varial.</p><p>É o shove em que o <strong>tail passa por trás do corpo</strong>. O pé de trás puxa o tail pro lado do calcanhar, e <mark>os ombros ficam parados enquanto o skate roda embaixo</mark>.</p><h3>Biomecânica</h3><p>Pé traseiro faz um <em>scoop em arco</em> em direção ao <strong>calcanhar do próprio pé</strong> — pra trás. <mark>É um movimento de \"chute pra trás\" com a base lateral do pé.</mark> A ponta do pé raspa o tail pro lado do calcanhar, numa curva curta.</p><p>Pé dianteiro neutro como no shove — solta o shape, não empurra, não levanta.</p><h3>Viradas de chave</h3><ul><li><strong>Raspe com a ponta do pé, não com a sola.</strong> Quem usa a sola inteira empurra reto e o shape voa.</li><li><strong>Não vire os ombros.</strong> Tendência inconsciente: girar os ombros pra acompanhar o shape. Resultado: você cai virado, o shape fica reto.</li><li><strong>O tail some atrás.</strong> Olhe o meio do skate e pise quando o nose voltar pro lugar do tail.</li><li><strong>Pé traseiro deslizando pra fora.</strong> O scoop completo joga seu pé pra fora do shape, lateral.</li></ul><h3>Diagnóstico de erros</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Shape rota só 90°</td><td>Scoop curto demais — pé saiu cedo</td><td>Estende o arco do scoop até o pé encostar no chão se possível</td></tr><tr><td>Shape voa pra trás</td><td>Empurrou reto em vez de fazer arco</td><td>Pensa em arco vertical (pra cima e pra trás) em vez de horizontal</td></tr><tr><td>Você roda junto com o shape</td><td>Ombros giraram</td><td>Trava os ombros num ponto fixo — olha pra frente, não pro lado</td></tr><tr><td>Cai com pé virado</td><td>O pé traseiro não voltou pra posição</td><td>Pratica o scoop e a volta do pé na mesma sequência, parado</td></tr></tbody></table><h3>Progressão</h3><ol><li>Scoop parado — vê o shape rodar 180°. Repete 30x.</li><li>Pulinho com scoop, catch no ar.</li><li>Movimento lento, foco em manter ombros retos.</li><li>Velocidade normal.</li></ol><blockquote>Varial é a base mental de várias manobras compostas. Quando o seu varial fica automático, o varial flip fica meio caminho andado.</blockquote>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesmos pés: o de trás puxa o tail pro lado do calcanhar, com o skate andando pra trás.</p><p><strong>Nollie:</strong> o pé da frente bate o nose e puxa; o de trás só sai do caminho.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé de trás com a ponta na beirada do tail, pronta pra puxar"
+                },
+                {
+                    "category": "reframe",
+                    "text": "A ponta do pé raspa o tail pro lado do calcanhar, numa curva curta"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Você fica fixo. O tail passa por trás do corpo e o shape completa a meia volta"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se vira junto com o shape, você girou os ombros — congela o tronco"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Faz 10 varials parado só pra confirmar que o shape rota completo sem você precisar pular"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/ug1DFKYfoMw",
+            "lineRole": "solo"
+        },
+        {
+            "id": "fs-180",
+            "name": "FS 180",
+            "category": "flatground",
+            "difficulty": 2,
+            "prerequisites": [
+                "ollie"
+            ],
+            "tags": [
+                "rotação corporal",
+                "fundamental"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente um pouco mais pra fora (heelside) — puxa a rotação"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Abra o peito como quem cumprimenta alguém à sua frente — o quadril vem junto"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é 180 — é um ollie onde seus ombros começaram a girar antes"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Pré-carrega os ombros 1 segundo antes do pop — não simultâneo"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se chega só em 90°, seus ombros não pré-carregaram o suficiente"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Depois da batida, siga o giro com o olhar até o fim"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/3a0GrvyhujY",
+            "lineRole": "solo"
+        },
+        {
+            "id": "bs-180",
+            "name": "BS 180",
+            "category": "flatground",
+            "difficulty": 2,
+            "prerequisites": [
+                "ollie"
+            ],
+            "tags": [
+                "rotação corporal",
+                "fundamental"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "reframe",
+                    "text": "Feche o ombro da frente e leve o queixo até o ombro de trás"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa que você vai mostrar as costas pra alguém na frente — quadril gira, ombros seguem"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se o skate escapa, você girou sem ele: joelhos altos, pés nos parafusos"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Pratica half-cab primeiro por 1 semana — ensina a rotação BS sem risco de fakie"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Olha por cima do ombro traseiro na aproximação — dá referência"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/-qQVXBSUubI",
+            "lineRole": "solo"
+        },
+        {
+            "id": "kickflip",
+            "name": "Kickflip",
+            "category": "flatground",
+            "difficulty": 3,
+            "videoUrl": "assets/videos/kickflip.mp4",
+            "prerequisites": [
+                "ollie"
+            ],
+            "tags": [
+                "flip",
+                "vertical",
+                "fundamental"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente mais diagonal que no ollie — 45° apontando pro parafuso"
+                },
+                {
+                    "category": "reframe",
+                    "text": "O flick é pra fora e pra cima — não é chute lateral"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa que você tá tirando o pé do shape rápido — o shape flipa porque você saiu dele"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Pop + flick quase simultâneos, mas o pop vem 0.1s antes"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se não completa o flip, você tá chutando reto — tem que ir diagonal pra fora"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se o shape fica flipando no ar sem parar, você pulou alto demais sem catch"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Kickflip parado com o shape numa grama — sem medo, só o gesto 30x"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/IuA9rztHMPQ",
+            "lineRole": "solo"
+        },
+        {
+            "id": "tre-flip",
+            "name": "Tre Flip (360 Flip)",
+            "category": "flatground",
+            "difficulty": 4,
+            "prerequisites": [
+                "ollie",
+                "varial",
+                "kickflip"
+            ],
+            "tags": [
+                "flip",
+                "rotação dupla",
+                "avançado"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé de trás com a ponta na beirada do tail, pronta pra raspar pra trás do corpo"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é varial + flip em dois tempos — é um movimento diagonal único do pé de trás"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa num varial forte: o pé de trás raspa o canto do tail e o da frente só acompanha"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se roda mas não flipa, flick do pé da frente tá fraco — reforça o flick mas mantém o scoop"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se flipa mas não completa a rotação, scoop tá reto — tem que ir diagonal"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Filma do lado — dá pra ver se o problema é o scoop ou o flick em 1 vídeo"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/L_xJRCIDvG4",
+            "lineRole": "solo",
+            "videoUrl": "assets/videos/tre-flip.mp4"
+        },
+        {
+            "id": "heelflip",
+            "name": "Heelflip",
+            "category": "flatground",
+            "difficulty": 4,
+            "prerequisites": [
+                "ollie",
+                "kickflip"
+            ],
+            "tags": [
+                "flip",
+                "vertical",
+                "fundamental",
+                "heel"
+            ],
+            "tips": "<h2>Heelflip</h2><p>Heelflip é o irmão espelho do kickflip: a mesma rotação vertical do shape, mas <strong>pelo calcanhar</strong> em vez do dedão. Mecanicamente parece simples — \"é o flip pra fora\". Na prática é uma manobra de sensibilidade muito específica, porque seu calcanhar tem menos controle fino que seus dedos.</p><h3>Biomecânica</h3><p>Pé traseiro: snap igual ao do ollie e do kickflip — mesmo pop, mesma força.</p><p>Pé dianteiro: <em>raspa diagonalmente em direção ao canto toeside do nose</em>, mas com o <mark>calcanhar saindo pra fora do shape</mark>. O peso do pé fica todo no calcanhar; os dedos perdem contato com o shape antes do calcanhar perder.</p><p>Visualmente: imagina que você está chutando uma bola lateral baixa com o lado interno do pé. É esse movimento — só que pra fora.</p><h3>Os três grandes erros (e o que fazer)</h3><h4>1. Heelflip baixo</h4><p>Sintoma mais comum no início. O shape flipa, mas mal sai do chão.</p><p><strong>Causa raíz:</strong> o pé dianteiro abandonou o shape <em>antes</em> do snap do pé traseiro estourar. Você focou tanto no chute que esqueceu do pop. Resultado: o shape rola perto do chão sem altura.</p><p><strong>Correção:</strong> volta um passo. Faz só o ollie 5x antes de cada heelflip. Lembra a sequência: <mark>POP primeiro, FLICK depois</mark>. O pop é o que dá altura; o flick só direciona.</p><h4>2. Heelflip foguete</h4><p>Sintoma: o shape sobe nariz primeiro, vai pra cima e cai vertical na sua frente. Quase um \"manual aéreo\".</p><p><strong>Causa raíz:</strong> ombros inclinados pra frente + pé dianteiro empurrando pra cima em vez de pra fora. Você está \"pulando pra frente\" em vez de pular reto.</p><p><strong>Correção:</strong> trava os ombros sobre os parafusos. <em>Não inclina o tronco pra frente.</em> Pratica olhando o shape inteiro debaixo de você antes do pop — se você está vendo só o nose, já se inclinou.</p><h4>3. Não gira inteiro</h4><p>Sintoma: shape rota meia volta e volta sem completar. Você cai com o grip pro lado.</p><p><strong>Causa raíz:</strong> o calcanhar saiu reto pra fora em vez de raspar em diagonal. Faltou \"chute\" — o pé só tirou de cima do shape.</p><p><strong>Correção:</strong> o calcanhar precisa <em>chutar pra fora</em>. Não é só tirar; é varrer em diagonal. Mira no canto toeside do nose com o calcanhar. <mark>Sente o calcanhar passando pelo canto antes de sair.</mark></p><h3>Hack mental — \"1 segundo de x pra y\"</h3><blockquote>Imagina que você tem 1 segundo pra mover seu pé dianteiro de uma posição A pra uma posição B. <em>Não pensa em ser rápido</em> — pensa só em sair de A e chegar em B dentro do segundo. Isso obriga o cérebro a processar a transição como movimento, não como esforço.</blockquote><p>Funciona porque elimina a paralisação do \"tenho que chutar rápido\". Quando você impõe um intervalo (1s, mesmo que falso), o corpo executa de forma fluida.</p><h3>Diagnóstico de erros — referência rápida</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Shape baixo</td><td>Flick antes do pop</td><td>Faz ollie 5x, decora a sequência</td></tr><tr><td>Foguete</td><td>Ombros pra frente</td><td>Tronco reto, peso centrado</td></tr><tr><td>Meia volta</td><td>Calcanhar saiu reto</td><td>Diagonal pra fora, mira o canto toeside</td></tr><tr><td>Pousa em ollie (sem flip)</td><td>Pé dianteiro só puxou pra cima</td><td>Calcanhar tem que sair PRA FORA do shape</td></tr><tr><td>Cai com grip pro lado</td><td>Catch precoce</td><td>Espera o shape completar — olha o grip voltar</td></tr></tbody></table><h3>Progressão</h3><ol><li>Kickflip consistente. Heelflip antes do kickflip é tecnicamente possível, mas raríssimo.</li><li>Heelflip parado, gramado, foco só no movimento do calcanhar. 50x.</li><li>Heelflip parado no concreto. 30x.</li><li>Movimento lento. Foco em manter ombros centrados.</li><li>Velocidade normal.</li></ol>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesma batida no tail e o pé da frente sai pela borda dos dedos, com o skate andando pra trás.</p><p><strong>Nollie:</strong> o pé da frente bate o nose, e o calcanhar do pé de trás faz o flip.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente um pouco mais atrás que no kickflip — calcanhar bem alinhado com a borda toeside"
+                },
+                {
+                    "category": "reframe",
+                    "text": "É o calcanhar que chuta. Os dedos só seguram até a hora"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pop primeiro, flick depois. Sempre. Mesmo que pareça \"tarde demais\""
+                },
+                {
+                    "category": "ritmo",
+                    "text": "1 segundo do pé saindo de A pra B. Sem pressa, sem força. Só transição"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se sai foguete, seu peso foi pra frente. Centraliza"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se rota só metade, o calcanhar saiu reto — tem que ir diagonal"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se nem flipa, você fez ollie. O calcanhar não saiu pra fora"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Heelflip parado segurando num poste/parede — só pra sentir o flick sem pular"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Filma de baixo (camera no chão) — você vê exatamente onde o calcanhar sai"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/qLLYOQyLJpQ",
+            "lineRole": "solo",
+            "videoUrl": "assets/videos/heelflip.mp4"
+        },
+        {
+            "id": "varial-heelflip",
+            "name": "Varial Heelflip",
+            "category": "flatground",
+            "difficulty": 4,
+            "prerequisites": [
+                "heelflip",
+                "shove-it"
+            ],
+            "tags": [
+                "flip",
+                "vertical",
+                "horizontal",
+                "varial",
+                "heel",
+                "composta"
+            ],
+            "tips": "<h2>Varial Heelflip</h2><p>Varial Heelflip é <strong>shove-it (FS shove) + heelflip simultâneos</strong>. O <mark>tail passa pela frente do corpo</mark> (porque é shove-it) enquanto o shape faz um flip pelo lado dos dedos.</p><blockquote><strong>Não confunde com inward heelflip.</strong> Inward heelflip = varial (BS shove) + heelflip — é a combinação cruzada, que vai contra o movimento natural. O varial heelflip é a combinação <em>fluida</em>: shove-it e heelflip rotam pra direções compatíveis.</blockquote><p>Por que a combinação é fluida? O heelflip rota o shape pra um lado (a borda dos dedos desce). O shove-it empurra o tail pro lado dos dedos, e os dois movimentos somam — o tail passa naturalmente pela frente. Não competem.</p><h3>Biomecânica</h3><p><strong>Pé traseiro</strong> faz pop + scoop em arco em direção aos dedos do próprio pé. <em>Igual ao shove-it puro.</em> O tail passa pela frente — dá pra ver a rotação. O scoop tem que ser completo — economizar aqui é o erro número 1.</p><p><strong>Pé dianteiro</strong> faz o flick do calcanhar pra fora, em diagonal pelo canto toeside do nose. <mark>A grande pegadinha: o pé dianteiro precisa estar quase esticado, com a perna mais reta que num heelflip normal.</mark></p><h3>O grande choque mental — perna esticada</h3><p>Quem já tem heelflip bom <strong>vai sofrer com o varial heel até entender uma coisa:</strong> a perna do flick aqui é diferente.</p><p>No heelflip normal, você dobra o joelho pra subir o pé bem alto, chuta com a perna ainda dobrando pra cima. É um chute <em>vertical</em> com perna comprimida.</p><p>No varial heel, isso não funciona — porque enquanto você dobra a perna pra subir, o shape já passou pela rotação do shove e foi embora. <mark>Não tem tempo de chutar lá em cima.</mark> Tem que chutar mais baixo, com a perna quase reta, num movimento <em>lateral rápido</em>.</p><p><em>Movimento totalmente diferente do heelflip puro.</em> Não tenta replicar a sensação vertical — esse é o erro mais comum.</p><h3>Os erros mais comuns</h3><h4>1. Shove não completa 180°</h4><p>Sintoma: shape rota só uns 90° e cai meio cruzado. Você ainda assim pode \"recuperar\" e cair em cima, mas a manobra não foi.</p><p><strong>Causa raíz:</strong> pop muito puxado pra cima, sem scoop horizontal. Quando você tenta coordenar pop + scoop + flick, o cérebro corta o scoop primeiro porque parece \"opcional\".</p><p><strong>Correção:</strong> faz o scoop como prioridade. Pratica shove-it sem flick 10x antes de cada série. <mark>Confirma que o scoop está completo antes de adicionar o flick.</mark></p><h4>2. Heelflip não completa (cai de lixa pra baixo)</h4><p>Sintoma: o shape rota o shove certinho, mas o flip vertical fica pela metade — você cai com a lixa pra baixo.</p><p><strong>Causa raíz principal — falta de heel:</strong> quando o pé traseiro está fazendo o scoop forte, o cérebro \"economiza\" no flick do pé dianteiro pra não atrapalhar a rotação do shape. Resultado: chute fraco, flip incompleto.</p><p><strong>Causa raíz secundária — dessincronia:</strong> se o flick acontece muito cedo, o shape mal rotacionou e seu pé já saiu. Se acontece muito tarde, o shape já passou pelo seu pé. <mark>O timing certo é: pop, scoop começa, e MILÉSIMOS depois o flick acontece.</mark></p><p><strong>Correção principal:</strong> aceita que <em>o flick aqui precisa ser MAIS forte que num heelflip normal</em>, não menos. Compensar a tendência de economizar.</p><p><strong>Correção do timing:</strong> grava de cima ou de lado. Se o shape já passou pelo seu pé quando flickou — atrasado. Se mal saiu da posição — adiantado.</p><h4>3. Cai com perna esticada e desequilibra</h4><p>Sintoma: completa a manobra mas cai cruzado, peso todo num pé.</p><p><strong>Causa raíz:</strong> a perna do flick ficou esticada lá fora e não recolheu pro pouso.</p><p><strong>Correção:</strong> depois do flick, <em>recolhe a perna ativamente</em>. O catch é com os dois pés simultâneos.</p><h3>Hack mental — perna como vara</h3><blockquote>Pensa que sua perna do flick é uma vara — não dobra pra cima, não chuta pra baixo. <em>Vai pra fora rápido e volta.</em> Esse \"vai e volta\" lateral substitui todo o gesto vertical do heelflip normal.</blockquote><p>O hack do \"1 segundo de A pra B\" funciona aqui também. <mark>A: pé encostado no shape, perna esticada. B: pé fora na lateral, perna ainda esticada.</mark> Sem subida, sem chute pra cima.</p><h3>Diagnóstico</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Shove só meia volta</td><td>Pop puxou demais, scoop sumiu</td><td>Reforça o scoop, perna do trás como prioridade</td></tr><tr><td>Cai de lixa pra baixo</td><td>Falta de heel — economizou flick</td><td>Flick MAIS forte aqui que num heelflip puro</td></tr><tr><td>Pousa cruzado</td><td>Perna do flick não voltou</td><td>Recolhe ativamente depois do flick</td></tr><tr><td>Tentou lá em cima como heelflip normal</td><td>Mecânica errada</td><td>Esquece o vertical — esse flick é lateral</td></tr><tr><td>Shape voa pra longe, pra frente</td><td>Empurrão reto, sem arco no scoop</td><td>Scoop em arco, igual ao shove-it puro</td></tr></tbody></table><h3>Progressão</h3><ol><li>Shove-it (FS) consistente. Heelflip consistente. <mark>Não pula essa etapa.</mark></li><li>Varial heelflip parado no gramado, foco em pop+scoop+flick com perna esticada. 50x.</li><li>Mesmo no concreto, parado.</li><li>Movimento muito lento.</li><li>Em velocidade — primeiro caindo de tail, depois zerado.</li></ol>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesmos pés: o de trás empurra o tail pro lado dos dedos e o da frente chuta de calcanhar.</p><p><strong>Nollie:</strong> o pé da frente bate o nose e empurra; o calcanhar do pé de trás faz o flip.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente um pouco mais pra trás que no heelflip normal — perna fica mais reta natural"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Esquece o heelflip vertical. Esse flick é lateral, perna esticada"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Scoop é prioridade. Sem ele, é só um heelflip torto"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Sua perna do flick é uma vara — não dobra, não chuta pra cima. Vai e volta lateral"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Varial heel = shove-it + heelflip. NÃO é varial puro + heelflip (esse seria o inward)"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Pop, scoop começa, milésimos depois o flick. Não simultâneo"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "1 segundo de A pra B — A: pé no shape, perna reta. B: pé fora, perna ainda reta. Sem subida"
+                },
+                {
+                    "category": "erro",
+                    "text": "Cai de lixa pra baixo? Falta heel. Flick MAIS forte aqui que num heelflip normal"
+                },
+                {
+                    "category": "erro",
+                    "text": "Shove só metade? Você cortou o scoop pra coordenar com o flick. Reforça o scoop"
+                },
+                {
+                    "category": "erro",
+                    "text": "Pousa cruzado? Recolhe a perna depois do flick — ela tá lá fora"
+                },
+                {
+                    "category": "experimento",
+                    "text": "10 shove-its puros + 10 heelflips puros antes de cada série de varial heel"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Filma de cima (segura o celular num pau) — vê se o scoop completou e onde o pé do flick foi"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/URzuKOmLqAs",
+            "lineRole": "solo"
+        },
+        {
+            "id": "varial-kickflip",
+            "name": "Varial Flip",
+            "category": "flatground",
+            "difficulty": 4,
+            "prerequisites": [
+                "kickflip",
+                "varial"
+            ],
+            "tags": [
+                "flip",
+                "vertical",
+                "horizontal",
+                "varial",
+                "composta"
+            ],
+            "tips": "<h2>Varial Flip</h2><p>Varial Flip é <strong>varial (BS shove) + kickflip simultâneos</strong>. O <mark>tail passa por trás do corpo</mark> (varial puro) enquanto o shape faz um flip pela borda do calcanhar.</p><blockquote><strong>Não confunde com hardflip.</strong> Hardflip = shove-it (FS) + kickflip — é a combinação cruzada, dura. O varial flip é a combinação <em>fluida</em>: a rotação do varial casa naturalmente com a rotação do kickflip.</blockquote><p>Por que é a fluida? No kickflip a borda do calcanhar desce. O varial joga o tail em direção ao calcanhar do pé traseiro (pra trás dele) — e essas duas rotações vão na mesma direção. Somam, não competem.</p><h3>Biomecânica</h3><p><strong>Pé traseiro</strong> faz pop + scoop em arco pra trás (em direção ao calcanhar do próprio pé). <em>Igual ao varial puro.</em> Scoop completo. Sem economia. O tail passa por trás do corpo — mire o meio do skate pra pegar.</p><p><strong>Pé dianteiro</strong> faz o flick do dedão pra fora, em diagonal pelo canto heelside do nose. <mark>Mesma pegadinha do varial heel: a perna do flick precisa estar mais esticada que num kickflip normal.</mark></p><h3>O erro central — flip incompleto</h3><p>O <strong>erro mais comum disparado</strong> é o flip não girar inteiro. Cai meio flipado, com o grip pro lado, parecendo um pop shove desajeitado.</p><h4>Causa raíz: economia do flick</h4><p>É o mesmo padrão mental do varial heel. Quando o pé traseiro está fazendo o scoop forte, o cérebro <em>economiza</em> energia no flick do pé dianteiro pra não atrapalhar a rotação do shape.</p><p>O cérebro pensa: \"se eu chutar com força, o shape vai rotar demais\". Mas isso é falso. O shove e o flip rotam em <strong>direções diferentes</strong> (um horizontal, outro vertical), eles não competem por energia. Mesmo assim, o instinto economiza.</p><p><strong>Correção:</strong> chuta o flick <em>mais forte</em> que num kickflip puro. Sente que está \"exagerando\" — provavelmente está só compensando.</p><h4>Causa raíz secundária: dessincronia</h4><p>Mesmo problema do varial heel. <mark>Pop, scoop começa, MILÉSIMOS depois o flick.</mark> Se flicka simultâneo ao pop, o shape ainda não começou a rotar e seu pé sai cedo demais. Se flicka muito tarde, o shape já passou.</p><h3>O segundo erro: shove não completa</h3><p>Mesma lógica do varial heel — pop puxou demais, scoop ficou curto. Treina varial puro 10x antes da série pra confirmar que o scoop tá automático.</p><h3>O terceiro erro: catch errado</h3><p>Sintoma: completa o flip e o shove, mas pousa de lixa ou pisa no meio do shape.</p><p><strong>Causa:</strong> você tentou catch precoce porque o shape pareceu \"pronto\" — mas só uma das duas rotações terminou.</p><p><strong>Correção:</strong> espera <em>as duas rotações</em>. Catch quando o grip estiver de volta pra cima E o shape estiver na posição certa em relação ao seu corpo.</p><h3>Hack mental</h3><blockquote>Aceita que o flick precisa ser <em>mais forte</em>, não menos. Seu instinto vai mandar economizar — ignora.</blockquote><p>Outra coisa que ajuda: pensa no varial flip como <em>kickflip primeiro, varial segundo</em>. Não simultâneos — kickflip prioritário. O scoop acontece sozinho se você fizer pop forte; o flick é o que falha por economia.</p><h3>Diagnóstico</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Flip não fecha</td><td>Economizou no flick</td><td>Flick mais forte que num kickflip puro</td></tr><tr><td>Cai com grip pro lado</td><td>Flick reto em vez de diagonal</td><td>Diagonal pelo canto heelside, igual kickflip</td></tr><tr><td>Shove só meia volta</td><td>Pop puxou demais</td><td>Reforça o scoop, varial puro 10x antes</td></tr><tr><td>Pousa em cima do meio</td><td>Catch precoce</td><td>Espera as duas rotações fecharem</td></tr><tr><td>Sai foguete</td><td>Ombros pra frente</td><td>Tronco centrado, peso nos parafusos</td></tr></tbody></table><h3>Progressão</h3><ol><li>Kickflip consistente. Varial puro consistente. <mark>Sem atalho.</mark></li><li>Varial flip parado no gramado. 50x focando no flick forte.</li><li>Mesmo no concreto, parado.</li><li>Movimento muito lento.</li><li>Velocidade normal.</li></ol>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesmos pés: o de trás puxa o tail pro lado do calcanhar e o da frente chuta o flip.</p><p><strong>Nollie:</strong> o pé da frente bate o nose e puxa; o de trás chuta o flip.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente mais pra trás que no kickflip — perna mais esticada natural"
+                },
+                {
+                    "category": "reframe",
+                    "text": "O flick precisa ser MAIS forte aqui, não menos. Seu instinto vai economizar — ignora"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa kickflip primeiro, varial segundo. Prioriza o flip"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Varial Flip = varial + kickflip. NÃO é shove-it + kickflip (esse seria o hardflip)"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Pop, scoop começa, milésimos depois o flick. Não simultâneo"
+                },
+                {
+                    "category": "erro",
+                    "text": "Não fecha o flip? Economizou. Chuta mais forte"
+                },
+                {
+                    "category": "erro",
+                    "text": "Cai com grip pro lado? Flick foi reto. Tem que ser diagonal pelo canto heelside"
+                },
+                {
+                    "category": "erro",
+                    "text": "Shove curto? Pop puxou demais. Foca no scoop"
+                },
+                {
+                    "category": "experimento",
+                    "text": "10 kickflips + 10 varials puros antes de cada série de varial flip"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Filma de baixo (celular no chão) — vê exatamente quão forte o flick foi"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/ryzDlVSj82M",
+            "lineRole": "solo"
+        },
+        {
+            "id": "double-kickflip",
+            "name": "Double Kickflip",
+            "category": "flatground",
+            "difficulty": 5,
+            "prerequisites": [
+                "kickflip"
+            ],
+            "tags": [
+                "flip",
+                "vertical",
+                "duplo",
+                "técnica"
+            ],
+            "tips": "<h2>Double Kickflip</h2><p>Double kickflip é um kickflip que rota <strong>duas vezes</strong> antes do catch. Tecnicamente é o mesmo movimento de um kickflip simples, com duas variáveis críticas mudadas: <mark>velocidade do flick e altura do pop</mark>.</p><blockquote><strong>O erro mais comum disparado:</strong> não conseguir girar dois flips. A intuição é \"flickar mais forte\" — e essa intuição está errada.</blockquote><h3>O insight central — velocidade, não força</h3><p>Quem tem kickflip bom tenta double aplicando força extra no flick. Resultado: o shape rota uma vez e meia, parece sobrerotar, mas para. <strong>Força não traduz em rotações extras.</strong></p><p>O que rotaciona o shape é a <em>velocidade angular</em> — quão rápido o flick passa pelo canto heelside do nose. Um flick forte mas lento dá um flip alto e único. Um flick rápido mas leve dá dois flips baixos.</p><h3>O outro insight — altura</h3><p>Mesmo com flick rápido, se o pop for igual ao do kickflip, o shape não tem tempo no ar pra rotar duas vezes. <strong>O double precisa de pop mais forte que o kickflip.</strong> Mais altura = mais tempo aéreo = mais rotações possíveis.</p><p>Combinação: <mark>pop mais alto + flick mais rápido (não mais forte).</mark> Essa é a fórmula.</p><h3>Biomecânica</h3><p>Pé traseiro: <em>pop com mais ênfase de altura</em>. Joelho dobra mais antes do snap. Você quer ouvir um snap mais alto que num kickflip normal — e sentir o shape subir mais.</p><p>Pé dianteiro: flick em diagonal igual ao kickflip, mas com <strong>movimento de chicote — partida rápida, fim solto</strong>. Não é um chute; é um relax tenso. Pensa que seu pé é uma toalha sendo sacudida — começa rápido, termina solta.</p><h3>O grande erro mecânico: \"chutar mais forte\"</h3><p>Sintoma: kickflip e meio. O shape rota uma vez completa, começa a segunda, e o seu pé já está descendo pra fazer catch.</p><p><strong>Causa:</strong> você aplicou força no flick em vez de velocidade. A perna ficou tensa, o pé saiu lento.</p><p><strong>Correção:</strong> relaxa o pé do flick. Pensa em <em>rapidez</em>, não em força. Pratica fazendo kickflips parados focando só na velocidade do pé pra fora — vai sentir o shape querer flipar duas vezes naturalmente quando o flick fica rápido.</p><h3>O segundo erro: pouco pop</h3><p>Sintoma: shape começa a fazer dois flips mas você cai antes do segundo terminar.</p><p><strong>Causa:</strong> você focou no flick e esqueceu o pop. Resultado: tempo aéreo curto.</p><p><strong>Correção:</strong> agacha mais antes do pop. Compressão profunda. <mark>Pop mais alto que num kickflip normal — sente que está exagerando.</mark></p><h3>O terceiro erro: catch precoce</h3><p>Sintoma: você sente que pode dar dois flips, o shape começa, e seu pé ataca antes da hora.</p><p><strong>Causa:</strong> instinto. Cérebro tem o tempo do kickflip simples gravado.</p><p><strong>Correção:</strong> espera um beat extra. Pensa \"flip... flip... catch\" em vez de \"flip... catch\". Esse pause mental é a chave do timing.</p><h3>Hack mental — chicote</h3><blockquote>Pé do flick é uma toalha molhada sendo sacudida. <em>Não bate, sacode.</em> Movimento que começa explosivo e termina solto.</blockquote><p>E pra altura: <strong>agacha 30% mais que pra kickflip normal</strong>. Compressão profunda é o que destrava o pop alto.</p><h3>Diagnóstico</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Kickflip e meio</td><td>Flick com força em vez de velocidade</td><td>Relaxa o pé, pensa rapidez</td></tr><tr><td>Dois flips mas pouso ruim</td><td>Pop fraco, sem tempo aéreo</td><td>Pop mais alto, agacha mais</td></tr><tr><td>Catch antes do segundo flip</td><td>Timing do kickflip simples</td><td>Espera um beat extra antes do catch</td></tr><tr><td>Triple acidental</td><td>Flick rápido demais com altura sobrando</td><td>Aceita o triple ou reduz a velocidade</td></tr><tr><td>Sai pra um lado</td><td>Ombros giraram com o pop forte</td><td>Tronco congelado, só os pés trabalham</td></tr></tbody></table><h3>Progressão</h3><ol><li>Kickflip alto e consistente — não tente double sem isso.</li><li>Kickflip parado focando em velocidade do flick (não força). 50x até sentir o shape querer dar dois.</li><li>Double kickflip parado no gramado. 30x.</li><li>Mesmo no concreto.</li><li>Movimento lento, depois normal.</li></ol><blockquote>Quando o double clica, parece mais fácil que kickflip. A diferença é só timing e velocidade — quem entende, manda. Quem força, não passa de um kickflip e meio.</blockquote>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesmos pés do double, com o skate andando pra trás. Só com o fakie flip firme.</p><p><strong>Nollie:</strong> o pé da frente bate o nose, e o de trás chuta rápido e sai.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente igual ao kickflip — não muda posição. Muda só a sensação"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Velocidade > força. Sempre. Pé como toalha sacudida"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pop mais alto, não flick mais forte. A altura dá o tempo pras 2 rotações"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa flip... flip... catch. Não flip... catch"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Agacha 30% mais profundo antes do pop. Compressão é o que destrava altura"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "O flick começa explosivo e termina solto — não é um chute travado"
+                },
+                {
+                    "category": "erro",
+                    "text": "Kickflip e meio? Você forçou. Relaxa o pé, foca rapidez"
+                },
+                {
+                    "category": "erro",
+                    "text": "Não tem tempo aéreo? Pop fraco. Agacha mais antes"
+                },
+                {
+                    "category": "erro",
+                    "text": "Catch antes da hora? Espera um beat. flip... flip... catch"
+                },
+                {
+                    "category": "experimento",
+                    "text": "10 kickflips parados focando SÓ em velocidade do pé — sem se preocupar com altura"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Filma do lado — conta quantos flips o shape faz. Visualizar o número ajuda"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/uqW_MNzYfV0",
+            "lineRole": "solo"
+        },
+        {
+            "id": "double-heelflip",
+            "name": "Double Heelflip",
+            "category": "flatground",
+            "difficulty": 5,
+            "prerequisites": [
+                "heelflip"
+            ],
+            "tags": [
+                "flatground",
+                "técnico",
+                "duplo"
+            ],
+            "tips": "<h2>Double Heelflip</h2>\n<p>Double heelflip é um heelflip com duas rotações completas do shape (720° no eixo flip) antes da aterrissagem. Não é \"um heelflip mais forte\" — é uma manobra com timing próprio onde pop, flick e recolhimento trabalham em camadas separadas. Expõe a diferença entre chutar forte (potência bruta) e chutar rápido (velocidade de execução), e ensina que altura não vem do pop isolado — vem do hangtime que você cria recolhendo os joelhos.</p>\n<h3>Biomecânica</h3>\n<p><strong>Pé dianteiro:</strong> Bola do pé sobre a borda interna do shape, dedos angulados pra fora, ligeiramente atrás dos parafusos dianteiros — mais recuado que no heelflip simples. Flick com calcanhar e borda externa, explosivo pra frente e pra fora, raspando a lixa do meio até o nose. A perna se estende completamente e recolhe imediatamente — extensão gera velocidade, recolhimento permite que o pé volte a tempo.</p>\n<p><strong>Pé traseiro:</strong> No pocket do tail, dedos alinhados. Pop reto e firme — sem scoop lateral. Qualquer movimento de varal desalinha o eixo do flip e o skate cambaleia. Como o double exige mais hangtime, o pop é mais enérgico que o normal, mantendo o vetor vertical.</p>\n<p><strong>Peso do corpo:</strong> Pré-pop: 55% traseiro, 45% dianteiro — recuado pra carregar tail, tronco já projetado pra subir. No ar, <mark>peso migra imediatamente pro centro do shape e permanece lá</mark> — pra frente, skate foge pra trás; pra trás, skate dispara pra frente. Durante o flick, corpo sobe reto como num ollie. Aterrissagem: peso ao centro, joelhos absorvem.</p>\n<p><strong>Corpo (ombros/quadril/olhar):</strong> Ombros paralelos ao shape — se abrirem, flip fica varial. Quadril estável. <mark>Olhar fixo no espaço entre seus pés e o skate</mark> — você precisa enxergar a rotação pra identificar quando o grip tape reaparece. Cabeça não inclina pra baixo — tronco ereto, olhos acompanham com visão periférica.</p>\n<h3>Viradas de chave (mental hacks)</h3>\n<ul>\n<li><strong>Pop, sobe, FLICK, recolhe:</strong> Quatro tempos. Pop é só pop — reto, forte, vertical. Subida é puxar joelhos pro peito. FLICK é a perna dianteira explodindo pra frente e fora. Recolhe é essa perna voltando instantaneamente. Não tente flickar durante o pop — flick vem DEPOIS de já estar subindo.</li>\n<li><strong>Chuta a porta, não a bola:</strong> Visualize chutar uma porta de madeira — movimento seco e explosivo do joelho à ponta do pé num estalo. Não é chute de futebol (contínuo), é golpe de karatê (instantâneo e recolhido).</li>\n<li><strong>Conta as listras da lixa:</strong> No ar, olhos buscam o grip tape. Primeira vez que vê a lixa = primeiro flip. Segunda = segundo. Só pise quando vir a lixa pela segunda vez.</li>\n<li><strong>Quem dá altura é o recolhimento, não o pop:</strong> Pop define altura inicial, mas hangtime é determinado por quanto você recolhe os joelhos. Joelhos no peito = tempo extra. Joelhos esticados = você desce antes do segundo flip completar.</li>\n</ul>\n<h3>Erros comuns e correções</h3>\n<h4>1. Skate gira só um heelflip e meio (1.5 rotação)</h4>\n<p><strong>Causa raíz:</strong> Flick sem velocidade combinado com hangtime curto. Skatista subestima a diferença entre um e dois flips — o dobro de rotação no mesmo intervalo exige flick muito mais rápido, não \"um pouco mais forte\". Corpo desce antes do skate completar.</p>\n<p><strong>Correção:</strong> Velocidade de execução, não força bruta. Flick precisa ser estalo. Puxe os joelhos pro peito e SEGURE. Você só pode abaixar as pernas depois de ver a lixa aparecer, sumir e aparecer de novo.</p>\n<h4>2. Skate cambaleia no ar (eixo torto)</h4>\n<p><strong>Causa raíz:</strong> Pé traseiro fazendo scoop involuntário durante o pop, ou ombros abrindo. Double exige eixo perfeito — qualquer rotação lateral contamina o flip.</p>\n<p><strong>Correção:</strong> Pop absolutamente reto e vertical. Ombros travados e paralelos. Treine heelflips com eixo limpo antes de tentar o dobro.</p>\n<h4>3. Skate foge pra frente (rocket)</h4>\n<p><strong>Causa raíz:</strong> Flick contínuo de \"empurrar\" em vez de \"estalar e recolher\". Pé dianteiro acompanha o skate pra frente e não volta a tempo.</p>\n<p><strong>Correção:</strong> Flick é estalo e recolhe — perna vai e volta num piscar. \"Tocar\" o nose com o calcanhar e trazer o pé de volta imediatamente.</p>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Skate gira 1.5 flips</td><td>Flick lento; hangtime insuficiente; corpo descendo cedo</td><td>Flick estalo; joelhos pro peito e segure; espere ver lixa 2x</td></tr>\n<tr><td>Skate cambaleia no ar</td><td>Scoop no pé de trás; ombros abrindo</td><td>Pop reto; ombros travados</td></tr>\n<tr><td>Skate foge pra frente</td><td>Flick empurrando em vez de estalar</td><td>Flick estala e recolhe; peso centrado</td></tr>\n<tr><td>Pé dianteiro não volta a tempo</td><td>Perna estendida e não recolhida</td><td>Recolha imediatamente após o flick</td></tr>\n<tr><td>Pop fraco, skate não sobe</td><td>Foco excessivo no flick</td><td>Pop primeiro, flick depois</td></tr>\n<tr><td>Skate vira varial heelflip</td><td>Pé traseiro varrendo o tail</td><td>Pop só vertical; calcanhar não arrasta</td></tr>\n<tr><td>Overflip (gira 2.5+)</td><td>Excesso de força no flick</td><td>Velocidade precisa, não força máxima</td></tr>\n</tbody>\n</table>\n<h3>Progressão técnica</h3>\n<ol>\n<li><strong>Heelflip consistente com altura:</strong> heelflips únicos com eixo limpo e altura.</li>\n<li><strong>Heelflip com flick acelerado:</strong> heelflips focando em acelerar a velocidade do flick — mesmo que overflip.</li>\n<li><strong>\"Pop e segura\" sem flip:</strong> ollies altos exagerando o recolhimento — pop forte, joelhos no peito, SEGURA por um segundo.</li>\n<li><strong>Double heelflip parado na grama:</strong> rodas travadas. Foque em ver a lixa sumir, aparecer, sumir e aí pisar.</li>\n<li><strong>Double heelflip rodando:</strong> role devagar. Priorize ver as duas rotações antes de aterrissar.</li>\n</ol>\n<h3>Vencendo o medo</h3>\n<p>O medo é de perder o skate no ar: girar descontrolado e aterrissar com pé fora, virando o tornozelo. Soma-se a frustração de 1.5 flips repetidamente.</p>\n<ol>\n<li><strong>Flick rápido sem compromisso de aterrissar:</strong> role devagar e execute SEM intenção de aterrissar. Só veja as duas rotações. Peso centrado, pop reto, flick explosivo. Repita até o cérebro registrar que dois flips são fisicamente possíveis.</li>\n<li><strong>Aterrissa com pé de trás primeiro:</strong> aterrisse só com pé traseiro, dianteiro no chão. Peso 70% no traseiro. Reduz risco de torção e ensina o timing.</li>\n<li><strong>Comprometimento total com bail planejado:</strong> aterrisse com os dois pés. Se não completou ou desalinhado, afaste os pés do shape e aterrisse correndo. Bail é seguro — skate cai de lado, você sai andando.</li>\n</ol>\n<blockquote>Dois flips não é força em dobro — é tempo no ar em dobro e flick no mesmo tempo de um.</blockquote>",
+            "bombIdeas": [
+                {
+                    "category": "ritmo",
+                    "text": "Pop, sobe, FLICK, recolhe — quatro tempos. Flick não acontece durante o pop"
+                },
+                {
+                    "category": "pe",
+                    "text": "Chuta a porta, não a bola. Estalo de karatê, não chute de futebol"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Velocidade, não força. Acelera o flick em vez de chutar mais forte"
+                },
+                {
+                    "category": "erro",
+                    "text": "1.5 flips? Hangtime curto. Joelhos no peito e SEGURA até ver a lixa duas vezes"
+                },
+                {
+                    "category": "erro",
+                    "text": "Skate cambaleia? Scoop no pé de trás. Pop precisa ser absolutamente reto"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Conta as listras: lixa, sumiu, lixa de novo. Só pisa na segunda aparição"
+                }
+            ],
+            "tutorialUrl": "https://www.youtube.com/watch?v=u4wN9W00BsA",
+            "lineRole": "solo"
+        },
+        {
+            "id": "hardflip",
+            "name": "Hardflip",
+            "category": "flatground",
+            "difficulty": 4,
+            "prerequisites": [
+                "shove-it",
+                "kickflip"
+            ],
+            "tags": [
+                "flatground",
+                "técnico",
+                "cruzada"
+            ],
+            "tips": "<h2>Hardflip</h2>\n<p>Hardflip é a combinação de um shove-it (FS shove-it, o tail passa pela frente do corpo) com um kickflip — o skate gira 180° no eixo horizontal enquanto executa um flip completo. Manobra de combinação cruzada: shove-it gira o skate numa direção, flip na outra, criando movimento de \"tesoura\" no ar. Exige que o corpo faça duas coisas contraditórias ao mesmo tempo — gerar rotação horizontal com o pé de trás e vertical com o dianteiro — e ainda se manter centrado.</p>\n<h3>Biomecânica</h3>\n<p><strong>Pé dianteiro:</strong> Atrás dos parafusos dianteiros, bola do pé centralizada na largura, dedos pra frente. Flick similar ao kickflip — dedão raspa a borda do calcanhar em direção ao nose — mas o timing é diferente: no hardflip, flick acontece MAIS TARDE e MAIS CONTROLADO que no kickflip normal. Pé dianteiro precisa flickar \"através\" da rotação do shape.</p>\n<p><strong>Pé traseiro:</strong> No pocket do tail, dedos angulados pra frente. Scoop com dedos empurrando o tail pro lado dos dedos — mesmo scoop do shove-it. No hardflip, scoop precisa ser mais contido e direcional: não é varrida ampla, é \"empurrão seco\" que inicia a rotação horizontal sem desalinhar o eixo do flip.</p>\n<p><strong>Peso do corpo:</strong> Pré-pop: 50-50, leve tendência pros dedos pra preparar o scoop. No ar, <mark>peso fica centrado sobre o centro do shape</mark> — levemente recuado em direção ao tail durante o scoop, voltando pro centro quando o flip começa. Erro mais comum: peso fugindo pros calcanhares durante o scoop, jogando o skate pra frente.</p>\n<p><strong>Corpo (ombros/quadril/olhar):</strong> Ombros paralelos ao shape — se o corpo girar junto, vira FS flip. Quadril acompanha o scoop com leve rotação, mas trava antes de abrir demais. <mark>Olhar fixo no espaço onde o skate vai reaparecer</mark> — precisa ver o grip tape voltar.</p>\n<h3>Viradas de chave (mental hacks)</h3>\n<ul>\n<li><strong>Pensa num FS flip fantasma:</strong> Imaginar que vai fazer um frontside flip ajuda a gerar o movimento corporal correto — ombros se preparam pra girar, scoop sai natural, flick acompanha. Mas você NÃO completa o giro do corpo: skate faz shove-it + flip, seu corpo fica.</li>\n<li><strong>Scoop com dedos, flick com dedão:</strong> Scoop do pé de trás usa DEDOS (não calcanhar) pra empurrar o tail pro lado dos dedos. Flick do dianteiro usa DEDÃO (não borda externa) pra girar o flip. \"Dedos empurram, dedão chuta\".</li>\n<li><strong>Pop, scoop, FLICK, congela:</strong> Quatro tempos. Pop vertical. Scoop imediatamente depois — dedos empurrando o tail. FLICK atrasado — espere o skate começar a girar. Depois do flick, congele: pés recolhidos, corpo sobre o centro.</li>\n<li><strong>Skate gira, corpo flutua:</strong> Visualize que o skate faz todo o trabalho giratório e seu corpo flutua acima esperando. Hardflip é um flip que roda embaixo de você, não com você.</li>\n</ul>\n<h3>Erros comuns e correções</h3>\n<h4>1. Vira FS flip — corpo e skate giram 180° juntos</h4>\n<p><strong>Causa raíz:</strong> Ombros abrindo e corpo girando junto com o shove-it. Skatista está fazendo um FS flip em vez de hardflip. O \"FS flip fantasma\" foi longe demais.</p>\n<p><strong>Correção:</strong> O fantasma é só sensação inicial. Quando o skate começar a girar, ombros PARAM. \"Meu corpo fica olhando pra frente, só o skate gira\".</p>\n<h4>2. Skate faz só o shove-it — sem flip</h4>\n<p><strong>Causa raíz:</strong> Pé dianteiro não executa o flick. Skatista está tão focado no scoop que o pé da frente só \"acompanha\".</p>\n<p><strong>Correção:</strong> Flick precisa ser ATIVO. Pé dianteiro um pouco mais pra frente (próximo dos parafusos) e raspe o dedão na borda do calcanhar. Timing: scoop primeiro, flick depois — mas os dois precisam acontecer.</p>\n<h4>3. Skate roda verticalmente (parece um kickflip reto)</h4>\n<p><strong>Causa raíz:</strong> Scoop ausente. Pé de trás fazendo pop reto em vez de empurrar com os dedos.</p>\n<p><strong>Correção:</strong> Scoop não é opcional — é metade da manobra. Dedos do pé de trás empurram o tail pro lado dos dedos num movimento curto e seco.</p>\n<h4>4. Skate cai longe — aterrissagem com um pé só</h4>\n<p><strong>Causa raíz:</strong> Peso deslocado durante o scoop. Skate escapa e o skatista não consegue reposicionar a tempo.</p>\n<p><strong>Correção:</strong> Peso centrado sobre o shape durante toda a manobra. Scoop e flick são movimentos dos pés, não do tronco.</p>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Skate e corpo giram juntos (FS flip)</td><td>Ombros abrindo; corpo completando o giro</td><td>Ombros param após o scoop</td></tr>\n<tr><td>Skate faz shove-it sem flip</td><td>Flick ausente; pé dianteiro passivo</td><td>Flick ativo com dedão; pé mais próximo dos parafusos</td></tr>\n<tr><td>Skate faz kickflip reto, sem shove-it</td><td>Scoop ausente; pop reto</td><td>Scoop com dedos empurrando o tail pro lado dos dedos</td></tr>\n<tr><td>Skate roda descontrolado (eixo torto)</td><td>Scoop e flick em conflito; timing desencontrado</td><td>Separe scoop e flick; menos força, mais precisão</td></tr>\n<tr><td>Skate cai longe</td><td>Peso deslocado; tronco inclinando</td><td>Peso centrado; flick controlado</td></tr>\n<tr><td>Aterrissagem com um pé</td><td>Medo de cair sobre o shape</td><td>Peso centrado até o fim; olhos na lixa</td></tr>\n</tbody>\n</table>\n<h3>Progressão técnica</h3>\n<ol>\n<li><strong>Shove-it limpo e controlado:</strong> shove-it com skate girando sob você sem o corpo acompanhar.</li>\n<li><strong>Kickflip com eixo reto:</strong> kickflips consistentes com altura e eixo limpo.</li>\n<li><strong>\"FS flip fantasma\" parado:</strong> imagine que vai fazer um FS flip — inicie scoop e flick, mas pare os ombros no meio.</li>\n<li><strong>Hardflip parado na grama:</strong> rodas travadas. Foque no timing scoop-flick.</li>\n<li><strong>Hardflip rodando:</strong> role devagar. Manobra deve acontecer SOB você, não ao seu lado.</li>\n</ol>\n<h3>Vencendo o medo</h3>\n<p>O medo é duplo: aterrissar sobre um skate girando em dois eixos (risco de virar o tornozelo) e se enroscar no shape durante o giro.</p>\n<ol>\n<li><strong>Shove-it com corpo parado:</strong> shove-its mantendo corpo ABSOLUTAMENTE parado — sem girar ombros nem quadril. Peso centrado. Aterrisse sobre o skate. Dessensibiliza a sensação de \"skate girando, corpo flutuando\".</li>\n<li><strong>Hardflip sem aterrissar:</strong> role devagar e execute hardflips sem intenção de aterrissar. Deixe o skate cair e observe. Repita até o cérebro registrar que a manobra é segura.</li>\n<li><strong>Aterrissagem com bail planejado:</strong> tente aterrissar com os dois pés. Se não completou, pise no chão um pé de cada lado do shape. Bail é controlado — você sai em pé.</li>\n</ol>\n<blockquote>O hardflip gira embaixo de você — seu trabalho é flutuar, não girar.</blockquote>",
+            "bombIdeas": [
+                {
+                    "category": "ritmo",
+                    "text": "Pop, scoop, FLICK, congela. Flick é atrasado — espera o skate começar a girar"
+                },
+                {
+                    "category": "pe",
+                    "text": "Scoop com dedos, flick com dedão. Dedos empurram, dedão chuta"
+                },
+                {
+                    "category": "reframe",
+                    "text": "FS flip fantasma: imagine que vai fazer um FS flip mas pare os ombros no meio"
+                },
+                {
+                    "category": "erro",
+                    "text": "Vira FS flip? O corpo girou junto. Fica olhando pra frente, só o skate gira"
+                },
+                {
+                    "category": "erro",
+                    "text": "Só shove-it sem flip? Pé dianteiro está passivo. Flick ATIVO com dedão"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Skate gira, corpo flutua. Você não participa da rotação"
+                }
+            ],
+            "tutorialUrl": "https://www.youtube.com/watch?v=PAxsL366zSQ",
+            "lineRole": "solo"
+        },
+        {
+            "id": "bs-flip",
+            "name": "BS Flip",
+            "category": "flatground",
+            "difficulty": 4,
+            "prerequisites": [
+                "bs-180",
+                "kickflip"
+            ],
+            "tags": [
+                "flip",
+                "rotação",
+                "backside"
+            ],
+            "bombIdeas": [],
+            "tutorialUrl": "",
+            "lineRole": "solo"
+        },
+        {
+            "id": "bs-heelflip",
+            "name": "BS Heelflip",
+            "category": "flatground",
+            "difficulty": 4,
+            "prerequisites": [
+                "bs-180",
+                "heelflip"
+            ],
+            "tags": [
+                "flip",
+                "rotação",
+                "backside",
+                "heel"
+            ],
+            "bombIdeas": [],
+            "tutorialUrl": "",
+            "lineRole": "solo"
+        },
+        {
+            "id": "bigspin",
+            "name": "BS Bigspin",
+            "category": "flatground",
+            "difficulty": 3,
+            "prerequisites": [
+                "varial",
+                "bs-180"
+            ],
+            "tags": [
+                "rotação",
+                "backside"
+            ],
+            "bombIdeas": [],
+            "tutorialUrl": "",
+            "lineRole": "solo"
+        },
+        {
+            "id": "nollie-late-flip",
+            "name": "Nollie Late Flip",
+            "category": "flatground",
+            "difficulty": 5,
+            "prerequisites": [
+                "kickflip",
+                "ollie"
+            ],
+            "noStanceVariations": true,
+            "tags": [
+                "flatground",
+                "técnico",
+                "manobra-dos-sonhos"
+            ],
+            "videoUrl": "assets/videos/nollie-late-flip.mp4",
+            "tutorialUrl": "https://youtu.be/osmTIHPF-us",
+            "bombIdeas": [
+                {
+                    "category": "ritmo",
+                    "text": "POP. ESPERA. CHUTA. Três tempos, não dois — o espera é a manobra"
+                },
+                {
+                    "category": "pe",
+                    "text": "Pé do pop (dianteiro) é o mesmo que faz o flick depois — não troca de pé"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Você tem 150 milésimos no auge pra fazer um kickflip inteiro. É rápido mesmo. Confia"
+                },
+                {
+                    "category": "erro",
+                    "text": "Flip não fecha? Toque mais na beirada e mais cedo. Força não resolve"
+                },
+                {
+                    "category": "erro",
+                    "text": "Pé já tá no chão antes do shape rotar? Imagina elástico segurando o pé no ar. Chuta e CONGELA"
+                },
+                {
+                    "category": "erro",
+                    "text": "Olhou pro chão durante o flick? Cérebro mandou pé descer. Olha pro SHAPE até ele voltar"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Depois do toque, joelho pro peito. Perna esticada desce junto e para o skate"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Faz nollie puro sem flip 5x antes de cada série — calibra o pop limpo"
+                }
+            ],
+            "lineRole": "solo"
+        },
+        {
+            "id": "noseslide",
+            "name": "Noseslide",
+            "category": "slides",
+            "difficulty": 2,
+            "hasSides": true,
+            "prerequisites": [
+                "ollie",
+                "fs-180",
+                "bs-180"
+            ],
+            "tags": [
+                "fundamental",
+                "slide",
+                "borda"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Joga o pé da frente MAIS PRA TUA FRENTE quando cai na borda — não pro lado da borda. Isso muda tudo"
+                },
+                {
+                    "category": "pe",
+                    "text": "Pé da frente centralizado no nose, não torto — se torce, sai deslizando errado"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é 'deslizar na borda' — é 'pousar 90° em cima dela com o nose'"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa só no pouso — o deslize é automático se pousou certo"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se sai deslizando pro lado, seu ombro da frente rodou demais — ombros paralelos à borda"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se o nose não trava na borda, tua altura foi insuficiente — pop mais alto"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Pratica parado numa meia-guia baixa — só a posição, sem deslizar"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/oo-FW_XVjaw",
+            "lineRole": "edge",
+            "tutorialUrlAlt": "https://youtu.be/bSMmuU_CZqo"
+        },
+        {
+            "id": "boardslide",
+            "name": "Boardslide",
+            "category": "slides",
+            "difficulty": 2,
+            "hasSides": true,
+            "prerequisites": [
+                "ollie",
+                "fs-180",
+                "bs-180"
+            ],
+            "tags": [
+                "fundamental",
+                "slide",
+                "borda"
+            ],
+            "tipsFS": "<h2>Frontside Boardslide</h2><p>No <strong>FS boardslide</strong> a borda começa na sua frente (lado dos dedos). O giro é o do BS 180 pela metade, e você <mark>desliza de costas pro caminho</mark>. O BS boardslide costuma ser o primeiro que se aprende; este vem depois.</p><h3>Biomecânica</h3><p>Chegue num ângulo pequeno, com a borda na frente. Ollie e meia volta de BS 180, até o meio do shape cruzar a borda. O quadril vira; os ombros ficam quase retos, e o olhar vai pra saída.</p><h3>Viradas de chave</h3><ul><li><strong>Gire mais o quadril que o ombro.</strong> Se o corpo inteiro vira, você fica de costas e perde o equilíbrio.</li><li><strong>Peso no meio, não nas pontas.</strong> No nose vira noseslide; no tail vira tailslide.</li><li><strong>Olha a saída desde o começo.</strong></li></ul><h3>Diagnóstico de erros</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Shape não atravessa a borda</td><td>Giro curto ou ollie baixo</td><td>Ollie primeiro, depois a virada</td></tr><tr><td>Vira noseslide</td><td>Peso muito pra frente</td><td>Centraliza o peso entre os trucks</td></tr><tr><td>Cai de costas</td><td>Ombros viraram junto</td><td>Ombros quase retos, olho na saída</td></tr></tbody></table><h3>Progressão</h3><ol><li>BS 180 consistente.</li><li>BS boardslide firme.</li><li>FS boardslide numa borda baixa, devagar.</li><li>Borda de altura moderada.</li><li>Sair voltando o giro (regular) ou completando (fakie).</li></ol>",
+            "tipsBS": "<h2>Backside Boardslide</h2>\n<p>O <strong>BS boardslide</strong> é a forma mais \"segura\" de aprender a deslizar com o shape cruzado — muita gente aprende BS boardslide antes do FS. Você chega pelo lado heel, o shape atravessa a borda por baixo de você, e você desliza de frente pro caminho.</p>\n<h3>Biomecânica</h3>\n<p>Aproximação diagonal em relação à borda. O ollie acontece com o <em>giro do FS 180 pela metade</em>: o peito abre pro caminho. <mark>O shape atravessa a borda no meio do comprimento (entre os parafusos)</mark>, não no nose nem no tail. Peso centralizado; pés paralelos ao shape.</p>\n<h3>Viradas de chave</h3>\n<ul>\n<li><strong>Ataca de longe, não de perto.</strong> Aproximação perpendicular faz você bater na borda. Aproximação diagonal (30-45°) dá tempo da rotação acontecer.</li>\n<li><strong>É meia volta, não um 180.</strong> Seu corpo gira até o shape travar na borda — e ali para. Não continua rodando.</li>\n<li><strong>Peito virado pra FRENTE no slide.</strong> No BS boardslide você enxerga pra onde tá indo. Usa isso: olha onde quer sair.</li>\n<li><strong>Hack do primeiro BS boardslide:</strong> se tá com medo, faz num obstáculo baixo (meio-fio) e zero pop — só entra atravessado e deixa o shape arrastar.</li>\n</ul>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Shape atravessa torto e sai</td><td>Aproximação muito perpendicular</td><td>Ataca mais paralelo à borda</td></tr>\n<tr><td>Cai pra cima da borda</td><td>Peso pro lado do calcanhar</td><td>Centraliza sobre o shape, ombros neutros</td></tr>\n<tr><td>Shape gira demais e sai em fakie</td><td>Continuou o giro do FS 180</td><td>Corta o movimento no 90° — trava ombros</td></tr>\n<tr><td>Cai pro lado dos dedos</td><td>Peso pra fora</td><td>Inclina o tronco por cima da borda</td></tr>\n</tbody></table>\n<h3>Progressão</h3>\n<ol>\n<li>Meia volta de FS 180 consistente no chão.</li>\n<li>BS boardslide numa quina bem baixa, parado.</li>\n<li>Aproximação lenta, deslize mínimo.</li>\n<li>Deslize completo numa guia de altura moderada.</li>\n<li>Saindo pra frente (regular) ou fakie conforme preferência.</li>\n</ol>\n<blockquote>BS boardslide é contraintuitivo no começo — a sensação é de que você vai cair pra trás. Não vai. O shape segura. Confia.</blockquote>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesmos pés e mesmo giro do lado escolhido, com o skate andando pra trás. Comece numa borda baixa.</p><p><strong>Nollie:</strong> o pé da frente bate o nose, e o de trás ajusta o meio do skate na borda. Só com o regular firme.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente no meio do shape, entre os parafusos — não adianta pôr no nose"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é 'atravessar' a borda — é 'pousar em cima dela com o shape cruzado'"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Meia volta em cima da borda: FS no BS boardslide, BS no FS boardslide"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se sai fora, seu peso foi pro lado de fora — inclina o tronco por cima da borda"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se rotaciona demais, você continuou girando depois de pousar — trava o corpo no pouso"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Treina a meia volta no chão primeiro — só a rotação, sem obstáculo"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/-Bq1zemlGYk",
+            "lineRole": "edge",
+            "tutorialUrlAlt": "https://youtu.be/cVf4IA2pJeg"
+        },
+        {
+            "id": "noseblunt",
+            "name": "Noseblunt Slide",
+            "category": "slides",
+            "difficulty": 5,
+            "hasSides": true,
+            "prerequisites": [
+                "noseslide",
+                "fs-180",
+                "bs-180"
+            ],
+            "tags": [
+                "blunt",
+                "avançado",
+                "slide",
+                "lock-vertical"
+            ],
+            "tipsFS": "<h2>Frontside Noseblunt Slide</h2><p>No <strong>FS noseblunt</strong> a borda está na sua frente e o giro é o do FS 180 pela metade: <mark>você desliza de frente, vendo o caminho</mark>. É o giro oposto ao do FS noseslide.</p><h3>Biomecânica</h3><p>Ollie mais alto que no tailslide, o peito abre pro caminho e o pé da frente desce até as rodas da frente travarem em cima da borda. O peso fica em cima dos trucks dianteiros, e o tail fica pro lado de onde você veio.</p><h3>Viradas de chave</h3><ul><li><strong>Pare o giro na metade.</strong> Se os ombros continuam, vira um FS 180.</li><li><strong>Peso SOBRE os trucks da frente, não pra frente deles.</strong> Você está vendo a borda, e a vontade de cravar é maior.</li><li><strong>Entrada leve.</strong> Desça o pé em cima, sem pisão.</li></ul><h3>Diagnóstico de erros</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Rodas batem na borda</td><td>Faltou altura</td><td>Ollie mais alto, joelhos no peito</td></tr><tr><td>Trava mas cai pra frente</td><td>Peso passou dos trucks</td><td>Quadril um pouco atrás do pé da frente</td></tr><tr><td>Sai girando em FS 180</td><td>Não parou o giro</td><td>Decida a meia volta antes de bater</td></tr></tbody></table><h3>Progressão</h3><ol><li>FS tailslide firme.</li><li>Travada de 1 segundo num obstáculo baixo, sem deslizar.</li><li>Borda muito encerada, velocidade baixa.</li><li>Altura padrão.</li></ol>",
+            "tipsBS": "<h2>Backside Noseblunt Slide</h2>\n<p>O <strong>BS noseblunt</strong> é uma das manobras mais cobiçadas do skate moderno. Combina o giro do BS 180 pela metade com o lock vertical do blunt, e exige precisão no peso e no ângulo.</p>\n\n<h3>Biomecânica</h3>\n<p>O <em>noseblunt</em> é tecnicamente o shape em pé apoiado pelos <mark>trucks da frente</mark> (não o nose em si) em cima da borda, com o tail pendurado pra fora. O peso fica <strong>verticalmente em cima dos trucks dianteiros</strong> — ombros alinhados com a borda, peito voltado levemente pra cima da guia.</p>\n<p>No BS, você entra fazendo um BS 180 interrompido a 90° e desliza de costas pro caminho — o giro oposto ao do BS noseslide. O shape fica mais vertical e o peso em cima dos trucks da frente, não do nose.</p>\n<h3>Viradas de chave</h3>\n<ul>\n<li><strong>Aborda MAIS LONGE do que parece certo.</strong> Quem erra noseblunt quase sempre ataca perto demais. Anda mais pra trás na aproximação, dá tempo da rotação e da altura acontecerem.</li>\n<li><strong>Cabeça no lugar certo.</strong> Sua cabeça precisa estar <em>verticalmente alinhada com o parafuso dianteiro</em> em cima da borda. Se a cabeça tá atrás, você sai pro fakie; se tá pra frente, você vai pro chão.</li>\n<li><strong>Drive the nose.</strong> Não é \"pousar o nose\" — é \"empurrar o nose em direção à borda\". A energia é pra frente e pra baixo, ao mesmo tempo.</li>\n<li><strong>Lock the safe way.</strong> Você aterrissa com o <strong>nose levemente mais alto que o tail</strong>, não paralelo. Assim o truck trava e o tail fica livre, e dá pra sair de shove-out.</li>\n<li><strong>Peito paralelo à borda.</strong> Ombros paralelos, não virados. Se você abre o peito, o shape escapa de lado.</li>\n</ul>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Nose trava mas você cai pro chão</td><td>Cabeça/peso foi pra frente do parafuso</td><td>Imagine sentar no shape — peso atrás dos trucks da frente</td></tr>\n<tr><td>Shape escapa pra dentro (atropela a borda)</td><td>Rotação passou de 90°</td><td>Pare a rotação ANTES do que seu instinto manda</td></tr>\n<tr><td>Nose não trava, só desliza</td><td>Shape entrou horizontal, não vertical</td><td>Levante mais o tail na entrada — shape mais \"em pé\"</td></tr>\n<tr><td>Sai no fakie sem querer</td><td>Cabeça ficou atrás na entrada</td><td>Projeta a cabeça pra frente ANTES do pop</td></tr>\n<tr><td>Trava seco e cai de cara</td><td>Velocidade insuficiente + rotação excessiva</td><td>Mais velocidade + rotação menor</td></tr>\n</tbody></table>\n<h3>Hacks de treino progressivo</h3>\n<p>BS noseblunt é caro de aprender — muita queda, pouca chance de acerto por sessão. Dicas pra aumentar a densidade de aprendizado:</p>\n<ul>\n<li><strong>Noseblunt NO CHÃO (parado).</strong> Coloca o shape vertical apoiado nos trucks da frente, numa rachadura do chão. Pula em cima, tenta ficar 1 segundo. É uma manobra em si, chamada \"noseblunt stall\". Te ensina o equilíbrio vertical sem medo.</li>\n<li><strong>Noseblunt stall em obstáculo baixo.</strong> Meio-fio ou caixa de skate bem baixa. Mesma coisa mas com borda real — você para, fica 1 segundo, desce. Sem deslize. Só o lock.</li>\n<li><strong>Meia-guia MUITO cerada.</strong> O primeiro slide real vai ser com cera pesada, pra guia estar quase viscosa. Se não deslizar, o lock nem acontece.</li>\n<li><strong>Entra de costas (fakie) primeiro.</strong> Fakie BS noseblunt é, paradoxalmente, mais fácil que o regular — a rotação ajuda. Muita gente aprende fakie primeiro e depois \"descobre\" o regular.</li>\n<li><strong>Filma do lado de fora.</strong> Você não vai saber onde sua cabeça tá por dentro. Filma 5 tentativas de lado e analisa — vai ser óbvio se a cabeça tá atrás ou na frente.</li>\n<li><strong>Sessão curta, repetida.</strong> Não queima uma sessão de 3 horas no noseblunt. Faz 20 tentativas com intervalo, descansa, tenta de novo outro dia. A densidade de acertos aumenta quando a perna tá fresca.</li>\n</ul>\n<h3>Progressão realista</h3>\n<ol>\n<li><strong>BS 180 consistente.</strong> Fundamento absoluto.</li>\n<li><strong>BS tailslide consistente.</strong> O giro é o mesmo; o noseblunt pede mais altura.</li>\n<li><strong>Noseblunt stall em obstáculo baixo.</strong> Só travar, sem deslizar. 30+ sessões até travar com confiança.</li>\n<li><strong>Meia-guia muito cerada, velocidade lenta.</strong> Primeiro deslize real.</li>\n<li><strong>Aceita que vai cair MUITO.</strong> Taxa de acerto <5% no primeiro mês é normal.</li>\n<li><strong>Saída em shove-out</strong> (regular) só quando o lock tá consistente. No começo, saída fakie ou pop-out simples.</li>\n</ol>\n<blockquote>O primeiro acerto surpreende; o terceiro é que conta. Menos que três, ainda não é seu.</blockquote>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesmo giro do lado escolhido, com o skate andando pra trás. Treine a travada parada antes.</p><p><strong>Nollie:</strong> o pé da frente bate o nose e trava na borda depois da meia volta. Só com o regular firme.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente EXATAMENTE no parafuso dianteiro — nem mais, nem menos"
+                },
+                {
+                    "category": "pe",
+                    "text": "Pé de trás quase no ar — peso mínimo nele durante o lock"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é 'pousar o nose' — é 'empurrar o nose em direção à borda'"
+                },
+                {
+                    "category": "reframe",
+                    "text": "O giro é o contrário do noseslide do mesmo lado, e precisa de mais altura"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Cabeça verticalmente em cima do parafuso dianteiro — nem atrás, nem na frente"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Ataca MAIS longe do que parece certo — você sempre tá perto demais"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Aborda mais devagar — velocidade não é o segredo aqui"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se cai pra frente, cabeça foi pra frente do parafuso — puxa pra trás"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se sai fakie sem querer, cabeça ficou atrás — projeta pra frente na entrada"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se não trava, rotação foi insuficiente — compromete o 90°"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Treina noseblunt stall no chão sem deslizar por uma semana"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Filma do lado — vai ser óbvio onde tua cabeça tá errada"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Cera MUITO a guia — viscosidade ajuda a sentir o lock"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Tenta fakie BS noseblunt antes do regular — pode travar primeiro"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/AzayZnfd3dI",
+            "lineRole": "edge",
+            "tutorialUrlAlt": "https://youtu.be/c0LymbbWAm4"
+        },
+        {
+            "id": "tailslide",
+            "name": "Tailslide",
+            "category": "slides",
+            "difficulty": 4,
+            "prerequisites": [
+                "bs-180",
+                "fs-180",
+                "noseslide"
+            ],
+            "hasSides": true,
+            "tags": [
+                "slides",
+                "técnico",
+                "borda"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "ritmo",
+                    "text": "Pop, olha, senta, congela. Quatro tempos — não três"
+                },
+                {
+                    "category": "pe",
+                    "text": "Calcanhar do pé de trás é a âncora — pressão no calcanhar resolve quase tudo"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Em cima da borda é mais seguro que longe dela"
+                },
+                {
+                    "category": "erro",
+                    "text": "Tail não gruda? 70-75% do peso atrás. Não 60% — exagere"
+                },
+                {
+                    "category": "erro",
+                    "text": "Body varial? Ombros estão abrindo. Trava os ombros, gira só o pescoço"
+                },
+                {
+                    "category": "experimento",
+                    "text": "O pé da frente sobe, não empurra — puxa o joelho pro peito"
+                }
+            ],
+            "tutorialUrl": "https://www.youtube.com/watch?v=qULVdPMMa-8",
+            "tutorialUrlAlt": "https://www.youtube.com/watch?v=nTX4xRbqzUQ",
+            "lineRole": "edge",
+            "tipsBS": "<h2>BS Tailslide</h2>\n<p>BS tailslide é um slide traseiro onde você se aproxima de costas, dá um ollie e trava o tail no obstáculo enquanto desliza de costas — sem enxergar diretamente pra onde está indo. O tronco fica recolhido sobre o shape, o controle do slide está no calcanhar do pé de trás, e a referência visual vem por cima do ombro. A manobra ensina trava de precisão às cegas.</p>\n<h3>Biomecânica</h3>\n<p><strong>Pé dianteiro:</strong> Posicionado atrás dos parafusos dianteiros. No ar, sobe junto com o joelho em direção ao peito pra liberar o tail. Durante o deslize, flutua sobre os parafusos sem pressão — se ele empurrar pra baixo, o tail destrava instantaneamente.</p>\n<p><strong>Pé traseiro:</strong> Posicionado na ponta do tail, com a bola do pé centralizada. Depois da batida, meia volta de BS 180 leva o tail até a borda. Ao travar, a pressão fica entre o calcanhar (segura o ângulo) e a borda interna do pé (controla a direção). É o leme do slide.</p>\n<p><strong>Peso do corpo:</strong> Pré-pop: peso 55% no traseiro, 45% no dianteiro, tronco já levemente inclinado pra trás. No ar, o peso migra decisivamente pra trás — uns 70-75% no pé traseiro. <mark>No slide, mantenha 70% do peso na perna de trás</mark>, com o tronco alinhado sobre o quadril traseiro. O peito fica sobre o shape, não projetado pra frente. Se o peso fugir pra frente, o tail destrava e você tomba sobre a borda.</p>\n<p><strong>Corpo (ombros/quadril/olhar):</strong> Ombros giram levemente pra trás (ombro dianteiro abre 15-20°). Quadril paralelo ao movimento. <mark>Olhar fixo no ponto da borda onde o tail vai travar</mark>. Após o contato, busca referência por cima do ombro traseiro. Ombros travados — se abrirem, vira body varial.</p>\n<h3>Viradas de chave (mental hacks)</h3>\n<ul>\n<li><strong>Calcanhar é âncora:</strong> Quando o tail tocar a borda, concentre tudo no calcanhar do pé de trás. Se sentir o skate escapar, mais pressão no calcanhar, não menos.</li>\n<li><strong>Gira o pescoço antes do pop:</strong> Antes mesmo do ollie, vire a cabeça por cima do ombro e olhe pra onde o slide vai te levar. O corpo segue o pescoço.</li>\n<li><strong>Pop, olha, senta, congela:</strong> Quatro tempos. Pop joga o tail na borda. Olhe por cima do ombro. \"Senta\" o tail com o calcanhar. Congele com peso atrás por 0.3 segundos antes de sair.</li>\n<li><strong>O pé da frente sobe, não ajuda:</strong> O instinto é empurrar o pé dianteiro pra baixo achando que estabiliza. Isso rouba peso do tail e mata o deslize. Puxe o joelho da frente pro peito.</li>\n</ul>\n<h3>Erros comuns e correções</h3>\n<h4>1. Tail bate na borda mas não gruda — skate escapa pra trás</h4>\n<p><strong>Causa raíz:</strong> Peso insuficiente no pé de trás combinado com ângulo muito paralelo. O medo de se jogar pra trás às cegas trava o comprometimento do quadril.</p>\n<p><strong>Correção:</strong> Exagere o peso na perna de trás — 75% sobre o tail. Ângulo de 30-40° em relação à borda.</p>\n<h4>2. Skate trava e para instantaneamente</h4>\n<p><strong>Causa raíz:</strong> Ângulo perpendicular ou pressão vertical excessiva.</p>\n<p><strong>Correção:</strong> Entre mais paralelo (20-30°). Apoie o tail com pressão diagonal — pra trás E pra baixo.</p>\n<h4>3. Body varial involuntário — corpo gira 90°</h4>\n<p><strong>Causa raíz:</strong> Ombros abrindo durante o slide. Skatista gira o tronco pra \"procurar\" o fim do obstáculo.</p>\n<p><strong>Correção:</strong> Trave os ombros alinhados com o shape. O olhar busca o fim só com o pescoço.</p>\n<h4>4. Tail gruda mas o skate oscila lateralmente</h4>\n<p><strong>Causa raíz:</strong> Pressão irregular entre calcanhar e dedos no pé de trás.</p>\n<p><strong>Correção:</strong> Pé de trás plano sobre o tail. Se oscilar, leve pressão extra no calcanhar.</p>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Tail não gruda; skate escapa pra trás</td><td>Peso insuficiente no traseiro; ângulo muito paralelo</td><td>70-75% do peso atrás; ângulo 30-40°</td></tr>\n<tr><td>Skate trava e para</td><td>Ângulo perpendicular; pressão vertical</td><td>Entre 20-30°; pressão diagonal (trás+baixo)</td></tr>\n<tr><td>Corpo gira 90°; sai de lado</td><td>Ombros abrindo; tronco procurando o fim</td><td>Ombros travados; só o pescoço vira</td></tr>\n<tr><td>Skate oscila lateralmente</td><td>Pressão irregular no pé de trás</td><td>Pé plano; pressão extra no calcanhar se oscilar</td></tr>\n<tr><td>Wheel bite (rodas agarram)</td><td>Tail muito vertical; truck encostando na borda</td><td>Tail mais baixo; ângulo menor</td></tr>\n<tr><td>Slide curto demais</td><td>Velocidade insuficiente; peso pra frente no meio</td><td>Mais velocidade; joelho dianteiro elevado até o fim</td></tr>\n</tbody>\n</table>\n<h3>Progressão técnica</h3>\n<ol>\n<li><strong>Ollie com trava de tail no chão:</strong> parado, ollies pequenos focando em aterrissar só com pé traseiro no tail. Segure 2 segundos com 70% do peso atrás.</li>\n<li><strong>Meio-fio baixo com cera:</strong> meio-fio de 15cm bem encerado, entre de costas com ângulo 20-30° e velocidade baixa.</li>\n<li><strong>Aumente ângulo e distância:</strong> conforme fica consistente, aumente até 45°.</li>\n<li><strong>Saída controlada pra regular:</strong> alivie o tail, gire ombros e quadril, pouse com dois pés.</li>\n<li><strong>Corrimão baixo e curto:</strong> transponha pra 20-30cm. Ollie mais definido e trava mais precisa.</li>\n</ol>\n<h3>Vencendo o medo</h3>\n<p>O medo do BS tailslide vem da combinação de entrada cega com deslize às cegas. O cérebro interpreta como perda total de controle. Dessensibilize a entrada e ressignifique o slide reverso.</p>\n<ol>\n<li><strong>Trava estática de costas:</strong> com skate parado ao lado de meio-fio baixo, posicione o tail e pise firme com pé traseiro, dianteiro no ar com joelho flexionado. Gire a cabeça por cima do ombro. Peso 75% atrás. Sinta por 10 segundos.</li>\n<li><strong>Entrada lenta sem comprometer distância:</strong> role devagar de costas, ângulo 20°. Ollie curto e trave o tail com peso 70% atrás. Slide de 10cm já é vitória.</li>\n<li><strong>Comprometimento com rota de fuga:</strong> ângulo 30-40°, velocidade moderada. Rota de fuga: empurre o skate pra frente e corra sobre o obstáculo. Cair sobre a borda é mais seguro que tombar de costas.</li>\n</ol>\n<blockquote>Você não precisa ver pra onde vai — o calcanhar no tail enxerga a borda por você.</blockquote>",
+            "tipsFS": "<h2>FS Tailslide</h2><p>No <strong>FS tailslide</strong> a borda está na sua frente (lado dos dedos). O giro é o do FS 180 pela metade, o tail encaixa na borda e <mark>você desliza de frente, vendo o caminho</mark>. O controle fica no pé de trás.</p><h3>Biomecânica</h3><p><strong>Pé traseiro:</strong> na ponta do tail. Bate e depois empurra o tail em cima da borda.</p><p><strong>Pé dianteiro:</strong> atrás dos parafusos da frente. Sobe com o joelho pra liberar o tail e depois só equilibra, sem pressão.</p><p><strong>Peso e olhar:</strong> uns 70% na perna de trás, tronco em cima do quadril. Olhe o ponto onde o tail vai travar e, depois do contato, o fim da borda.</p><h3>Viradas de chave (mental hacks)</h3><ul><li><strong>Perna de trás é cadeira:</strong> sente o peso nela, em cima da borda.</li><li><strong>O pé da frente sobe, não empurra:</strong> empurrar pra baixo tira o peso do tail.</li><li><strong>Pop, vira, senta, congela:</strong> quatro tempos.</li></ul><h3>Diagnóstico de erros</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Tail não chega na borda</td><td>Peso no pé da frente; meia volta curta</td><td>Joelho da frente alto, pé de trás empurra o tail</td></tr><tr><td>Skate trava e para</td><td>Ângulo reto demais; pressão vertical</td><td>Entre 20-30°; pressão pra baixo e pra frente</td></tr><tr><td>Cai pra fora da borda</td><td>Quadril longe do pé de trás</td><td>Quadril em cima do tail</td></tr><tr><td>Escapa pro lado</td><td>Ombros seguem girando</td><td>Pare na meia volta, olhe o fim da borda</td></tr></tbody></table><h3>Progressão técnica</h3><ol><li>Meias voltas de FS 180 no chão.</li><li>Só encostar o tail num meio-fio baixo.</li><li>Meio-fio encerado, velocidade baixa.</li><li>Mais ângulo e mais velocidade.</li></ol><h3>Vencendo o medo</h3><p>O medo aqui é pôr o peso todo no pé de trás em cima da borda. A vantagem é que você vê o caminho o tempo todo.</p><ol><li><strong>Travada parada:</strong> tail na borda, pé de trás firme, pé da frente no ar, olhando o comprimento da borda. 10 segundos.</li><li><strong>Só encostar:</strong> devagar, encoste o tail e saia.</li><li><strong>Rota de fuga:</strong> se escapar, saia pisando por cima da borda.</li></ol>"
+        },
+        {
+            "id": "50-50",
+            "name": "50-50",
+            "category": "grinds",
+            "difficulty": 2,
+            "hasSides": true,
+            "prerequisites": [
+                "ollie"
+            ],
+            "tags": [
+                "fundamental",
+                "grind"
+            ],
+            "tipsFS": "<h2>Frontside 50-50</h2>\n<p>No <strong>FS 50-50</strong>, você sobe na guia com a borda do lado dos dedos, na sua frente — pé da frente vai em direção à borda. Aproximação com o peito aberto pra ela.</p>\n<h3>Biomecânica</h3>\n<p>Entrada paralela à borda, com ela do lado dos dedos. O ollie é feito com <em>leve inclinação do corpo pra dentro da borda</em>, fazendo os dois trucks pousarem simultâneos no topo. <mark>Peso 55% pé de trás, 45% pé da frente</mark> — a maioria distribui igual e o truck da frente escorrega.</p>\n<h3>Viradas de chave</h3>\n<ul>\n<li><strong>Ollie reto pra cima, não pra dentro.</strong> O erro clássico é \"pular em cima\" — você tem que pular reto e deixar a aproximação paralela te levar pra cima.</li>\n<li><strong>Ombros sempre paralelos à borda.</strong> Se os ombros viram, o shape vira junto e um truck sai.</li>\n<li><strong>Olha pra onde vai SAIR.</strong> Não pro ponto de entrada. O corpo se prepara pra saída automática.</li>\n<li><strong>Saída em FS:</strong> fim da guia, pop pequeno do tail + leve inclinação pra fora = sai limpo. Se travar, pula de lado saindo.</li>\n</ul>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Só um truck engrena</td><td>Aterrissou com ombros em ângulo</td><td>Trava ombros paralelos à borda antes do pop</td></tr>\n<tr><td>Shape sai pro lado de fora</td><td>Peso muito no heel</td><td>Centraliza sobre a borda, tronco por cima</td></tr>\n<tr><td>Ollie não alcança a altura</td><td>Pop feito tarde</td><td>Pop 1 passo antes da guia, não em cima</td></tr>\n<tr><td>Trava e para</td><td>Cera insuficiente ou velocidade baixa</td><td>Mais velocidade de entrada</td></tr>\n</tbody></table>\n<h3>Progressão</h3>\n<ol>\n<li>Ollie em cima de caixa baixa (só o pouso plano).</li>\n<li>FS 50-50 em caixa baixa, sem velocidade, aterrissando mas sem grindar.</li>\n<li>Com grind mínimo, saindo no fakie se travar.</li>\n<li>Em guia baixa cerada.</li>\n<li>Guia de altura padrão.</li>\n</ol>",
+            "tipsBS": "<h2>Backside 50-50</h2>\n<p>O <strong>BS 50-50</strong> é o primo mais assustador do FS: você aborda a borda pelo lado do calcanhar, com ela nas costas. Menos referência visual, mas mecânica igualmente direta quando você confia.</p>\n<h3>Biomecânica</h3>\n<p>Entrada paralela, com a borda do lado do calcanhar. O ollie precisa de <em>leve rotação backside interrompida</em> (uns 10-15°) pra alinhar os trucks com a borda. <mark>A cabeça rodando por cima do ombro traseiro</mark> dá a referência pra não entrar torto.</p>\n<h3>Viradas de chave</h3>\n<ul>\n<li><strong>Olha por cima do ombro traseiro.</strong> Sem isso, você não tem referência do ângulo e entra torto.</li>\n<li><strong>Rotação MÍNIMA — só o suficiente pra alinhar.</strong> BS 50-50 não é BS 90 em cima da borda; é ollie quase reto com sutil rotação backside.</li>\n<li><strong>Peso distribuído mais pro pé dianteiro que no FS</strong>, porque a tendência de escapar é pra trás.</li>\n<li><strong>Saída em BS:</strong> a mais gostosa do skate. Pequeno pop + ombros voltando pro neutro = sai rolando reto.</li>\n</ul>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Entra com shape virado 45°</td><td>Rotação demais no pop</td><td>Mira rotação mínima, quase zero</td></tr>\n<tr><td>Cai pra trás ao pousar</td><td>Falta referência visual — corpo recua</td><td>Olha por cima do ombro traseiro na aproximação</td></tr>\n<tr><td>Um truck engancha, outro não</td><td>Ombros não paralelos à borda</td><td>Ombros alinhados antes do pop, mantidos no pouso</td></tr>\n<tr><td>Shape escorrega pra fora</td><td>Peso no toe</td><td>Peso levemente no heel durante o grind</td></tr>\n</tbody></table>\n<h3>Progressão</h3>\n<ol>\n<li>BS 50-50 parado na beira de uma caixa, sem velocidade.</li>\n<li>Aproximação lentíssima, grind simbólico.</li>\n<li>Guia cerada, grind curto.</li>\n<li>Altura e velocidade padrão.</li>\n<li>Saída em BS limpa.</li>\n</ol>\n<blockquote>BS 50-50 é confiança em andamento. Se você hesita no pop, os trucks não alinham. Compromisso total ou nada.</blockquote>",
+            "tipsFakie": "<p><strong>Fakie:</strong> mesma subida reta, com o skate andando pra trás. Comece num caixote baixo.</p><p><strong>Nollie:</strong> o pé da frente bate o nose, e o de trás guia o skate até a borda.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Peso 60% no pé de trás, 40% no da frente — a maioria erra distribuindo igual"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é 'grindar' — é ollie onde você pousa com os 2 trucks na borda ao mesmo tempo"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa só no pouso paralelo — 2 trucks baterem juntos é o segredo"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se o shape sai do grind pro lado, seu pop foi torto — pop mais limpo"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se só um truck engrena, você aterrissou em ângulo — ombros paralelos à borda"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Pratica em caixa bem baixa — menos medo, mais reps pra calibrar o pouso"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Olha pra onde vai SAIR, não pra onde vai entrar — corpo se prepara pro exit"
+                }
+            ],
+            "tutorialUrl": "https://youtu.be/OWF1xsSHU4w",
+            "lineRole": "edge"
+        },
+        {
+            "id": "nosegrind",
+            "name": "Nosegrind",
+            "category": "grinds",
+            "difficulty": 4,
+            "prerequisites": [
+                "noseslide",
+                "fs-180",
+                "bs-180"
+            ],
+            "hasSides": true,
+            "tags": [
+                "grinds",
+                "técnico",
+                "truck"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "ritmo",
+                    "text": "Ollie, joga, corrige, pousa — quatro tempos. O \"corrige\" é onde o crooked é evitado"
+                },
+                {
+                    "category": "pe",
+                    "text": "Pé de trás é leme: ajusta o ângulo durante o grind, não fica passivo"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Trava o truck, não o shape. Visualize o eixo sobre um trilho de trem"
+                },
+                {
+                    "category": "erro",
+                    "text": "Vira crooked? Pé de trás não corrigiu. Puxa o tail pra baixo e pra dentro no ar"
+                },
+                {
+                    "category": "erro",
+                    "text": "Cai pra fora? Peso longe da borda. Tronco sobre o pé dianteiro"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Ângulo pequeno na entrada, grind reto. Alinhe o shape depois de travar"
+                }
+            ],
+            "tutorialUrl": "https://www.youtube.com/watch?v=wuVuDo7PYAw",
+            "lineRole": "edge",
+            "tipsBS": "<h2>BS Nosegrind</h2>\n<p>BS nosegrind é um grind com a borda nas costas (lado do calcanhar): você pousa o truck dianteiro travado no obstáculo e anda reto, como no 50-50, com o tail elevado. Diferente do BS noseslide — onde a madeira do nose desliza —, aqui é o truck que vai no trilho. O pé de trás funciona como estabilizador ativo pra evitar que vire crooked grind. Ensina trava de truck com pouca referência da borda.</p>\n<h3>Biomecânica</h3>\n<p><strong>Pé dianteiro:</strong> Atrás dos parafusos dianteiros, dedos apontando pra frente e levemente pra dentro. Durante o ollie, guia o shape em direção à borda. No ar, \"pisa\" o nose com pressão controlada — o suficiente pra travar o truck, mas não tanta que o nose desça e vire noseslide.</p>\n<p><strong>Pé traseiro:</strong> No pocket do tail, pop firme com scoop do calcanhar. Após o ollie, papel crítico: corrige o ângulo do shape no ar. Sem essa correção, o skate naturalmente vira crooked grind. Puxa o tail pra baixo e pra dentro alinhando com a direção do deslize.</p>\n<p><strong>Peso do corpo:</strong> Pré-pop: 55% atrás, 45% dianteiro, corpo já inclinado em direção à borda. No ar, peso se divide: 60% no dianteiro pra firmar o truck, 40% no traseiro pra controlar o ângulo. <mark>No grind, peso 65-70% na perna dianteira</mark>, tronco alinhado sobre o quadril da frente. Se fugir pra trás, tail desce e truck destrava.</p>\n<p><strong>Corpo (ombros/quadril/olhar):</strong> Ombros quase na linha da borda, quadril paralelo. <mark>Olhar fixo no ponto da borda onde o truck vai travar</mark> — depois de travar, olhe ao longo da borda, pra onde você está indo. Se ombros abrirem, vira body varial.</p>\n<h3>Viradas de chave (mental hacks)</h3>\n<ul>\n<li><strong>Ollie, joga, corrige, pousa:</strong> Quatro tempos. Ollie lateral com scoop. Jogue o nose com pressão moderada. Corrija o ângulo do tail puxando pra dentro e pra baixo. Pouse com truck travado e shape alinhado.</li>\n<li><strong>Pé de trás é leme, não passageiro:</strong> Visualize o pé traseiro como leme de barco. Ajusta ativamente o ângulo durante o grind. Se o nose vira, leve pressão do calcanhar corrige a rota.</li>\n<li><strong>Trava o truck, não o shape:</strong> Foco mental: \"colocar o eixo dianteiro na borda\", não \"colocar o nose\". O truck é o ponto de contato real. Visualize pousar o eixo sobre um trilho de trem.</li>\n<li><strong>Entrada diagonal, grind reto:</strong> Aproxime-se 30-40°. Durante o ollie, projete na diagonal. Quando o truck travar, alinhe corpo e shape com a direção da borda.</li>\n</ul>\n<h3>Erros comuns e correções</h3>\n<h4>1. Manobra vira crooked grind (truck travado, shape inclinado)</h4>\n<p><strong>Causa raíz:</strong> Pé de trás não corrige o ângulo após o ollie. Skatista joga o nose e \"aceita\" o ângulo. É o erro mais comum.</p>\n<p><strong>Correção:</strong> Após jogar o nose, ativamente puxe o pé de trás pra baixo e pra dentro. \"Endireitar\" o shape no ar antes de pousar.</p>\n<h4>2. Skate trava instantaneamente</h4>\n<p><strong>Causa raíz:</strong> Pressão vertical excessiva no truck. Com medo de cair pra fora, joga o corpo na frente cravando o truck.</p>\n<p><strong>Correção:</strong> Pressão diagonal — pra baixo E pra frente. Entre mais paralelo (20-30°). \"Empurre\" o truck, não \"pise\".</p>\n<h4>3. Corpo cai pra fora da borda</h4>\n<p><strong>Causa raíz:</strong> Peso longe da borda; medo de jogar o peso pro lado da borda, atrás de você. Centro de massa longe = truck sem pressão suficiente.</p>\n<p><strong>Correção:</strong> Peso sobre a borda. Projete o tronco sobre o pé dianteiro. <mark>Em cima da borda é mais seguro que longe dela</mark>.</p>\n<h4>4. Truck dianteiro não encaixa — bate e volta</h4>\n<p><strong>Causa raíz:</strong> Ollie sem altura ou sem projeção lateral. A borda nas costas dificulta o cálculo de distância.</p>\n<p><strong>Correção:</strong> Ollie com altura E projeção lateral. Aproxime-se com ângulo definido e direcione conscientemente pra dentro da borda.</p>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Vira crooked grind</td><td>Pé de trás não corrige; peso excessivo na frente</td><td>Endireite o tail puxando pra baixo e dentro</td></tr>\n<tr><td>Skate trava e não desliza</td><td>Pressão vertical; ângulo perpendicular</td><td>20-30°; pressão diagonal (frente+baixo)</td></tr>\n<tr><td>Corpo cai pra fora da borda</td><td>Peso longe; medo de comprometer; tronco recuado</td><td>Tronco sobre pé dianteiro; peso sobre a borda</td></tr>\n<tr><td>Truck não encaixa; bate e volta</td><td>Ollie sem altura ou projeção lateral</td><td>Ollie alto com direção lateral</td></tr>\n<tr><td>Truck escapa no meio do grind</td><td>Peso pra trás; pé traseiro pisando</td><td>65-70% peso na frente; pé de trás flutua</td></tr>\n<tr><td>Body varial (corpo gira 90°)</td><td>Ombros abrindo; tronco procurando referência</td><td>Ombros travados; só pescoço vira</td></tr>\n<tr><td>Saída descontrolada</td><td>Peso descentralizado; tronco inclinado</td><td>Centralize antes de sair; flexione joelhos</td></tr>\n</tbody>\n</table>\n<h3>Progressão técnica</h3>\n<ol>\n<li><strong>Ollie com projeção lateral:</strong> ollies levando o skate pro lado do calcanhar.</li>\n<li><strong>Nosegrind parado simulado:</strong> com skate parado, pratique pousar com truck dianteiro sobre uma linha, tail elevado, peso 65% na frente.</li>\n<li><strong>Meio-fio baixo com cera (10-15cm):</strong> entre com a borda nas costas, ângulo 20-30°. Sentir o truck deslizando.</li>\n<li><strong>Aumente altura e distância:</strong> 20-30cm. Mantenha peso 65-70% e correção do pé traseiro.</li>\n<li><strong>Corrimão baixo:</strong> 20-30cm. Sensação do metal mais escorregadia — comece com baixa velocidade.</li>\n</ol>\n<h3>Vencendo o medo</h3>\n<p>O medo do BS nosegrind é triplo: não ver bem o ponto de trava, jogar o peso pro lado das costas, e cravar o truck.</p>\n<ol>\n<li><strong>Trava estática:</strong> skate parado ao lado de borda baixa, truck dianteiro sobre ela, pise com pé da frente, tail no ar. Gire o pescoço por cima do ombro. Peso 65% na frente. 10 segundos.</li>\n<li><strong>Entrada lenta com grind mínimo:</strong> role devagar com a borda nas costas até um meio-fio cerado, ângulo 20°. Ollie curto, pouse o truck e deslize 20cm. Sinta a correção do pé traseiro. Peso 65% na frente, tronco sobre joelho dianteiro.</li>\n<li><strong>Comprometimento com rota de fuga:</strong> ângulo 30-40°, velocidade. Rota de fuga: empurre o skate pra frente e corra sobre o obstáculo. Cair sobre a borda com mãos livres é mais seguro.</li>\n</ol>\n<blockquote>Você não precisa ver o truck travar — seu pé da frente sente o trilho e seu pé de trás endireita o resto.</blockquote>",
+            "tipsFS": "<h2>FS Nosegrind</h2>\n<p>FS nosegrind é um grind com a borda na frente (lado dos dedos): você pousa o truck dianteiro travado e anda reto, como no 50-50, com o tail elevado. Diferente do FS noseslide, aqui é o truck que vai no trilho. Exige três ações: ollie com projeção lateral, trava precisa do truck dianteiro, e correção imediata com o pé traseiro pra evitar que vire crooked grind.</p>\n<h3>Biomecânica</h3>\n<p><strong>Pé dianteiro:</strong> Atrás dos parafusos dianteiros, dedos pra frente e levemente pra dentro. Durante o ollie, guia o shape em direção à borda. No ar, \"pisa\" o nose com pressão controlada — apoiar o truck com precisão, não cravar o pé.</p>\n<p><strong>Pé traseiro:</strong> No pocket do tail, pop firme mas contido. Após o ollie, papel mais crítico: corrige o ângulo do shape no ar. Sem ele, o skate naturalmente vira crooked grind. Puxa o tail levemente pra baixo e pra dentro, alinhando com a direção do deslize.</p>\n<p><strong>Peso do corpo:</strong> Pré-pop: 55% traseiro, 45% dianteiro, corpo projetado pra borda. No ar, 60% no dianteiro firmando o truck, 40% no traseiro controlando o ângulo. <mark>No grind, peso 65-70% na perna dianteira</mark>, tronco levemente inclinado à frente do quadril. Se fugir pra trás, tail desce e truck destrava.</p>\n<p><strong>Corpo (ombros/quadril/olhar):</strong> Aproximação: ombros alinhados com a direção. No ar, ombros permanecem alinhados — se abrirem, vira boardslide acidental. <mark>Olhar fixo no ponto exato onde o truck vai travar</mark>. Após a trava, olhar desliza ao longo do obstáculo.</p>\n<h3>Viradas de chave (mental hacks)</h3>\n<ul>\n<li><strong>Ollie, joga, corrige, pousa:</strong> Quatro tempos. Ollie lateral pra cima da borda. Jogue o nose com pressão moderada. Corrija o ângulo do tail. Pouse com truck travado e shape alinhado.</li>\n<li><strong>Pé de trás é leme, não passageiro:</strong> Pé traseiro como leme de barco. Ajusta ativamente o ângulo. Leve pressão do calcanhar corrige a rota.</li>\n<li><strong>Trava o truck, não o shape:</strong> Foco em \"colocar o eixo dianteiro na borda\". Visualize pousar o eixo sobre um trilho de trem — preciso, metálico.</li>\n<li><strong>Entrada diagonal, grind reto:</strong> 30-40° na entrada. Quando o truck travar, alinhe corpo e shape com a direção da borda.</li>\n</ul>\n<h3>Erros comuns e correções</h3>\n<h4>1. Vira crooked grind (shape inclinado, truck travado de lado)</h4>\n<p><strong>Causa raíz:</strong> Pé de trás não corrige o ângulo. Skatista joga o nose e \"aceita\" o ângulo. É o erro mais comum.</p>\n<p><strong>Correção:</strong> Após jogar o nose, puxe o pé de trás pra baixo e pra dentro. \"Endireitar\" o shape no ar antes de pousar.</p>\n<h4>2. Skate trava instantaneamente</h4>\n<p><strong>Causa raíz:</strong> Pressão vertical excessiva no truck dianteiro. Com medo, joga o corpo em cima da perna da frente.</p>\n<p><strong>Correção:</strong> Pressão pra baixo E pra frente. Entre mais paralelo (20-30°). \"Empurre\" o truck ao longo da borda, não \"pise\".</p>\n<h4>3. Corpo cai pra fora da borda</h4>\n<p><strong>Causa raíz:</strong> Peso insuficiente sobre a borda; centro de massa longe.</p>\n<p><strong>Correção:</strong> Peso sobre a borda. Tronco levemente sobre o pé dianteiro, joelho da frente flexionado.</p>\n<h4>4. Truck dianteiro não encaixa — skate bate e volta</h4>\n<p><strong>Causa raíz:</strong> Ollie sem altura ou sem projeção lateral.</p>\n<p><strong>Correção:</strong> Ollie com altura E projeção lateral. Aponte o skate pra dentro da borda.</p>\n<h3>Diagnóstico de erros</h3>\n<table>\n<thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead>\n<tbody>\n<tr><td>Vira crooked grind</td><td>Pé de trás não corrige; peso excessivo na frente</td><td>Endireite o tail puxando pra baixo e dentro</td></tr>\n<tr><td>Skate trava e não desliza</td><td>Pressão vertical; ângulo perpendicular</td><td>20-30°; pressão diagonal</td></tr>\n<tr><td>Corpo cai pra fora</td><td>Peso longe da borda; tronco ereto</td><td>Tronco sobre pé dianteiro; peso sobre a borda</td></tr>\n<tr><td>Truck não encaixa</td><td>Ollie sem altura ou projeção lateral</td><td>Ollie com altura e direção lateral</td></tr>\n<tr><td>Truck escapa no meio</td><td>Peso pra trás; pé traseiro descendo</td><td>65-70% peso na frente; pé de trás flutua</td></tr>\n<tr><td>Skate gruda; tomba pra frente</td><td>Truck cravou na borda</td><td>Reduza pressão; grind é deslize, não trava fixa</td></tr>\n<tr><td>Saída descontrolada</td><td>Peso descentralizado; tronco inclinado</td><td>Centralize antes de sair</td></tr>\n</tbody>\n</table>\n<h3>Progressão técnica</h3>\n<ol>\n<li><strong>Ollie com projeção lateral:</strong> ollies direcionando o skate pro lado.</li>\n<li><strong>Nosegrind parado simulado:</strong> pular e aterrissar com truck dianteiro sobre uma linha, tail elevado, peso 65% na frente.</li>\n<li><strong>Meio-fio baixo com cera (10-15cm):</strong> entrada diagonal, grind curto. Sentir o truck deslizando.</li>\n<li><strong>Aumente altura e distância:</strong> 20-30cm.</li>\n<li><strong>Corrimão baixo:</strong> 20-30cm. Sensação do metal mais escorregadia.</li>\n</ol>\n<h3>Vencendo o medo</h3>\n<p>O medo está em três pontos: cair pra fora, cravar e ser arremessado pra frente, ou travar torto.</p>\n<ol>\n<li><strong>Trava estática no chão:</strong> skate parado, truck dianteiro sobre meio-fio, pise com pé dianteiro, tail no ar. Peso 65% na frente. 10 segundos. Pratique \"endireitar\" o shape com pé de trás caso incline.</li>\n<li><strong>Entrada lenta com grind mínimo:</strong> role devagar quase paralelo a meio-fio cerado (20°). Ollie curto, pouse e deslize 20cm. Foque na correção do pé traseiro.</li>\n<li><strong>Comprometimento com rota de fuga:</strong> ângulo 30-40°, mais velocidade. Rota de fuga: empurre o skate pra frente e corra sobre a borda. Cair sobre a borda é mais seguro.</li>\n</ol>\n<blockquote>O nosegrind não é um ollie com sorte — é um ollie, uma correção no ar e um truck que desliza porque você mandou deslizar.</blockquote>"
+        },
+        {
+            "id": "manual",
+            "name": "Manual",
+            "category": "manuals",
+            "difficulty": 2,
+            "prerequisites": [
+                "ollie"
+            ],
+            "tags": [
+                "equilíbrio",
+                "controle",
+                "tail"
+            ],
+            "tips": "<h2>Manual (Tail Manual)</h2><p>Manual é equilíbrio puro em dois rodas traseiras. Parece simples — é diabolicamente difícil de manter por mais de 3 segundos.</p><h3>Biomecânica</h3><p>O ponto de equilíbrio não é o seu corpo — é o <strong>eixo dos trucks traseiros</strong>. Todo o controle vem de micro-ajustes dos tornozelos e joelhos. <mark>Tronco permanece quase imóvel</mark>; o que se move são os joelhos e a pressão nos pés.</p><p>O truque mental: você não está equilibrando o shape — você está equilibrando <em>você</em>, e o shape segue.</p><h3>Viradas de chave</h3><ul><li><strong>Olhos no horizonte.</strong> Se olhar pro shape, você cai. Olha pra frente como se estivesse andando normal.</li><li><strong>Micro-ajustes com os joelhos, não com o corpo.</strong> Tronco rígido, joelhos soltos.</li><li><strong>Peso no pé traseiro, mas MÍNIMO.</strong> Pressão suficiente pra levantar o nose, não mais que isso.</li><li><strong>Se sentir que vai cair pra trás: flexiona joelho traseiro.</strong> Se vai cair pra frente: estende.</li></ul><h3>Diagnóstico de erros</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Nose cai logo no começo</td><td>Pressão insuficiente no tail</td><td>Levanta o nose um pouco mais, mas não exagera</td></tr><tr><td>Shape vira pra trás (tail bate no chão)</td><td>Muita pressão no tail</td><td>Pensa no equilíbrio como um balanço na ponta dos dedos</td></tr><tr><td>Aguenta 1 segundo</td><td>Corpo tenso tentando forçar</td><td>Relaxa. Manual é <em>não</em> fazer nada</td></tr><tr><td>Desvia lateralmente</td><td>Quadril não alinhado</td><td>Quadril quadrado com o movimento</td></tr></tbody></table><h3>Progressão</h3><ol><li>Nose-up parado: levanta o nose no gramado, sente onde é o ponto de equilíbrio.</li><li>Manual em velocidade muito baixa por 1-2 segundos.</li><li>Aumenta duração gradativamente: 3s, 5s, 10s.</li><li>Manual percorrendo distância maior.</li><li>Entrada e saída com ollie.</li></ol>",
+            "tipsFakie": "<p><strong>Fakie:</strong> equilíbrio no tail, com o skate andando pra trás. Olhe longe, pro lado onde você vai.</p><p><strong>Nollie:</strong> o pé da frente vai no nose e o de trás nos parafusos; o equilíbrio fica nas rodas da frente.</p>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé de trás BEM no canto do tail, quase pra fora — leverage máxima"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é levantar o nose — é sentar no tail. Peso pra trás, não pra cima"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Pensa que tem uma cadeira invisível atrás — você senta nela enquanto rola"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se cai de frente, peso foi pro nose — joga quadril agressivamente pra trás"
+                },
+                {
+                    "category": "erro",
+                    "text": "Se o tail raspa, peso demais atrás — relaxa os joelhos, não trava"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Braços abertos tipo corda bamba — micro-ajustes via braços"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Treina em linha reta mirando numa rachadura — foco fora do shape"
+                }
+            ],
+            "tutorialUrl": "",
+            "lineRole": "manual"
+        },
+        {
+            "id": "ollie-manual",
+            "name": "Ollie Manual",
+            "category": "connected",
+            "difficulty": 3,
+            "prerequisites": [
+                "ollie",
+                "manual"
+            ],
+            "noStanceVariations": true,
+            "tags": [
+                "conectada",
+                "manual",
+                "controle"
+            ],
+            "tips": "<h2>Ollie Manual</h2><p>Ollie e cair direto em manual. Parece duas manobras independentes mas é uma coisa só: o pouso do ollie <em>já é</em> a entrada do manual. Quem trata como duas manobras separadas falha porque o tempo entre o pouso e o pivot do tail é zero.</p><h3>Biomecânica</h3><p>Faz um ollie normal, mas com o pé dianteiro um pouco mais atrás que de costume — bem em cima do parafuso dianteiro, não na parte de trás do nose. Isso encurta a distância que o pé tem que percorrer pra equilibrar depois.</p><p><strong>O pouso é diferente.</strong> Em vez de cair com peso distribuído, você cai com o peso já indo pra trás. <mark>O quadril começa a recuar antes do shape tocar o chão.</mark> Isso é o que transforma um ollie em ollie manual.</p><h3>O erro principal — \"jogar peso pra trás com vontade\"</h3><p>Sintoma: você caiu do ollie, o nose levantou, mas o tail tocou o chão e raspou. A manobra acabou no impacto.</p><p><strong>Causa raíz:</strong> o peso foi pra trás <em>tarde demais</em>, e quando foi, foi violento. O tronco inteiro caiu pra trás e o tail bateu.</p><p><strong>Correção:</strong> o peso vai pra trás <em>antes</em> do pouso, durante a queda do ollie. E vai gradual, não em bloco. <mark>Pivota pelo quadril, não pelo tronco inteiro.</mark> Tronco fica mais ereto; só a cintura recua.</p><h3>O segundo erro — tail raspando</h3><p>Sintoma comum mesmo pra quem já manda manual normal: faz o ollie manual mas o tail raspa o chão pelo menos uma vez antes de equilibrar.</p><p><strong>Causa provável:</strong> você deixou o quadril ir pra trás demais ou tarde demais. O nose levantou demais, o tail desceu até raspar.</p><p><strong>Correção:</strong> mira um ponto fixo no chão na altura do horizonte. Quando o nose tampar esse ponto, é hora de relaxar a pressão no tail. Esse \"alvo visual\" calibra automaticamente o ângulo de inclinação.</p><p>Outras causas possíveis: tail muito gasto (raspa mais fácil), velocidade muito baixa (sem inércia o tail não tem como ficar suspenso), pop muito alto (quanto mais alto o ollie, mais tempo pra perder controle do peso).</p><h3>O terceiro erro — pé dianteiro inativo</h3><p>Quem foca demais no recuo do peso esquece que o <strong>pé dianteiro tem trabalho ativo durante o manual</strong>. Ele não fica só lá em cima — ele <em>puxa</em> o nose pra cima de leve, contrabalançando a pressão do tail.</p><p>Pratica sentindo: dedos do pé dianteiro fazendo uma puxada sutil pra cima durante todo o tempo aéreo do nose. Isso estabiliza.</p><h3>Hack mental</h3><blockquote>Não é \"ollie depois manual\". É \"ollie que já tá em manual no momento do pouso\". O recuo do quadril começa enquanto você ainda está no ar.</blockquote><h3>Diagnóstico</h3><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr></thead><tbody><tr><td>Tail raspa</td><td>Quadril foi pra trás demais ou tarde</td><td>Pivota pelo quadril, gradual, antes do pouso</td></tr><tr><td>Cai e nose volta pro chão</td><td>Não recuou peso o suficiente</td><td>Pousa já com o quadril atrás do centro</td></tr><tr><td>Tropeça no pouso</td><td>Pé dianteiro descoordenado</td><td>Pé dianteiro mais perto do parafuso, não na ponta</td></tr><tr><td>Manual dura 1 segundo só</td><td>Pé dianteiro inativo após pouso</td><td>Puxa o nose ativamente, não só equilibra</td></tr></tbody></table><h3>Progressão</h3><ol><li>Ollie alto e consistente.</li><li>Manual longo (5+ segundos) na velocidade de pushada.</li><li>Ollie pequeno + manual curto. 50x.</li><li>Ollie normal + manual de 3 segundos.</li><li>Ollie grande + manual longo.</li></ol>",
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé da frente um pouco mais atrás que num ollie normal — em cima do parafuso, não na ponta"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Não é ollie + manual. É um ollie que já está em manual quando pousa"
+                },
+                {
+                    "category": "reframe",
+                    "text": "O quadril vai pra trás ANTES do pouso, não depois"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Recuo gradual, não em bloco. Pivota pelo quadril, tronco ereto"
+                },
+                {
+                    "category": "erro",
+                    "text": "Tail raspa? Você foi pra trás demais ou tarde demais. Mira um ponto fixo na altura do horizonte"
+                },
+                {
+                    "category": "erro",
+                    "text": "Manual dura nada? Pé dianteiro inativo. Puxa o nose ativamente"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Faz manual sem ollie 10x antes de tentar a versão conectada — refresca o equilíbrio"
+                }
+            ],
+            "tutorialUrl": "",
+            "lineRole": "connected"
+        },
+        {
+            "id": "ollie-nose-manual",
+            "name": "Ollie Nose Manual",
+            "category": "connected",
+            "difficulty": 4,
+            "prerequisites": [
+                "ollie",
+                "manual"
+            ],
+            "noStanceVariations": true,
+            "tags": [
+                "conectada",
+                "manual",
+                "nose",
+                "controle"
+            ],
+            "bombIdeas": [
+                {
+                    "category": "pe",
+                    "text": "Pé dianteiro pousa entre o parafuso e o canto do nose, na curvatura — não em cima do parafuso"
+                },
+                {
+                    "category": "pe",
+                    "text": "Pé no parafuso = pé no centro do skate. Não dá alavanca. Vai pra frente"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Empurra o nose pra baixo E pra frente — raspar de leve, não estampar"
+                },
+                {
+                    "category": "reframe",
+                    "text": "Perna de trás é co-piloto, não passageira. Pressão constante no tail"
+                },
+                {
+                    "category": "ritmo",
+                    "text": "Peso vai pra frente durante a queda, não depois do pouso"
+                },
+                {
+                    "category": "erro",
+                    "text": "Trava no pouso? Empurrou só pra baixo. Tem que ter componente pra frente"
+                },
+                {
+                    "category": "erro",
+                    "text": "Não levanta? Pé tá no parafuso. Vai pra curvatura do nose"
+                },
+                {
+                    "category": "erro",
+                    "text": "Dura nada? Perna de trás relaxou. Imagina um fio invisível segurando o tail"
+                },
+                {
+                    "category": "experimento",
+                    "text": "Nose manual sem ollie 10x antes de cada série — refresca o equilíbrio nas rodinhas"
+                }
+            ],
+            "tutorialUrl": "",
+            "lineRole": "connected"
+        }
+    ],
+    "bombIdeasGeneric": {
+        "flatground": [
+            {
+                "category": "pe",
+                "text": "Tenta colocar o pé da frente mais pra frente do que você acha certo — quase no nose"
+            },
+            {
+                "category": "pe",
+                "text": "Tenta o pé de trás bem no canto do tail, quase caindo — mais leverage"
+            },
+            {
+                "category": "pe",
+                "text": "Afasta os pés um dedo a mais — stance muito fechado trava o pop"
+            },
+            {
+                "category": "pe",
+                "text": "Pé da frente diagonal 45° em vez de reto — muda totalmente o flick"
+            },
+            {
+                "category": "reframe",
+                "text": "Não pensa na manobra — pensa só em pular reto primeiro, depois o shape faz o resto"
+            },
+            {
+                "category": "reframe",
+                "text": "Pensa que é só um ollie alto — ignora a rotação, ela vem sozinha se o pop tiver bom"
+            },
+            {
+                "category": "reframe",
+                "text": "Imagina que a manobra já aconteceu — você só cai em cima dela"
+            },
+            {
+                "category": "ritmo",
+                "text": "Mais lento. Quase ridiculamente lento. Pop e catch em câmera lenta mental"
+            },
+            {
+                "category": "ritmo",
+                "text": "Conta '1, 2' — 1 pop, 2 catch. Sem pensar em mais nada"
+            },
+            {
+                "category": "ritmo",
+                "text": "Para de pensar antes de pular — executa em 1 segundo depois que decidiu"
+            },
+            {
+                "category": "erro",
+                "text": "Se o shape foge pra longe, seu pé da frente tá raspando pra fora — mira dentro"
+            },
+            {
+                "category": "erro",
+                "text": "Se você cai só com um pé, seu catch é torto — foca em pisar os dois ao mesmo tempo"
+            },
+            {
+                "category": "erro",
+                "text": "Se não sai do chão, você não agachou o suficiente — compressão maior"
+            },
+            {
+                "category": "experimento",
+                "text": "Tenta parado no tapete ou grama — zero medo, só o gesto"
+            },
+            {
+                "category": "experimento",
+                "text": "Filma 10 tentativas de lado e vê em câmera lenta — o erro fica óbvio"
+            },
+            {
+                "category": "experimento",
+                "text": "Tenta de tênis diferente — às vezes o shoe tá roubando feeling"
+            }
+        ],
+        "slides": [
+            {
+                "category": "pe",
+                "text": "Joga o pé da frente mais PRA TUA FRENTE quando cai na borda, não pro lado do obstáculo"
+            },
+            {
+                "category": "pe",
+                "text": "Pé de trás centralizado no tail — não deixa escapar pro lado"
+            },
+            {
+                "category": "pe",
+                "text": "Tenta o pé da frente mais atrás do que você imagina — a borda vem até você"
+            },
+            {
+                "category": "reframe",
+                "text": "Não é 'pular no corrimão' — é 'aterrissar de lado em cima dele'"
+            },
+            {
+                "category": "reframe",
+                "text": "Pensa num ollie comum e só gira os ombros no ar — o resto é consequência"
+            },
+            {
+                "category": "reframe",
+                "text": "Não é slide — é pouso rotacionado. Foca só em cair alinhado"
+            },
+            {
+                "category": "ritmo",
+                "text": "Vai mais devagar na aproximação — você tá chegando com velocidade demais"
+            },
+            {
+                "category": "ritmo",
+                "text": "Conta 3 empurradas antes, sem pensar em quantas precisam, só 3"
+            },
+            {
+                "category": "erro",
+                "text": "Se você cai na borda mas desliza mal, seu peso tá no pé de trás — joga peso na frente"
+            },
+            {
+                "category": "erro",
+                "text": "Se sai batido pra dentro, você rodou demais — gira só 80°, não 90"
+            },
+            {
+                "category": "erro",
+                "text": "Se escapa, a cera do obstáculo tá alta demais ou baixa demais — tenta outro"
+            },
+            {
+                "category": "experimento",
+                "text": "Pratica parado, com o shape atravessado numa meia-guia simulada"
+            },
+            {
+                "category": "experimento",
+                "text": "Faz só a subida, cai e desce — sem tentar deslizar. Só o pouso"
+            },
+            {
+                "category": "experimento",
+                "text": "Tenta num obstáculo mais baixo — meio-fio em vez de guia alta"
+            }
+        ],
+        "grinds": [
+            {
+                "category": "pe",
+                "text": "Pé de trás mais avançado no tail — você precisa de mais trava no truck"
+            },
+            {
+                "category": "pe",
+                "text": "Pé da frente perto do parafuso do nose — ajuda a manter o shape nivelado"
+            },
+            {
+                "category": "pe",
+                "text": "Peso em cima da borda, não pro lado de fora — pressão no truck certo"
+            },
+            {
+                "category": "reframe",
+                "text": "Não é grind — é ollie onde você pousa no metal em vez de no shape"
+            },
+            {
+                "category": "reframe",
+                "text": "Pensa só em pousar o truck reto em cima — o deslize vem sozinho"
+            },
+            {
+                "category": "reframe",
+                "text": "Esquece que é grind. É só equilíbrio em cima de metal com peso distribuído"
+            },
+            {
+                "category": "ritmo",
+                "text": "Vai mais devagar — você não precisa de velocidade pra grind, precisa de altura"
+            },
+            {
+                "category": "ritmo",
+                "text": "Pop pré-subida: 1 segundo antes do obstáculo, não em cima"
+            },
+            {
+                "category": "erro",
+                "text": "Se o truck sai, seu peso tá pra trás — inclina o tronco por cima do obstáculo"
+            },
+            {
+                "category": "erro",
+                "text": "Se cai pra dentro, pop assimétrico — pop mais limpo, menos torto"
+            },
+            {
+                "category": "erro",
+                "text": "Se o shape não engrena, você tá pulando alto demais — pop mais baixo e preciso"
+            },
+            {
+                "category": "experimento",
+                "text": "Faz só a subida e desce na hora — treina o pouso do truck isolado"
+            },
+            {
+                "category": "experimento",
+                "text": "Pratica em caixa baixa antes de guia — menos medo, mais reps"
+            },
+            {
+                "category": "experimento",
+                "text": "Cera um pouco mais — às vezes o problema é só atrito"
+            }
+        ],
+        "manuals": [
+            {
+                "category": "pe",
+                "text": "Pé de trás bem no cantinho do tail — quase pra fora"
+            },
+            {
+                "category": "pe",
+                "text": "Pé da frente recuado, mais perto do parafuso dianteiro — centro de gravidade melhor"
+            },
+            {
+                "category": "reframe",
+                "text": "Não é levantar o nose — é sentar o tail. Peso pra trás, não pra cima"
+            },
+            {
+                "category": "reframe",
+                "text": "Pensa que você tá sentado num banquinho imaginário atrás"
+            },
+            {
+                "category": "ritmo",
+                "text": "Entra mais devagar — velocidade te desestabiliza"
+            },
+            {
+                "category": "erro",
+                "text": "Se cai de frente, seu peso foi pra frente — joga quadril pra trás"
+            },
+            {
+                "category": "erro",
+                "text": "Se o tail bate, peso demais atrás — relaxa os joelhos"
+            },
+            {
+                "category": "experimento",
+                "text": "Treina em linha no chão — mira numa rachadura pra ir reto"
+            },
+            {
+                "category": "experimento",
+                "text": "Braços abertos tipo corda bamba — ajuda o cérebro a equilibrar"
+            }
+        ],
+        "connected": [
+            {
+                "category": "pe",
+                "text": "Reset mental dos pés entre as manobras — não assume que tão no lugar"
+            },
+            {
+                "category": "reframe",
+                "text": "Não é uma manobra conectada — são duas manobras com 0.5s de intervalo"
+            },
+            {
+                "category": "reframe",
+                "text": "Foca só na primeira — se a primeira sair limpa, a segunda flui"
+            },
+            {
+                "category": "ritmo",
+                "text": "Entre as duas manobras, respira — não seja ansioso na segunda"
+            },
+            {
+                "category": "erro",
+                "text": "Se a segunda sempre falha, você tá se preparando mentalmente tarde demais"
+            },
+            {
+                "category": "experimento",
+                "text": "Treina cada uma isolada de novo, mesmo que já saiba — refresh do fundamento"
+            }
+        ]
+    }
+}

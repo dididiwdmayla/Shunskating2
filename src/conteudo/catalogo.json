@@ -1,0 +1,473 @@
+{
+  "manobras": [
+    {
+      "id": "ollie",
+      "name": "Ollie",
+      "category": "flatground",
+      "difficulty": 1,
+      "prerequisites": [],
+      "tags": [
+        "básico",
+        "pop",
+        "fundamental"
+      ],
+      "tutorialUrl": "https://youtu.be/eoDOC7bwF2c",
+      "lineRole": "solo"
+    },
+    {
+      "id": "shove-it",
+      "name": "Shove-it",
+      "category": "flatground",
+      "difficulty": 2,
+      "prerequisites": [
+        "ollie"
+      ],
+      "tags": [
+        "rotação",
+        "horizontal",
+        "fundamental",
+        "fs"
+      ],
+      "tutorialUrl": "https://youtu.be/l2apdm5UPqw",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "varial",
+      "name": "Varial",
+      "category": "flatground",
+      "difficulty": 2,
+      "prerequisites": [
+        "ollie"
+      ],
+      "tags": [
+        "rotação",
+        "horizontal",
+        "fundamental",
+        "bs",
+        "varial"
+      ],
+      "tutorialUrl": "https://youtu.be/ug1DFKYfoMw",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "fs-180",
+      "name": "FS 180",
+      "category": "flatground",
+      "difficulty": 2,
+      "prerequisites": [
+        "ollie"
+      ],
+      "tags": [
+        "rotação corporal",
+        "fundamental"
+      ],
+      "tutorialUrl": "https://youtu.be/3a0GrvyhujY",
+      "lineRole": "solo"
+    },
+    {
+      "id": "bs-180",
+      "name": "BS 180",
+      "category": "flatground",
+      "difficulty": 2,
+      "prerequisites": [
+        "ollie"
+      ],
+      "tags": [
+        "rotação corporal",
+        "fundamental"
+      ],
+      "tutorialUrl": "https://youtu.be/-qQVXBSUubI",
+      "lineRole": "solo"
+    },
+    {
+      "id": "kickflip",
+      "name": "Kickflip",
+      "category": "flatground",
+      "difficulty": 3,
+      "prerequisites": [
+        "ollie"
+      ],
+      "tags": [
+        "flip",
+        "vertical",
+        "fundamental"
+      ],
+      "tutorialUrl": "https://youtu.be/IuA9rztHMPQ",
+      "lineRole": "solo"
+    },
+    {
+      "id": "tre-flip",
+      "name": "Tre Flip (360 Flip)",
+      "curto": "Tre Flip",
+      "category": "flatground",
+      "difficulty": 4,
+      "prerequisites": [
+        "ollie",
+        "varial",
+        "kickflip"
+      ],
+      "tags": [
+        "flip",
+        "rotação dupla",
+        "avançado"
+      ],
+      "tutorialUrl": "https://youtu.be/L_xJRCIDvG4",
+      "lineRole": "solo"
+    },
+    {
+      "id": "heelflip",
+      "name": "Heelflip",
+      "category": "flatground",
+      "difficulty": 4,
+      "prerequisites": [
+        "ollie",
+        "kickflip"
+      ],
+      "tags": [
+        "flip",
+        "vertical",
+        "fundamental",
+        "heel"
+      ],
+      "tutorialUrl": "https://youtu.be/qLLYOQyLJpQ",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "varial-heelflip",
+      "name": "Varial Heelflip",
+      "category": "flatground",
+      "difficulty": 4,
+      "prerequisites": [
+        "heelflip",
+        "shove-it"
+      ],
+      "tags": [
+        "flip",
+        "vertical",
+        "horizontal",
+        "varial",
+        "heel",
+        "composta"
+      ],
+      "tutorialUrl": "https://youtu.be/URzuKOmLqAs",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "varial-kickflip",
+      "name": "Varial Flip",
+      "category": "flatground",
+      "difficulty": 4,
+      "prerequisites": [
+        "kickflip",
+        "varial"
+      ],
+      "tags": [
+        "flip",
+        "vertical",
+        "horizontal",
+        "varial",
+        "composta"
+      ],
+      "tutorialUrl": "https://youtu.be/ryzDlVSj82M",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "double-kickflip",
+      "name": "Double Kickflip",
+      "category": "flatground",
+      "difficulty": 5,
+      "prerequisites": [
+        "kickflip"
+      ],
+      "tags": [
+        "flip",
+        "vertical",
+        "duplo",
+        "técnica"
+      ],
+      "tutorialUrl": "https://youtu.be/uqW_MNzYfV0",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "double-heelflip",
+      "name": "Double Heelflip",
+      "category": "flatground",
+      "difficulty": 5,
+      "prerequisites": [
+        "heelflip"
+      ],
+      "tags": [
+        "flatground",
+        "técnico",
+        "duplo"
+      ],
+      "tutorialUrl": "https://www.youtube.com/watch?v=u4wN9W00BsA",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "hardflip",
+      "name": "Hardflip",
+      "category": "flatground",
+      "difficulty": 4,
+      "prerequisites": [
+        "shove-it",
+        "kickflip"
+      ],
+      "tags": [
+        "flatground",
+        "técnico",
+        "cruzada"
+      ],
+      "tutorialUrl": "https://www.youtube.com/watch?v=PAxsL366zSQ",
+      "lineRole": "solo",
+      "leitura": true
+    },
+    {
+      "id": "bs-flip",
+      "name": "BS Flip",
+      "category": "flatground",
+      "difficulty": 4,
+      "prerequisites": [
+        "bs-180",
+        "kickflip"
+      ],
+      "tags": [
+        "flip",
+        "rotação",
+        "backside"
+      ],
+      "lineRole": "solo"
+    },
+    {
+      "id": "bs-heelflip",
+      "name": "BS Heelflip",
+      "category": "flatground",
+      "difficulty": 4,
+      "prerequisites": [
+        "bs-180",
+        "heelflip"
+      ],
+      "tags": [
+        "flip",
+        "rotação",
+        "backside",
+        "heel"
+      ],
+      "lineRole": "solo"
+    },
+    {
+      "id": "bigspin",
+      "name": "BS Bigspin",
+      "category": "flatground",
+      "difficulty": 3,
+      "prerequisites": [
+        "varial",
+        "bs-180"
+      ],
+      "tags": [
+        "rotação",
+        "backside"
+      ],
+      "lineRole": "solo"
+    },
+    {
+      "id": "nollie-late-flip",
+      "name": "Nollie Late Flip",
+      "category": "flatground",
+      "difficulty": 5,
+      "noStanceVariations": true,
+      "prerequisites": [
+        "kickflip",
+        "ollie"
+      ],
+      "tags": [
+        "flatground",
+        "técnico",
+        "manobra-dos-sonhos"
+      ],
+      "tutorialUrl": "https://youtu.be/osmTIHPF-us",
+      "lineRole": "solo"
+    },
+    {
+      "id": "noseslide",
+      "name": "Noseslide",
+      "category": "slides",
+      "difficulty": 2,
+      "hasSides": true,
+      "prerequisites": [
+        "ollie",
+        "fs-180",
+        "bs-180"
+      ],
+      "tags": [
+        "fundamental",
+        "slide",
+        "borda"
+      ],
+      "tutorialUrl": "https://youtu.be/oo-FW_XVjaw",
+      "tutorialUrlAlt": "https://youtu.be/bSMmuU_CZqo",
+      "lineRole": "edge"
+    },
+    {
+      "id": "boardslide",
+      "name": "Boardslide",
+      "category": "slides",
+      "difficulty": 2,
+      "hasSides": true,
+      "prerequisites": [
+        "ollie",
+        "fs-180",
+        "bs-180"
+      ],
+      "tags": [
+        "fundamental",
+        "slide",
+        "borda"
+      ],
+      "tutorialUrl": "https://youtu.be/-Bq1zemlGYk",
+      "tutorialUrlAlt": "https://youtu.be/cVf4IA2pJeg",
+      "lineRole": "edge",
+      "leitura": true
+    },
+    {
+      "id": "noseblunt",
+      "name": "Noseblunt Slide",
+      "curto": "Noseblunt",
+      "category": "slides",
+      "difficulty": 5,
+      "hasSides": true,
+      "prerequisites": [
+        "noseslide",
+        "fs-180",
+        "bs-180"
+      ],
+      "tags": [
+        "blunt",
+        "avançado",
+        "slide",
+        "lock-vertical"
+      ],
+      "tutorialUrl": "https://youtu.be/AzayZnfd3dI",
+      "tutorialUrlAlt": "https://youtu.be/c0LymbbWAm4",
+      "lineRole": "edge",
+      "leitura": true
+    },
+    {
+      "id": "tailslide",
+      "name": "Tailslide",
+      "category": "slides",
+      "difficulty": 4,
+      "hasSides": true,
+      "prerequisites": [
+        "bs-180",
+        "fs-180",
+        "noseslide"
+      ],
+      "tags": [
+        "slides",
+        "técnico",
+        "borda"
+      ],
+      "tutorialUrl": "https://www.youtube.com/watch?v=qULVdPMMa-8",
+      "tutorialUrlAlt": "https://www.youtube.com/watch?v=nTX4xRbqzUQ",
+      "lineRole": "edge",
+      "leitura": true
+    },
+    {
+      "id": "50-50",
+      "name": "50-50",
+      "category": "grinds",
+      "difficulty": 2,
+      "hasSides": true,
+      "prerequisites": [
+        "ollie"
+      ],
+      "tags": [
+        "fundamental",
+        "grind"
+      ],
+      "tutorialUrl": "https://youtu.be/OWF1xsSHU4w",
+      "lineRole": "edge",
+      "leitura": true
+    },
+    {
+      "id": "nosegrind",
+      "name": "Nosegrind",
+      "category": "grinds",
+      "difficulty": 4,
+      "hasSides": true,
+      "prerequisites": [
+        "noseslide",
+        "fs-180",
+        "bs-180"
+      ],
+      "tags": [
+        "grinds",
+        "técnico",
+        "truck"
+      ],
+      "tutorialUrl": "https://www.youtube.com/watch?v=wuVuDo7PYAw",
+      "lineRole": "edge",
+      "leitura": true
+    },
+    {
+      "id": "manual",
+      "name": "Manual",
+      "category": "manuals",
+      "difficulty": 2,
+      "prerequisites": [
+        "ollie"
+      ],
+      "tags": [
+        "equilíbrio",
+        "controle",
+        "tail"
+      ],
+      "lineRole": "manual",
+      "leitura": true
+    },
+    {
+      "id": "ollie-manual",
+      "name": "Ollie Manual",
+      "category": "connected",
+      "difficulty": 3,
+      "noStanceVariations": true,
+      "prerequisites": [
+        "ollie",
+        "manual"
+      ],
+      "tags": [
+        "conectada",
+        "manual",
+        "controle"
+      ],
+      "lineRole": "connected",
+      "leitura": true
+    },
+    {
+      "id": "ollie-nose-manual",
+      "name": "Ollie Nose Manual",
+      "category": "connected",
+      "difficulty": 4,
+      "noStanceVariations": true,
+      "prerequisites": [
+        "ollie",
+        "manual"
+      ],
+      "tags": [
+        "conectada",
+        "manual",
+        "nose",
+        "controle"
+      ],
+      "lineRole": "connected"
+    }
+  ]
+}

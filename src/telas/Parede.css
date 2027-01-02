@@ -1,0 +1,160 @@
+.parede {
+  --hoje: 112px;
+  padding-bottom: calc(var(--barra) + var(--hoje) + env(safe-area-inset-bottom) + 28px);
+}
+.parede-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  padding: 18px 0 16px;
+}
+.parede-conta {
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--letra-2);
+}
+.parede .calmo {
+  background: var(--cartao);
+}
+.parede-filtros {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+.parede-filtros input,
+.parede-filtros button[aria-pressed='false'] {
+  background: var(--cartao);
+}
+.rola {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin: 0 calc(-1 * var(--borda));
+  padding: 4px var(--borda);
+  scrollbar-width: none;
+}
+.rola button {
+  flex: none;
+}
+.da-base {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  font-size: 16px;
+}
+.da-base-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.parede .da-base .calmo {
+  background: var(--apoio);
+  font-size: 16px;
+  padding: 0 8px;
+}
+
+.ganchos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 18px;
+}
+.ganchos a {
+  display: grid;
+  gap: 14px;
+  text-decoration: none;
+  -webkit-touch-callout: none;
+}
+.pendurado {
+  position: relative;
+  padding-top: 12px;
+  max-width: 112px;
+  width: 100%;
+  margin: 0 auto;
+  transition: transform 0.12s;
+}
+.ganchos a:active .pendurado {
+  transform: translateY(4px);
+}
+/* a tira que segura o shape na parede */
+.pendurado::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 26px;
+  margin-left: -5px;
+  background: var(--preto);
+}
+:root[data-tema='noite'] .pendurado::after {
+  background: var(--sombra-noite);
+}
+.gancho-nome {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 4px;
+  text-align: center;
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 15px;
+  line-height: 1.15;
+}
+.gancho-nome svg {
+  flex: none;
+  margin-top: 1px;
+}
+.nada {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 24px 0;
+}
+
+.hoje {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 calc(var(--barra) + env(safe-area-inset-bottom));
+  background: var(--cartao);
+  view-transition-name: hoje;
+}
+.hoje-dentro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--hoje);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px var(--borda) 8px;
+}
+.hoje-dentro > div {
+  flex: 1;
+}
+.hoje-dia {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--letra-2);
+}
+.hoje-nome {
+  font-size: 32px;
+  margin: 2px 0 5px;
+}
+.hoje-frase {
+  font-size: 16px;
+  line-height: 1.25;
+}
+@media (min-width: 700px) {
+  .parede .meio {
+    max-width: 1120px;
+  }
+  .hoje-dentro {
+    max-width: 1120px;
+  }
+  .ganchos {
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 34px 26px;
+  }
+}
