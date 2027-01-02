@@ -1,5 +1,6 @@
 // Desenha o skate, as pernas e o obstáculo na posição que movimento.js devolve.
 import * as THREE from './three.module.js';
+import { criaCorpo } from './corpo3d.js';
 import { pose, bico, MEIO, LARG, TRUCK, BORDA, CANO, CAIXA } from './movimento.js';
 THREE.ColorManagement.enabled = false;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), rad = g => g * Math.PI / 180;
@@ -71,8 +72,8 @@ export function criaCena(tela) {
   const sola = s => { const k = s / 14.5; return k > .25 ? 4.9 * Math.sqrt(Math.max(0, 1 - ((k - .25) / .76) ** 2.4)) : 3.9 + 1 * Math.min(1, Math.max(0, (k + .9) / 1.15)) - (k < -.72 ? 3.9 * ((-.72 - k) / .28) ** 2.2 : 0) };
   const altura = s => { const k = s / 14.5; return k < -.05 ? 9.6 : k < .45 ? 9.6 - 5 * ((k + .05) / .5) ** .8 : 4.6 - 1.7 * ((k - .45) / .55) ** 1.6 };
   const SZ = i => -14.5 * Math.cos(Math.PI * i);
-  const gSola = grade(26, 12, (i, j) => { const s = SZ(i), w = sola(s) + .35, a = -Math.PI / 2 + 2 * Math.PI * j, c = Math.cos(a), n = Math.sin(a); return [w * Math.sign(c) * Math.abs(c) ** .35, 1.35 + 1.35 * Math.sign(n) * Math.abs(n) ** .35, s * 1.02] });
-  const gCabedal = grade(26, 14, (i, j) => { const s0 = SZ(i), s = s0 * .97, w = sola(s0) * .98, h = altura(s0), a = Math.PI * j; return [w * Math.cos(a) * (1 - .25 * Math.sin(a) ** 3), 2.2 + (h - 2.2) * Math.sin(a) ** .62, s] });
+  const gSola = grade(26, 12, (i, j) => { if (i == 0 || i == 1) return [0, 1.35, SZ(i) * 1.03]; const s = SZ(i), w = sola(s) + .35, a = -Math.PI / 2 + 2 * Math.PI * j, c = Math.cos(a), n = Math.sin(a); return [w * Math.sign(c) * Math.abs(c) ** .35, 1.35 + 1.35 * Math.sign(n) * Math.abs(n) ** .35, s * 1.02] });
+  const gCabedal = grade(26, 14, (i, j) => { if (i == 0 || i == 1) return [0, 2.4, SZ(i) * .98]; const s0 = SZ(i), s = s0 * .97, w = sola(s0) * .98, h = altura(s0), a = Math.PI * j; return [w * Math.cos(a) * (1 - .25 * Math.sin(a) ** 3), 2.2 + (h - 2.2) * Math.sin(a) ** .62, s] });
   const tenis = (luz, sombra) => { const g = new THREE.Group(); g.scale.setScalar(1.06); cena.add(g); peca(g, gSola, tinta(C.branco, '#C4C7C0')); peca(g, gCabedal, tinta(luz, sombra)); return g };
   const pes = [tenis(C.vermelho, '#9E1813'), tenis(C.amarelo, '#B88F00')];
 
@@ -104,8 +105,10 @@ export function criaCena(tela) {
   const pr = new THREE.MeshBasicMaterial({ color: C.verde }), pt = new THREE.MeshBasicMaterial({ color: C.preto });
   { const a = new THREE.Mesh(new THREE.BoxGeometry(46, .6, 4.4), pt), b = new THREE.Mesh(new THREE.BoxGeometry(44.6, .7, 3), pr), c = new THREE.Mesh(new THREE.ConeGeometry(5.4, 9, 3).rotateX(Math.PI / 2).scale(1, .12, 1), pt), d = new THREE.Mesh(new THREE.ConeGeometry(4, 6.8, 3).rotateX(Math.PI / 2).scale(1, .2, 1), pr); c.position.z = 6.2; d.position.z = 6; regua.add(a, b, c, d) }
 
+  let gente = null, sombraG = null;
   // escreve um tubo que passa pelos pontos, com a largura de cada altura. larg(s) -> [largura, profundidade]
   function escreve(mesh, ponto, larg) {
+    if (gente && !meias.includes(mesh)) return;   // com o modelo, só as meias ainda são tubo
     const nr = mesh.userData.nr, pos = mesh.geometry.attributes.position;
     for (let i = 0; i <= nr; i++) {
       const s = i / nr, { P, tg, lado } = ponto(s), e1 = lado.clone().addScaledVector(tg, -lado.dot(tg)).normalize(), e2 = V().crossVectors(tg, e1), [a, b] = larg(s);
@@ -120,7 +123,7 @@ export function criaCena(tela) {
     const n = A.clone().sub(H), d = Math.min(n.length(), L1 + L2 - .5); n.normalize();
     const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a)), p = polo.clone().addScaledVector(n, -polo.dot(n)).normalize();
     const K = H.clone().addScaledVector(n, a).addScaledVector(p, h), d1 = K.clone().sub(H).normalize(), d2 = A.clone().sub(K).normalize(), p1 = K.clone().addScaledVector(d1, -R), p2 = K.clone().addScaledVector(d2, R);
-    return { K, d1, d2, ponto: s => s < .4 ? { P: H.clone().lerp(p1, s / .4), tg: d1, lado } : s < .6 ? (k => ({ P: p1.clone().multiplyScalar((1 - k) ** 2).addScaledVector(K, 2 * k * (1 - k)).addScaledVector(p2, k * k), tg: d1.clone().lerp(d2, k).normalize(), lado }))((s - .4) / .2) : { P: p2.clone().lerp(A, (s - .6) / .4), tg: d2, lado } };
+    return { K, d1, d2, p, ponto: s => s < .4 ? { P: H.clone().lerp(p1, s / .4), tg: d1, lado } : s < .6 ? (k => ({ P: p1.clone().multiplyScalar((1 - k) ** 2).addScaledVector(K, 2 * k * (1 - k)).addScaledVector(p2, k * k), tg: d1.clone().lerp(d2, k).normalize(), lado }))((s - .4) / .2) : { P: p2.clone().lerp(A, (s - .6) / .4), tg: d2, lado } };
   }
   const rPerna = tabela([[0, 5], [.05, 11.6], [.2, 11.8], [.5, 9.3], [.72, 8.5], [.9, 8.9], [1, 9.3]]), rBraco = tabela([[0, 4.4], [.3, 4.5], [.5, 3.9], [.66, 4.1], [1, 2.5]]), rManga = tabela([[0, 5], [.12, 7.4], [.6, 7.3], [1, 8.2]]);
   const rTronco = tabela([[0, 18.2, 13], [.1, 17.8, 12.8], [.4, 17, 11.8], [.68, 19, 11.9], [.82, 19.6, 11], [.9, 16.4, 9.2], [.96, 10, 7.8], [1, 7, 7]]);
@@ -137,6 +140,9 @@ export function criaCena(tela) {
   // sombra chapada no chão: a mesma peça, achatada na direção da luz
   const S = new THREE.Matrix4().set(1, -LUZ.x / LUZ.y, 0, 0, 0, 0, 0, .12, 0, -LUZ.z / LUZ.y, 1, 0, 0, 0, 0, 1);
   const sombras = comSombra.map(m => { const s = new THREE.Mesh(m.geometry, CHAO); s.matrixAutoUpdate = false; s.frustumCulled = false; CHAO.side = THREE.DoubleSide; s.userData.m = m; cena.add(s); return s });
+
+  // o modelo entra no lugar do corpo feito em código. Os tênis e as meias continuam sendo os de cima
+  function modelo(glb) { gente = criaCorpo(glb, LUZT); cena.add(...gente.malhas); sombraG = gente.sombra(CHAO); cena.add(sombraG); return gente }
 
   let vista = { yaw: -24, alto: 12, zoom: 1, modo: 'corpo' }, comCorpo = true, comCabeca = true;
   const q1 = Q(), q2 = Q(), q3 = Q(), q4 = Q(), CIMA = V(0, 1, 0);
@@ -163,7 +169,7 @@ export function criaCena(tela) {
     const H = V(0, p.quadrilY, p.quadrilZ * g).addScaledVector(X.clone().applyQuaternion(rc), p.quadrilX).addScaledVector(frente, -p.recuo), base = i => H.clone().addScaledVector(eixoX, i ? -8.6 : 8.6).add(V(0, -3, 0));
     for (let k = 0; k < 60; k++) { if (Math.max(...tornozelos.map((A, i) => A.distanceTo(base(i)))) <= 86) break; H.y -= 1 }
     quadril.position.copy(H); quadril.quaternion.copy(qq).multiply(q1.setFromAxisAngle(X, rad(6 + p.curva * .42) * g));
-    tornozelos.forEach((A, i) => { const fora = eixoX.clone().multiplyScalar(i ? -1 : 1), o = doisOssos(base(i), A, 44, 43, frente.clone().addScaledVector(fora, .42), fora, 15), fimP = o.ponto(1).P.clone().addScaledVector(o.d2, -3.6), ponto = s => { const q = o.ponto(s); return s > .6 ? { ...q, P: o.ponto(.6).P.clone().lerp(fimP, (s - .6) / .4) } : q }; escreve(meias[i], s => ({ P: V(0, 5, -6.6).applyQuaternion(pes[i].quaternion).add(pes[i].position).lerp(fimP.clone().addScaledVector(o.d2, -5), s), tg: o.d2.clone().negate(), lado: fora }), () => [4.3, 4.3]); escreve(pernas[i], ponto, s => { const [r] = rPerna(s), k = r + (s > .78 ? .5 * Math.sin((s - .78) * 62) : 0); return [k, k] }) });
+    const IP = [], IB = [], sufixo = i => (i == 0) == (g > 0) ? 'E' : 'D'; tornozelos.forEach((A, i) => { const fora = eixoX.clone().multiplyScalar(i ? -1 : 1), o = doisOssos(base(i), A, 44, 43, frente.clone().addScaledVector(fora, .42), fora, 15), _ = IP[i] = { o, H: base(i), A }, fimP = o.ponto(1).P.clone().addScaledVector(o.d2, -3.6), ponto = s => { const q = o.ponto(s); return s > .6 ? { ...q, P: o.ponto(.6).P.clone().lerp(fimP, (s - .6) / .4) } : q }; escreve(meias[i], s => ({ P: V(0, 5, -6.6).applyQuaternion(pes[i].quaternion).add(pes[i].position).lerp(fimP.clone().addScaledVector(o.d2, -5), s), tg: o.d2.clone().negate(), lado: fora }), () => [4.3, 4.3]); escreve(pernas[i], ponto, s => { const [r] = rPerna(s), k = r + (s > .78 ? .5 * Math.sin((s - .78) * 62) : 0); return [k, k] }) });
     // tronco: nasce no quadril, dobra para a frente e termina na linha dos ombros, que pode estar torcida
     const qo = ry(p.ombro), ox = X.clone().applyQuaternion(qo), of = V(0, 0, g).applyQuaternion(qo), meioF = frente.clone().add(of).normalize(), ca = rad(p.curva), ci = rad(p.inclina);
     const sobe = CIMA.clone().multiplyScalar(Math.cos(ca) * Math.cos(ci)).addScaledVector(meioF, Math.sin(ca)).addScaledVector(X.clone().applyQuaternion(rc), Math.sin(ci)).normalize();
@@ -174,29 +180,43 @@ export function criaCena(tela) {
     [0, 1].forEach(i => {
       const fora = ex.clone().multiplyScalar(i ? -1 : 1), O = peito.P.clone().addScaledVector(fora, 16.2), [x, y, z] = p.maos.slice(i * 3, i * 3 + 3);
       const M = O.clone().addScaledVector(fora, x).addScaledVector(CIMA, y).addScaledVector(ef, z), o = doisOssos(O, M, 27, 25, ef.clone().multiplyScalar(-.9).addScaledVector(CIMA, -.5).addScaledVector(fora, .35), ef, 7);
-      const fim = o.ponto(1).P; escreve(bracos[i], o.ponto, rBraco); escreve(mangas[i], s => { const q = o.ponto(s * .31); return q }, rManga);
+      const fim = o.ponto(1).P; IB[i] = { o, O, fim: o.K.clone().addScaledVector(o.d2, Math.min(24, fim.distanceTo(o.K))) }; escreve(bracos[i], o.ponto, rBraco); escreve(mangas[i], s => { const q = o.ponto(s * .31); return q }, rManga);
       const mo = maos[i], zz = o.d2, xx = ef.clone().addScaledVector(zz, -ef.dot(zz)).normalize(), yy = V().crossVectors(zz, xx); mo.position.copy(o.K).addScaledVector(zz, 24); mo.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xx.multiplyScalar(-1), yy.multiplyScalar(-1), zz));
     });
     const qc = ry(p.cabeca); if (g < 0) qc.multiply(q1.setFromAxisAngle(Y, Math.PI)); qc.multiply(q2.setFromAxisAngle(X, rad(p.olhar)));
     const nuca = topo.P.clone().addScaledVector(topo.tg, 5), cab = nuca.clone().add(CIMA.clone().multiplyScalar(6.5)).addScaledVector(topo.tg, 2).add(V(0, 0, 2.5).applyQuaternion(qc));
     cabeca.position.copy(cab); cabeca.quaternion.copy(qc);
     escreve(pescoco, s => ({ P: topo.P.clone().addScaledVector(topo.tg, -2).lerp(cab.clone().add(V(0, -4, -2).applyQuaternion(qc)), s), tg: cab.clone().sub(topo.P).normalize(), lado: ox }), () => [5, 5]);
+    if (gente) {
+      const meia = g < 0 ? q1.setFromAxisAngle(Y, Math.PI).clone() : Q(), qH = quadril.quaternion.clone().multiply(meia), olho = V(0, 0, 1).applyQuaternion(qc);
+      gente.gira('quadril', H, qH);
+      for (const [nome, s] of [['coluna', .213], ['peito', .6]]) { const a = tr(s), x = a.lado.clone().multiplyScalar(g); gente.osso(nome, a.P, a.tg, V().crossVectors(x, a.tg)) }
+      const nasce = topo.P.clone().addScaledVector(topo.tg, -1), cranio = cab.clone().add(V(0, -2, -1.4).applyQuaternion(qc));
+      gente.osso('pescoco', nasce, cranio.clone().sub(nasce), of.clone().add(olho), cranio.distanceTo(nasce)); gente.gira('cabeca', cranio, qc);
+      [0, 1].forEach(i => {
+        const k = sufixo(i), { o, H: h, A } = IP[i], b = IB[i], costas = b.o.p.clone().negate(), pe = V(0, 0, 1).applyQuaternion(pes[i].quaternion);
+        gente.osso('coxa' + k, h, o.d1, o.p, o.K.distanceTo(h)); gente.osso('canela' + k, o.K, o.d2, o.p.clone().multiplyScalar(.6).addScaledVector(pe, .4), A.distanceTo(o.K));
+        gente.osso('braco' + k, b.O, b.o.d1, costas, b.o.K.distanceTo(b.O)); gente.osso('antebraco' + k, b.o.K, b.o.d2, costas, b.fim.distanceTo(b.o.K)); gente.osso('mao' + k, b.fim, b.o.d2, costas);
+      });
+    }
     regua.position.set(peito.P.x, Math.max(p.y + 34, 46), peito.P.z); regua.quaternion.copy(qo); if (g < 0) regua.quaternion.multiply(q1.setFromAxisAngle(Y, Math.PI));
     const planta = vista.modo == 'cima', corpoV = comCorpo && !planta; regua.visible = planta;
-    for (const m of [...pernas, ...meias, quadril, tronco, ...bracos, ...mangas, ...maos]) m.visible = corpoV;
-    gola.visible = corpoV && !comCabeca; cabeca.visible = pescoco.visible = corpoV && comCabeca;
+    for (const m of [...pernas, quadril, tronco, ...bracos, ...mangas, ...maos]) m.visible = corpoV && !gente; for (const m of meias) m.visible = corpoV;
+    if (gente) { gente.cabeca(comCabeca); for (const m of [...gente.malhas, sombraG]) m.visible = corpoV }
+    gola.visible = corpoV && !comCabeca; cabeca.visible = pescoco.visible = corpoV && comCabeca && !gente;
     riscos.forEach((r, i) => r.position.x = (i - 4) * 150 - p.mundo % 150);
     quina.visible = cano.visible = caixa.visible = false;
     if (p.obst) { const o = { quina, cano, caixa }[p.obst.tipo]; o.visible = true; o.position.set((p.obst.de + p.obst.ate) / 2 - p.mundo, 0, p.obst.z * g); o.rotation.y = p.obst.lado * g < 0 ? Math.PI : 0 }
     cena.updateMatrixWorld(true);
     for (const s of sombras) { let v = true; for (let o = s.userData.m; o; o = o.parent) v = v && o.visible; s.visible = v; s.matrix.multiplyMatrices(S, s.userData.m.matrixWorld); s.matrixWorld.copy(s.matrix) }
+    if (gente) sombraG.matrixWorld.copy(S);
     LUZT.set(.1, 1, .6).normalize().applyAxisAngle(Y, rad(vista.yaw + 24));
     const r = tela.getBoundingClientRect(), w = Math.max(1, r.width), hh = Math.max(1, r.height), dp = Math.min(2, devicePixelRatio || 1);
     if (tela.width != Math.round(w * dp) || tela.height != Math.round(hh * dp)) { rend.setPixelRatio(dp); rend.setSize(w, hh, false) }
-    cam.aspect = w / hh; const perto = vista.modo == 'pes', cheio = comCorpo && vista.modo == 'corpo', dist = (perto ? 205 : cheio ? 520 : vista.modo == 'cima' ? 290 : 250) / vista.zoom * Math.max(1, .86 / cam.aspect), yw = rad(vista.yaw), al = rad(vista.alto);
-    const alvo = perto ? pes[0].position.clone().lerp(board.position, .5).add(V(0, 6, 0)) : V(0, cheio ? 84 : vista.modo == 'cima' ? 20 : 40, p.z * g * .6);
+    cam.aspect = w / hh; const perto = vista.modo == 'pes', cheio = comCorpo && vista.modo == 'corpo', dist = (perto ? 205 : cheio ? 545 : vista.modo == 'cima' ? 290 : 250) / vista.zoom * Math.max(1, .86 / cam.aspect), yw = rad(vista.yaw), al = rad(vista.alto);
+    const alvo = perto ? pes[0].position.clone().lerp(board.position, .5).add(V(0, 6, 0)) : V(0, cheio ? 88 : vista.modo == 'cima' ? 20 : 40, p.z * g * .6);
     cam.position.set(alvo.x + dist * Math.sin(yw) * Math.cos(al), alvo.y + dist * Math.sin(al), alvo.z + dist * Math.cos(yw) * Math.cos(al)); cam.lookAt(alvo); cam.updateProjectionMatrix();
-    rend.render(cena, cam); return p;
+    if (!vista.seco) rend.render(cena, cam); return p;
   }
-  return { desenha, vista, corpo: v => comCorpo = v, cabeca: v => comCabeca = v, ceu: c => cena.background.set(c), estampa(pinta) { const c = tela2.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); pinta(c); mapa.needsUpdate = true } };
+  return { desenha, vista, modelo, corpo: v => comCorpo = v, cabeca: v => comCabeca = v, ceu: c => cena.background.set(c), estampa(pinta) { const c = tela2.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); pinta(c); mapa.needsUpdate = true } };
 }

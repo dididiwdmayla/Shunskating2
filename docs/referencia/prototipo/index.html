@@ -120,6 +120,8 @@ let man='noseslide',lado=-1,t=0,toca=!parado,lento=true,goofy=false,comCorpo=tru
 const grupos={chao:[],borda:[],manual:[]};
 for(const [k,m] of Object.entries(MANOBRAS))grupos[m.chao||m.borda=='caixa'?'manual':m.borda?'borda':'chao'].push(k);
 const cena=criaCena($('tela'));
+// o modelo chega depois. Enquanto não chega, ou se falhar, fica o corpo feito em código
+(async()=>{let b;try{b=Uint8Array.from(atob((await import('./skatista.js')).default),c=>c.charCodeAt(0)).buffer}catch{try{const r=await fetch('./skatista.glb');if(!r.ok)return;b=await r.arrayBuffer()}catch{return}}cena.modelo(b);quadro()})();
 const VISTAS={Frente:[-24,12,'corpo'],Costas:[-204,16,'corpo'],'Trás':[-97,14,'corpo'],'Cima':[-14,80,'cima'],'Pés':[-24,14,'pes']};
 let vista='Frente';
 const mira=n=>{vista=n;let [y,a,m]=VISTAS[n];if(n=='Pés'&&MANOBRAS[man].flip>0)y=158;if(goofy&&n!='Trás'&&n!='Cima')y=-y;[cena.vista.yaw,cena.vista.alto,cena.vista.modo]=[y,a,m];$('legOmbro').hidden=n!='Cima'};

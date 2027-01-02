@@ -69,3 +69,7 @@ O `pico-gap` é uma praça em perspectiva, com três escadas e canteiros. Serve 
 ## Ícone: `icone/*.png`
 
 `icone-32`, `icone-192`, `icone-512`, `icone-maskable-512` (com margem de segurança) e `icone-apple-180`.
+
+## Skatista em 3D: `3d/skatista.glb`
+
+Ver "O skatista" em `docs/referencia/LEIA.md`.
